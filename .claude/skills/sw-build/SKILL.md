@@ -138,7 +138,7 @@ Resuming: tickets-auth.md — 5 of 8 done. Next: T-006 {title}. Continue?
 
 ### Completion Tracking
 After user approves each ticket, update **both**:
-1. `tickets-{slug}.md` — acceptance criteria `- [ ]` → `- [x]`, Status field → DONE
+1. `tickets-{slug}.md` — acceptance criteria and test requirements `- [ ]` → `- [x]`, Status field → DONE
 2. `tickets.md` — increment Done count, update Status to DONE when all tickets complete
 
 ---

@@ -82,9 +82,9 @@ Key implementation hints, gotchas, patterns to follow.
 
 <test_requirements>
 
-- Unit:
-- Integration:
-- Edge cases:  
+- [ ] Unit:
+- [ ] Integration:
+- [ ] Edge cases:  
 
 </test_requirements>
 
@@ -118,9 +118,9 @@ Key implementation hints, gotchas, patterns to follow.
 
 <test_requirements>
 
-- Unit:  
-- Integration:  
-- Edge cases:  
+- [ ] Unit:  
+- [ ] Integration:  
+- [ ] Edge cases:  
 
 </test_requirements>
 
