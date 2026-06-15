@@ -13,9 +13,9 @@
 
 | ID | Title | Size | Depends On | Status |
 |----|-------|------|------------|--------|
-| T-013 | RR — Report Renderer | M | T-009, T-010, T-011 | TODO |
-| T-014 | Report: service summary and footer disclaimer | S | T-013 | TODO |
-| T-015 | Print report CSS and print button | S | T-001, T-013 | TODO |
+| T-013 | RR — Report Renderer | M | T-009, T-010, T-011 | DONE |
+| T-014 | Report: service summary and footer disclaimer | S | T-013 | DONE |
+| T-015 | Print report CSS and print button | S | T-001, T-013 | DONE |
 
 ---
 
@@ -51,25 +51,25 @@ Implement `RR.render(result)` which writes the complete Tab 2 report HTML from a
 
 <acceptance_criteria>
 
-- [ ] Report hidden (`display:none`) on page load; visible after first Calculate
-- [ ] Report title = `"Load Calculation — Smith Residence"` when project name is "Smith Residence"
-- [ ] Report title = `"Residential Load Calculation"` when project name is empty
-- [ ] Stamp shows Code, Method, System, Date; omits "By" line if calculatedBy is empty
-- [ ] Each section renders a header row with section label and NEC reference
-- [ ] Each load row shows connectedVA, _dfLabel, _cv, necRef
-- [ ] Load note (e.g. `[Largest per NEC 220.60]`) appears as sub-text below description
-- [ ] Section subtotal row shows correct connVA and calcVA sums
-- [ ] Grand total row is visually distinct (bold/highlighted)
-- [ ] VA numbers use locale formatting (commas): 12,000 not 12000
-- [ ] "Pre-populate Panel Schedule →" button is visible and switches to Tab 3
+- [x] Report hidden (`display:none`) on page load; visible after first Calculate
+- [x] Report title = `"Load Calculation — Smith Residence"` when project name is "Smith Residence"
+- [x] Report title = `"Residential Load Calculation"` when project name is empty
+- [x] Stamp shows Code, Method, System, Date; omits "By" line if calculatedBy is empty
+- [x] Each section renders a header row with section label and NEC reference
+- [x] Each load row shows connectedVA, _dfLabel, _cv, necRef
+- [x] Load note (e.g. `[Largest per NEC 220.60]`) appears as sub-text below description
+- [x] Section subtotal row shows correct connVA and calcVA sums
+- [x] Grand total row is visually distinct (bold/highlighted)
+- [x] VA numbers use locale formatting (commas): 12,000 not 12000
+- [x] "Pre-populate Panel Schedule →" button is visible and switches to Tab 3
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- [ ] All calculation E2E tests (TC-01 through TC-45) read output from the report table DOM to assert correctness
-- [ ] Playwright selectors: use `data-` attributes or stable element IDs on total rows for reliable querying
-- [ ] E2E TC-94: Calculate → Tab 2 active
+- [x] All calculation E2E tests (TC-01 through TC-45) read output from the report table DOM to assert correctness
+- [x] Playwright selectors: use `data-` attributes or stable element IDs on total rows for reliable querying
+- [x] E2E TC-94: Calculate → Tab 2 active
 
 </test_requirements>
 
@@ -111,18 +111,18 @@ Render the three service summary boxes below the calculation table and the engin
 
 <acceptance_criteria>
 
-- [ ] Three service boxes render below the table with correct values from `CalcResult`
-- [ ] Recommended Service box is visually highlighted (accent color background)
-- [ ] When `project.serviceSize !== 'auto'`: box shows `User specified: {n}A`
-- [ ] When `project.serviceSize === 'auto'`: box shows `{recService}A`
-- [ ] Engineering disclaimer text is present in the report
-- [ ] `data-rec-service` attribute on Recommended Service box contains the numeric value for Playwright
+- [x] Three service boxes render below the table with correct values from `CalcResult`
+- [x] Recommended Service box is visually highlighted (accent color background)
+- [x] When `project.serviceSize !== 'auto'`: box shows `User specified: {n}A`
+- [x] When `project.serviceSize === 'auto'`: box shows `{recService}A`
+- [x] Engineering disclaimer text is present in the report
+- [x] `data-rec-service` attribute on Recommended Service box contains the numeric value for Playwright
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- [ ] E2E TC-04, TC-05: service size boundary values read from `data-rec-service`
+- [x] E2E TC-04, TC-05: service size boundary values read from `data-rec-service`
 
 </test_requirements>
 
@@ -162,11 +162,11 @@ body.className = '';
 
 <acceptance_criteria>
 
-- [ ] Clicking "Print Report" calls `window.print()` (testable via Playwright page event)
-- [ ] `body.className` is reset to empty string after print (even if user cancels)
-- [ ] Print CSS: `.no-print` elements are hidden in `print-report` mode
-- [ ] Table font size is legible (≥ 10px) in print
-- [ ] Report content fits US Letter width without horizontal scrollbar
+- [x] Clicking "Print Report" calls `window.print()` (testable via Playwright page event)
+- [x] `body.className` is reset to empty string after print (even if user cancels)
+- [x] Print CSS: `.no-print` elements are hidden in `print-report` mode
+- [x] Table font size is legible (≥ 10px) in print
+- [x] Report content fits US Letter width without horizontal scrollbar
 
 </acceptance_criteria>
 
