@@ -72,11 +72,11 @@ slug = name.replace(/[^a-z0-9]+/gi, '_').toLowerCase().slice(0, 30).replace(/_$/
 
 <test_requirements>
 
-- E2E TC-70: filename slug format
-- E2E TC-71: slug capped at 30 chars
-- E2E TC-72: special chars in name → underscores
-- E2E TC-80: empty name → "project" slug
-- E2E TC-73: save then load round-trip (joint with T-023)
+- [ ] E2E TC-70: filename slug format
+- [ ] E2E TC-71: slug capped at 30 chars
+- [ ] E2E TC-72: special chars in name → underscores
+- [ ] E2E TC-80: empty name → "project" slug
+- [ ] E2E TC-73: save then load round-trip (joint with T-023)
 
 </test_requirements>
 
@@ -138,14 +138,14 @@ Implement `IO.load(file)`. Reads a JSON file from a `<input type="file">` change
 
 <test_requirements>
 
-- E2E TC-73: full round-trip (save then load, verify all fields)
-- E2E TC-74: panel restored from JSON
-- E2E TC-75: worksheet without panel key (panel unchanged)
-- E2E TC-76: wrong _app confirm
-- E2E TC-77: invalid JSON alert
-- E2E TC-78: qty=0 rows dimmed after load
-- E2E TC-79: state triggers code detect
-- E2E TC-80: empty project name
+- [ ] E2E TC-73: full round-trip (save then load, verify all fields)
+- [ ] E2E TC-74: panel restored from JSON
+- [ ] E2E TC-75: worksheet without panel key (panel unchanged)
+- [ ] E2E TC-76: wrong _app confirm
+- [ ] E2E TC-77: invalid JSON alert
+- [ ] E2E TC-78: qty=0 rows dimmed after load
+- [ ] E2E TC-79: state triggers code detect
+- [ ] E2E TC-80: empty project name
 
 </test_requirements>
 
@@ -192,7 +192,7 @@ Load: `#btn-load` click → programmatically clicks a hidden `<input type="file"
 
 <test_requirements>
 
-- E2E TC-73: full round-trip tests exercise these buttons via `page.setInputFiles()`
+- [ ] E2E TC-73: full round-trip tests exercise these buttons via `page.setInputFiles()`
 
 </test_requirements>
 

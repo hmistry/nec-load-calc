@@ -13,9 +13,9 @@
 
 | ID | Title | Size | Depends On | Status |
 |----|-------|------|------------|--------|
-| T-025 | Playwright setup: config, package.json, HTTP server, fixtures | M | T-001 | TODO |
-| T-026 | Tests: calculation methods (Optional, Standard, Measured) | M | T-025, T-009–T-013 | TODO |
-| T-027 | Tests: demand factor tables | M | T-025, T-007–T-009, T-013 | TODO |
+| T-025 | Playwright setup: config, package.json, HTTP server, fixtures | M | T-001 | DONE |
+| T-026 | Tests: calculation methods (Optional, Standard, Measured) | M | T-025, T-009–T-013 | DONE |
+| T-027 | Tests: demand factor tables | M | T-025, T-007–T-009, T-013 | DONE |
 | T-028 | Tests: panel schedule slot locking and pre-populate | M | T-025, T-016–T-020 | TODO |
 | T-029 | Tests: worksheet save/load and UI behavior | M | T-025, T-022–T-024 | TODO |
 
@@ -78,20 +78,20 @@ Set up the Playwright test infrastructure in `tests/`.
 
 <acceptance_criteria>
 
-- [ ] `node --version` >= 20.x verified before installing; existing Node used if compatible
-- [ ] `cd tests && npm install` installs `@playwright/test` without errors
-- [ ] `npx playwright install chromium` downloads Chromium browser
-- [ ] `npx playwright test` from `tests/` runs all spec files and exits with code 0 (or code 1 with test failures listed)
-- [ ] `nec-load-calc.html` is accessible at `http://localhost:3000/nec-load-calc.html` when webServer is running
-- [ ] All fixture JSON files present and valid
-- [ ] `expected-optional.json` values verified against hand calculation from nec-calc-reference.md
+- [x] `node --version` >= 20.x verified before installing; existing Node used if compatible
+- [x] `cd tests && npm install` installs `@playwright/test` without errors
+- [x] `npx playwright install chromium` downloads Chromium browser
+- [x] `npx playwright test` from `tests/` runs all spec files and exits with code 0 (or code 1 with test failures listed)
+- [x] `nec-load-calc.html` is accessible at `http://localhost:3000/nec-load-calc.html` when webServer is running
+- [x] All fixture JSON files present and valid
+- [x] `expected-optional.json` values verified against hand calculation from nec-calc-reference.md
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- This ticket is the test infrastructure — it is not itself tested
-- Fixture values must be independently verified before committing
+- [x] This ticket is the test infrastructure — it is not itself tested
+- [x] Fixture values must be independently verified before committing
 
 </test_requirements>
 
@@ -149,8 +149,8 @@ Each spec follows this pattern:
 
 <test_requirements>
 
-- All TCs listed above are P1 — must all pass
-- Report DOM must expose `data-total-calc`, `data-total-amps`, `data-rec-service` attributes for reliable querying
+- [x] All TCs listed above are P1 — must all pass
+- [x] Report DOM must expose `data-total-calc`, `data-total-amps`, `data-rec-service` attributes for reliable querying
 
 </test_requirements>
 
@@ -206,8 +206,8 @@ Each test sets one or more load rows to a specific qty and VA, calculates, and r
 
 <test_requirements>
 
-- All P1. No tolerance — VA values must be exact integers matching the formulas
-- TC-39/TC-40 clarification: "4 units" means 4 separate appliance rows each with qty=1, triggering the 75% rule; each row individually has qty=1 but total count of 220.53 appliances ≥ 4
+- [x] All P1. No tolerance — VA values must be exact integers matching the formulas
+- [x] TC-39/TC-40 clarification: "4 units" means 4 separate appliance rows each with qty=1, triggering the 75% rule; each row individually has qty=1 but total count of 220.53 appliances ≥ 4
 
 </test_requirements>
 
@@ -261,8 +261,8 @@ For pre-populate tests: first run a calculation, then click "Pre-populate Panel 
 
 <test_requirements>
 
-- Playwright alert handling: `page.on('dialog', d => d.accept())` or `d.dismiss()` depending on test
-- For TC-61: use `page.on('dialog', dialog => dialog.dismiss())` to test cancel path
+- [ ] Playwright alert handling: `page.on('dialog', d => d.accept())` or `d.dismiss()` depending on test
+- [ ] For TC-61: use `page.on('dialog', dialog => dialog.dismiss())` to test cancel path
 
 </test_requirements>
 
@@ -327,9 +327,9 @@ Write `worksheet-io.spec.js` and `ui-behavior.spec.js`.
 
 <test_requirements>
 
-- Download interception: `const [download] = await Promise.all([page.waitForEvent('download'), page.click('#btn-save')])`; read with `download.path()` and `fs.readFileSync`
-- Dialog interception: `page.once('dialog', d => d.dismiss())` before triggering load
-- File load: `await page.locator('#file-input').setInputFiles(path.join(__dirname, 'fixtures/project-full.json'))`
+- [ ] Download interception: `const [download] = await Promise.all([page.waitForEvent('download'), page.click('#btn-save')])`; read with `download.path()` and `fs.readFileSync`
+- [ ] Dialog interception: `page.once('dialog', d => d.dismiss())` before triggering load
+- [ ] File load: `await page.locator('#file-input').setInputFiles(path.join(__dirname, 'fixtures/project-full.json'))`
 
 </test_requirements>
 

@@ -13,13 +13,13 @@
 
 | ID | Title | Size | Depends On | Status |
 |----|-------|------|------------|--------|
-| T-006 | Load class and load definition constants | S | — | TODO |
-| T-007 | DFS — Demand Factor Service | M | T-006 | TODO |
-| T-008 | IR — Input Reader | M | T-004, T-006, T-007 | TODO |
-| T-009 | CE — Optional Method (NEC 220.82) | M | T-007, T-008 | TODO |
-| T-010 | CE — Standard Method (NEC 220.40+) | M | T-007, T-008 | TODO |
-| T-011 | CE — Measured Load Method (NEC 220.87) | M | T-007, T-008 | TODO |
-| T-012 | Calculate button: orchestration and validation | S | T-003, T-008, T-009, T-010, T-011 | TODO |
+| T-006 | Load class and load definition constants | S | — | DONE |
+| T-007 | DFS — Demand Factor Service | M | T-006 | DONE |
+| T-008 | IR — Input Reader | M | T-004, T-006, T-007 | DONE |
+| T-009 | CE — Optional Method (NEC 220.82) | M | T-007, T-008 | DONE |
+| T-010 | CE — Standard Method (NEC 220.40+) | M | T-007, T-008 | DONE |
+| T-011 | CE — Measured Load Method (NEC 220.87) | M | T-007, T-008 | DONE |
+| T-012 | Calculate button: orchestration and validation | S | T-003, T-008, T-009, T-010, T-011 | DONE |
 
 ---
 
@@ -43,19 +43,19 @@ Define the `Load` class and the three static definition arrays (`FIXED_DEFS`, `H
 
 <acceptance_criteria>
 
-- [ ] `Load` class constructor accepts `{id, description, ratedVA, voltage, quantity, dfAuto, dfVal, note, necRef}` with correct defaults
-- [ ] `load.connectedVA` getter returns `ratedVA * quantity`
-- [ ] `FIXED_DEFS` contains exactly 9 entries matching nec-calc-reference.md §11 (range, cooktop, oven, dryer, dishwasher, disposal, microwave, waterheater, compactor) with correct defaultVA, voltage, necRef, dfAuto values
-- [ ] `HVAC_DEFS` contains exactly 5 entries (ac, heatpump, elec-heat, aux-heat, furnace) with correct dfVal (1.0 or 0.65)
-- [ ] `SPECIAL_DEFS` contains exactly 7 entries (ev, hottub, pool, sauna, solar, battery, workshop); solar has dfVal = -1.0
-- [ ] `STATE_CODES` maps all 50 states + DC; CA/NY/FL/TX have amendment notes
+- [x] `Load` class constructor accepts `{id, description, ratedVA, voltage, quantity, dfAuto, dfVal, note, necRef}` with correct defaults
+- [x] `load.connectedVA` getter returns `ratedVA * quantity`
+- [x] `FIXED_DEFS` contains exactly 9 entries matching nec-calc-reference.md §11 (range, cooktop, oven, dryer, dishwasher, disposal, microwave, waterheater, compactor) with correct defaultVA, voltage, necRef, dfAuto values
+- [x] `HVAC_DEFS` contains exactly 5 entries (ac, heatpump, elec-heat, aux-heat, furnace) with correct dfVal (1.0 or 0.65)
+- [x] `SPECIAL_DEFS` contains exactly 7 entries (ev, hottub, pool, sauna, solar, battery, workshop); solar has dfVal = -1.0
+- [x] `STATE_CODES` maps all 50 states + DC; CA/NY/FL/TX have amendment notes
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- No dedicated E2E tests — verified indirectly by all calculation tests
-- Inline: `new Load({id:'x', description:'X', ratedVA:1000, quantity:2}).connectedVA === 2000`
+- [x] No dedicated E2E tests — verified indirectly by all calculation tests
+- [x] Inline: `new Load({id:'x', description:'X', ratedVA:1000, quantity:2}).connectedVA === 2000`
 
 </test_requirements>
 
@@ -115,9 +115,9 @@ Methods:
 
 <test_requirements>
 
-- E2E TC-30 through TC-45: all demand factor table cases
-- E2E TC-18, TC-19, TC-20 (service size): covered by recService
-- Edge case: `DFS.rangeCalcVA` must apply percentage to **combined** nameplate VA of all cooking appliances, not per-unit
+- [x] E2E TC-30 through TC-45: all demand factor table cases
+- [x] E2E TC-18, TC-19, TC-20 (service size): covered by recService
+- [x] Edge case: `DFS.rangeCalcVA` must apply percentage to **combined** nameplate VA of all cooking appliances, not per-unit
 
 </test_requirements>
 
@@ -170,9 +170,9 @@ The `_section(listId, defs)` internal method handles the common fixed/hvac/speci
 
 <test_requirements>
 
-- E2E TC-87, TC-88, TC-89: validation errors shown on Calculate click
-- E2E TC-85, TC-86: disabled rows excluded from IR output
-- All calculation TCs rely on IR producing correct Load objects
+- [x] E2E TC-87, TC-88, TC-89: validation errors shown on Calculate click
+- [x] E2E TC-85, TC-86: disabled rows excluded from IR output
+- [x] All calculation TCs rely on IR producing correct Load objects
 
 </test_requirements>
 
@@ -230,9 +230,9 @@ Sections are filtered with `.filter(Boolean)` — null sections (empty loads) ar
 
 <test_requirements>
 
-- E2E TC-01 through TC-05: Optional Method cases
-- E2E TC-41 through TC-44: HVAC selection and solar offset
-- E2E TC-03: full method integration with appliances + HVAC
+- [x] E2E TC-01 through TC-05: Optional Method cases
+- [x] E2E TC-41 through TC-44: HVAC selection and solar offset
+- [x] E2E TC-03: full method integration with appliances + HVAC
 
 </test_requirements>
 
@@ -279,7 +279,7 @@ Special section NEC ref: `'NEC 220.14'`
 
 <test_requirements>
 
-- E2E TC-10 through TC-14: Standard Method cases
+- [x] E2E TC-10 through TC-14: Standard Method cases
 
 </test_requirements>
 
@@ -322,7 +322,7 @@ Implement `CE.measured(p, fixed, _hvac, _special, custom)`. The measured method 
 
 <test_requirements>
 
-- E2E TC-20 through TC-25: Measured Method cases
+- [x] E2E TC-20 through TC-25: Measured Method cases
 
 </test_requirements>
 
@@ -371,8 +371,8 @@ Wire the **Calculate Load** button to the full calculation pipeline. On click:
 
 <test_requirements>
 
-- E2E TC-87, TC-88, TC-89: validation alerts
-- E2E TC-94: tab switches to Report on success
+- [x] E2E TC-87, TC-88, TC-89: validation alerts
+- [x] E2E TC-94: tab switches to Report on success
 
 </test_requirements>
 

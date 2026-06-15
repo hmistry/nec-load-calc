@@ -13,11 +13,11 @@
 
 | ID | Title | Size | Depends On | Status |
 |----|-------|------|------------|--------|
-| T-001 | HTML file scaffold, CSS design system, three-tab layout | M | — | TODO |
-| T-002 | Code edition selector with state auto-detect and AHJ disclaimer | M | T-001 | TODO |
-| T-003 | Building & service parameters form | M | T-001 | TODO |
-| T-004 | Load grid sections: Fixed, HVAC, Special, Custom (LRB module) | M | T-001, T-005 | TODO |
-| T-005 | FMT module: Title Case / Sentence Case + residential disclaimer | S | T-001 | TODO |
+| T-001 | HTML file scaffold, CSS design system, three-tab layout | M | — | DONE |
+| T-002 | Code edition selector with state auto-detect and AHJ disclaimer | M | T-001 | DONE |
+| T-003 | Building & service parameters form | M | T-001 | DONE |
+| T-004 | Load grid sections: Fixed, HVAC, Special, Custom (LRB module) | M | T-001, T-005 | DONE |
+| T-005 | FMT module: Title Case / Sentence Case + residential disclaimer | S | T-001 | DONE |
 
 ---
 
@@ -43,22 +43,22 @@ Use IBM Plex Sans (body) and IBM Plex Mono (monospace/stamps) from Google Fonts 
 
 <acceptance_criteria>
 
-- [ ] File is named `nec-load-calc.html` and opens correctly from the filesystem in Chrome
-- [ ] Three tabs render: "Load Calculator", "Report", "Panel Schedule"; clicking each shows only that panel
-- [ ] CSS custom properties defined in `:root` for all colors (`--bg`, `--surface`, `--accent`, `--danger`, etc.), fonts, and border radii
-- [ ] Card layout (`.card`, `.card-header`, `.card-body`) renders correctly with header icon + title
-- [ ] Load grid header (7-column: Description | VA | Voltage | Qty | Demand Factor | Note | Remove) renders at correct proportions
-- [ ] `.disabled-row` class sets `opacity: 0.4`
-- [ ] Print media: `body.print-report` shows only Tab 2; `body.print-panel` shows only Tab 3; neither shows Tab 1
-- [ ] Google Fonts load from CDN; app is still functional (readable) if CDN unavailable
-- [ ] App header shows "NECLoadCalc" logo and top-bar action buttons (non-functional placeholders in this ticket)
+- [x] File is named `nec-load-calc.html` and opens correctly from the filesystem in Chrome
+- [x] Three tabs render: "Load Calculator", "Report", "Panel Schedule"; clicking each shows only that panel
+- [x] CSS custom properties defined in `:root` for all colors (`--bg`, `--surface`, `--accent`, `--danger`, etc.), fonts, and border radii
+- [x] Card layout (`.card`, `.card-header`, `.card-body`) renders correctly with header icon + title
+- [x] Load grid header (7-column: Description | VA | Voltage | Qty | Demand Factor | Note | Remove) renders at correct proportions
+- [x] `.disabled-row` class sets `opacity: 0.4`
+- [x] Print media: `body.print-report` shows only Tab 2; `body.print-panel` shows only Tab 3; neither shows Tab 1
+- [x] Google Fonts load from CDN; app is still functional (readable) if CDN unavailable
+- [x] App header shows "NECLoadCalc" logo and top-bar action buttons (non-functional placeholders in this ticket)
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- E2E (TC-94): Tab switching shows correct panel
-- Manual: verify print CSS hides inactive tabs in Chrome print preview
+- [x] E2E (TC-94): Tab switching shows correct panel
+- [ ] Manual: verify print CSS hides inactive tabs in Chrome print preview
 
 </test_requirements>
 
@@ -94,22 +94,22 @@ An always-visible disclaimer block must appear below the code card: "Code adopti
 
 <acceptance_criteria>
 
-- [ ] Selecting state CA sets code to CA2022 and shows info banner mentioning "CEC 2022" and California amendments
-- [ ] Selecting state MA sets code to NEC2020
-- [ ] Selecting state TX sets code to TX2023
-- [ ] All remaining states (not CA/NY/FL/TX/AK/CT/HI/MA/MN/MS/NM/VT) set code to NEC2023
-- [ ] Changing Code dropdown after auto-detect shows mismatch warning banner
-- [ ] AHJ disclaimer is always visible regardless of state selection
-- [ ] Info banner is dismissed/replaced when a new state is selected
+- [x] Selecting state CA sets code to CA2022 and shows info banner mentioning "CEC 2022" and California amendments
+- [x] Selecting state MA sets code to NEC2020
+- [x] Selecting state TX sets code to TX2023
+- [x] All remaining states (not CA/NY/FL/TX/AK/CT/HI/MA/MN/MS/NM/VT) set code to NEC2023
+- [x] Changing Code dropdown after auto-detect shows mismatch warning banner
+- [x] AHJ disclaimer is always visible regardless of state selection
+- [x] Info banner is dismissed/replaced when a new state is selected
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- E2E TC-90: CA → CA2022 + banner
-- E2E TC-91: TX → TX2023
-- E2E TC-92: MA → NEC2020
-- E2E TC-93: override code → mismatch warning
+- [x] E2E TC-90: CA → CA2022 + banner
+- [x] E2E TC-91: TX → TX2023
+- [x] E2E TC-92: MA → NEC2020
+- [x] E2E TC-93: override code → mismatch warning
 
 </test_requirements>
 
@@ -146,21 +146,21 @@ When Measured Load is selected, show additional fields: `measured-kw` (Max 12-mo
 
 <acceptance_criteria>
 
-- [ ] All fields render with correct input types, labels, and default values
-- [ ] Construction Type = New: Measured Load radio is disabled; Optional selected by default
-- [ ] Construction Type = Existing: all three method radios are enabled
-- [ ] Switching New → Existing → New: method resets to Optional; Measured radio re-disables
-- [ ] Selecting Measured Load method shows `#measured-fields` section; deselecting hides it
-- [ ] SA Circuits minimum selectable value is 2; Laundry minimum is 1
-- [ ] Voltage system radio defaults to 120/240V
+- [x] All fields render with correct input types, labels, and default values
+- [x] Construction Type = New: Measured Load radio is disabled; Optional selected by default
+- [x] Construction Type = Existing: all three method radios are enabled
+- [x] Switching New → Existing → New: method resets to Optional; Measured radio re-disables
+- [x] Selecting Measured Load method shows `#measured-fields` section; deselecting hides it
+- [x] SA Circuits minimum selectable value is 2; Laundry minimum is 1
+- [x] Voltage system radio defaults to 120/240V
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- E2E TC-24: Measured Method radio disabled on New construction
-- E2E TC-25: Switching Existing → New resets method
-- E2E TC-87, TC-88, TC-89: validation (handled in IR ticket, but form structure needed here)
+- [x] E2E TC-24: Measured Method radio disabled on New construction
+- [x] E2E TC-25: Switching Existing → New resets method
+- [x] E2E TC-87, TC-88, TC-89: validation (handled in IR ticket, but form structure needed here)
 
 </test_requirements>
 
@@ -198,12 +198,12 @@ Pre-defined rows populated from `FIXED_DEFS`, `HVAC_DEFS`, `SPECIAL_DEFS` arrays
 
 <acceptance_criteria>
 
-- [ ] Fixed Appliances section renders 9 rows (range through compactor) from `FIXED_DEFS`; all start qty=0 and dimmed
-- [ ] HVAC section renders 5 rows from `HVAC_DEFS`; all start qty=0 and dimmed
-- [ ] Special Loads section renders 7 rows from `SPECIAL_DEFS`; all start qty=0 and dimmed
-- [ ] Setting qty to 1 on any row removes `.disabled-row`; setting back to 0 restores it
-- [ ] Rows with `dfAuto:true` show "Auto (NEC)" badge with tooltip; rows with `dfAuto:false` show numeric input
-- [ ] "Add Custom Load" appends a blank custom row; clicking ✕ removes only that row
+- [x] Fixed Appliances section renders 9 rows (range through compactor) from `FIXED_DEFS`; all start qty=0 and dimmed
+- [x] HVAC section renders 5 rows from `HVAC_DEFS`; all start qty=0 and dimmed
+- [x] Special Loads section renders 7 rows from `SPECIAL_DEFS`; all start qty=0 and dimmed
+- [x] Setting qty to 1 on any row removes `.disabled-row`; setting back to 0 restores it
+- [x] Rows with `dfAuto:true` show "Auto (NEC)" badge with tooltip; rows with `dfAuto:false` show numeric input
+- [x] "Add Custom Load" appends a blank custom row; clicking ✕ removes only that row
 - [ ] Custom rows have editable description, VA, voltage, qty (min 1), demand factor, note fields
 - [ ] Info boxes display correct text for each section
 
@@ -211,10 +211,10 @@ Pre-defined rows populated from `FIXED_DEFS`, `HVAC_DEFS`, `SPECIAL_DEFS` arrays
 
 <test_requirements>
 
-- E2E TC-85: qty=0 adds .disabled-row
-- E2E TC-86: qty=1 removes .disabled-row
-- E2E TC-96: Add Custom Load appends row
-- E2E TC-97: ✕ removes custom row
+- [x] E2E TC-85: qty=0 adds .disabled-row
+- [x] E2E TC-86: qty=1 removes .disabled-row
+- [x] E2E TC-96: Add Custom Load appends row
+- [x] E2E TC-97: ✕ removes custom row
 
 </test_requirements>
 
@@ -250,19 +250,19 @@ Also add the residential-only scope disclaimer to the UI — a permanently visib
 
 <acceptance_criteria>
 
-- [ ] `FMT.title("smith residence")` returns `"Smith Residence"`
-- [ ] `FMT.sentence("NEED TO VERIFY")` returns `"Need to verify"`
-- [ ] Project fields (name, address, city, calculated-by) apply Title Case on blur
-- [ ] Load note fields apply Sentence Case on blur
-- [ ] Residential disclaimer is visible on Tab 1: text includes "Residential" and "NEC Article 220"
-- [ ] `FMT.applyAll()` is callable and applies formatting to all relevant fields
+- [x] `FMT.title("smith residence")` returns `"Smith Residence"`
+- [x] `FMT.sentence("NEED TO VERIFY")` returns `"Need to verify"`
+- [x] Project fields (name, address, city, calculated-by) apply Title Case on blur
+- [x] Load note fields apply Sentence Case on blur
+- [x] Residential disclaimer is visible on Tab 1: text includes "Residential" and "NEC Article 220"
+- [x] `FMT.applyAll()` is callable and applies formatting to all relevant fields
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- No dedicated E2E tests for casing; covered incidentally by worksheet round-trip tests
-- Manual: type lowercase in project name field, tab away → Title Case applied
+- [ ] No dedicated E2E tests for casing; covered incidentally by worksheet round-trip tests
+- [ ] Manual: type lowercase in project name field, tab away → Title Case applied
 
 </test_requirements>
 

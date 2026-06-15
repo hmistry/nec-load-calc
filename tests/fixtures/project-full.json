@@ -1,0 +1,77 @@
+{
+  "_app": "nec-load-calc-residential",
+  "_schema": "1.1",
+  "_exported": "2026-06-14T12:00:00.000Z",
+  "project": {
+    "name": "Full Test Project",
+    "address": "200 Sample Ave",
+    "city": "Austin",
+    "state": "TX",
+    "zip": "78701",
+    "by": "J. Engineer PE",
+    "occupancy": "single-family",
+    "isNew": true,
+    "sqft": "2400",
+    "voltageSystem": "240",
+    "serviceSize": "auto",
+    "panelCount": "1",
+    "saCircuits": "3",
+    "laundryCircuits": "1",
+    "calcMethod": "optional",
+    "code": "TX2023",
+    "measuredKw": "",
+    "measuredAddVa": ""
+  },
+  "loads": {
+    "fixed": [
+      { "id": "range",       "va": "12000", "voltage": "240", "qty": "1", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "cooktop",     "va": "7200",  "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "oven",        "va": "5000",  "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "dryer",       "va": "5000",  "voltage": "240", "qty": "1", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "dishwasher",  "va": "1500",  "voltage": "120", "qty": "1", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "disposal",    "va": "900",   "voltage": "120", "qty": "1", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "microwave",   "va": "1500",  "voltage": "120", "qty": "1", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "waterheater", "va": "4500",  "voltage": "240", "qty": "1", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "compactor",   "va": "1500",  "voltage": "120", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" }
+    ],
+    "hvac": [
+      { "id": "ac",        "va": "24000", "voltage": "240", "qty": "1", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "heatpump",  "va": "0",     "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "elec-heat", "va": "0",     "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "aux-heat",  "va": "0",     "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "furnace",   "va": "0",     "voltage": "120", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" }
+    ],
+    "special": [
+      { "id": "ev",       "va": "9600", "voltage": "240", "qty": "1", "dfMode": "auto", "dfValue": "", "note": "Level 2 EVSE" },
+      { "id": "hottub",   "va": "6000", "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "pool",     "va": "2000", "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "sauna",    "va": "6000", "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "solar",    "va": "0",    "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "battery",  "va": "0",    "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "workshop", "va": "0",    "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" }
+    ],
+    "custom": [
+      { "desc": "Shop Compressor", "va": "3000", "voltage": "240", "qty": "1", "df": "1.00", "note": "Separate circuit" }
+    ]
+  },
+  "panel": {
+    "name": "Panel A — Main",
+    "mainBreaker": "200",
+    "slots": "40",
+    "voltage": "240",
+    "bus": "200",
+    "location": "Garage North Wall",
+    "L": [
+      { "num": 1, "type": "1P",  "desc": "General Lighting",   "amps": "20", "va": 0, "tanB": null },
+      { "num": 3, "type": "2P",  "desc": "Range",              "amps": "50", "va": 0, "tanB": null },
+      { "num": 5, "type": "TanA","desc": "Dishwasher",         "amps": "20", "va": 0, "tanB": { "desc": "Disposal", "amps": "20", "va": 0 } },
+      { "num": 7, "type": "1P",  "desc": "",                   "amps": "",   "va": 0, "tanB": null }
+    ],
+    "R": [
+      { "num": 2, "type": "1P",  "desc": "Small Appliance Ckt 1","amps": "20", "va": 0, "tanB": null },
+      { "num": 4, "type": "1P",  "desc": "Small Appliance Ckt 2","amps": "20", "va": 0, "tanB": null },
+      { "num": 6, "type": "2P",  "desc": "Dryer",              "amps": "30", "va": 0, "tanB": null },
+      { "num": 8, "type": "1P",  "desc": "",                   "amps": "",   "va": 0, "tanB": null }
+    ]
+  }
+}

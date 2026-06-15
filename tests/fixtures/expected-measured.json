@@ -1,0 +1,13 @@
+{
+  "_note": "Hand-calculated from nec-calc-reference.md. Inputs: existing construction, measuredKW=15, no additional loads, voltage=240.",
+  "_calculation": {
+    "existingCalc": 18750,
+    "formula": "15 kW * 1000 * 1.25 = 18,750 VA"
+  },
+  "totalCalc": 18750,
+  "totalAmps": 79,
+  "recService": 100,
+  "sections": [
+    { "id": "measured", "calcVA": 18750 }
+  ]
+}

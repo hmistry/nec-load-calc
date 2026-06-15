@@ -69,9 +69,9 @@ All input events call `PC._onInput(e)` which writes the value back to the slot a
 
 <test_requirements>
 
-- E2E TC-63: slot count change resets and re-renders
-- E2E TC-57: TanA slot shows Row B inputs
-- E2E TC-50 through TC-56: slot locking (covered in T-017)
+- [ ] E2E TC-63: slot count change resets and re-renders
+- [ ] E2E TC-57: TanA slot shows Row B inputs
+- [ ] E2E TC-50 through TC-56: slot locking (covered in T-017)
 
 </test_requirements>
 
@@ -138,15 +138,15 @@ Event handler is attached using event delegation on `#ps-tbody` — not per-cell
 
 <test_requirements>
 
-- E2E TC-50: 2P valid placement
-- E2E TC-51: 2P into already-locked slot
-- E2E TC-52: 2P at last slot
-- E2E TC-53: undo 2P → unlock
-- E2E TC-54: 3P valid
-- E2E TC-55: 3P insufficient slots
-- E2E TC-56: undo 3P → unlock two
-- E2E TC-57: TanA Row B appears
-- E2E TC-58: change away from TanA → Row B gone
+- [ ] E2E TC-50: 2P valid placement
+- [ ] E2E TC-51: 2P into already-locked slot
+- [ ] E2E TC-52: 2P at last slot
+- [ ] E2E TC-53: undo 2P → unlock
+- [ ] E2E TC-54: 3P valid
+- [ ] E2E TC-55: 3P insufficient slots
+- [ ] E2E TC-56: undo 3P → unlock two
+- [ ] E2E TC-57: TanA Row B appears
+- [ ] E2E TC-58: change away from TanA → Row B gone
 
 </test_requirements>
 
@@ -204,7 +204,7 @@ Capacity color: ≤75% green, 76–90% amber, >90% red.
 
 <test_requirements>
 
-- E2E TC-62: summary bar values match expected totals
+- [ ] E2E TC-62: summary bar values match expected totals
 
 </test_requirements>
 
@@ -250,7 +250,7 @@ The project header block (`#panel-project-header`) is hidden by default and show
 
 <test_requirements>
 
-- E2E TC-63: slot count change clears data and re-renders
+- [ ] E2E TC-63: slot count change clears data and re-renders
 
 </test_requirements>
 
@@ -303,10 +303,10 @@ Implement `PC.populate(result)`. Called from the "Pre-populate Panel Schedule �
 
 <test_requirements>
 
-- E2E TC-59: first three slots are standard circuits
-- E2E TC-60: 240V loads become 2P
-- E2E TC-61: confirm guard when panel has existing data
-- E2E TC-95: tab switches to Panel after pre-populate
+- [ ] E2E TC-59: first three slots are standard circuits
+- [ ] E2E TC-60: 240V loads become 2P
+- [ ] E2E TC-61: confirm guard when panel has existing data
+- [ ] E2E TC-95: tab switches to Panel after pre-populate
 
 </test_requirements>
 
@@ -351,7 +351,7 @@ Implement print-friendly CSS for the panel schedule and the Print Panel Schedule
 
 <test_requirements>
 
-- Manual print test: Chrome print preview in portrait US Letter
+- [ ] Manual print test: Chrome print preview in portrait US Letter
 
 </test_requirements>
 

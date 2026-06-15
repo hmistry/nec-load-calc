@@ -1,0 +1,21 @@
+{
+  "_note": "Hand-calculated from nec-calc-reference.md. Inputs: sqft=2000, SA=2, laundry=1, range qty=1 @12000VA, dryer qty=1 @5000VA, AC qty=1 @24000VA, EV qty=1 @9600VA, voltage=240.",
+  "_calculation": {
+    "generalTotal": 10500,
+    "generalCalc": 5625,
+    "rangeCalc": 9600,
+    "dryerCalc": 5000,
+    "acCalc": 24000,
+    "evCalc": 9600,
+    "tiers": "3000*100% + 7500*35% = 3000+2625 = 5625"
+  },
+  "totalCalc": 53825,
+  "totalAmps": 225,
+  "recService": 225,
+  "sections": [
+    { "id": "general", "calcVA": 5625  },
+    { "id": "fixed",   "calcVA": 14600 },
+    { "id": "hvac",    "calcVA": 24000 },
+    { "id": "special", "calcVA": 9600  }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "_app": "nec-load-calc-residential",
+  "_schema": "1.1",
+  "_exported": "2026-06-14T12:00:00.000Z",
+  "project": {
+    "name": "No Panel Test",
+    "address": "300 Oak St",
+    "city": "Denver",
+    "state": "CO",
+    "zip": "80202",
+    "by": "Test User",
+    "occupancy": "single-family",
+    "isNew": true,
+    "sqft": "1800",
+    "voltageSystem": "240",
+    "serviceSize": "auto",
+    "panelCount": "1",
+    "saCircuits": "2",
+    "laundryCircuits": "1",
+    "calcMethod": "optional",
+    "code": "NEC2023",
+    "measuredKw": "",
+    "measuredAddVa": ""
+  },
+  "loads": {
+    "fixed": [
+      { "id": "range",       "va": "12000", "voltage": "240", "qty": "1", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "cooktop",     "va": "7200",  "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "oven",        "va": "5000",  "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "dryer",       "va": "5000",  "voltage": "240", "qty": "1", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "dishwasher",  "va": "1500",  "voltage": "120", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "disposal",    "va": "900",   "voltage": "120", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "microwave",   "va": "1500",  "voltage": "120", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "waterheater", "va": "4500",  "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "compactor",   "va": "1500",  "voltage": "120", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" }
+    ],
+    "hvac": [
+      { "id": "ac",        "va": "0", "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "heatpump",  "va": "0", "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "elec-heat", "va": "0", "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "aux-heat",  "va": "0", "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "furnace",   "va": "0", "voltage": "120", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" }
+    ],
+    "special": [
+      { "id": "ev",       "va": "9600", "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "hottub",   "va": "6000", "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "pool",     "va": "2000", "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "sauna",    "va": "6000", "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "solar",    "va": "0",    "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "battery",  "va": "0",    "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" },
+      { "id": "workshop", "va": "0",    "voltage": "240", "qty": "0", "dfMode": "auto", "dfValue": "", "note": "" }
+    ],
+    "custom": []
+  }
+}

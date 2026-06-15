@@ -67,9 +67,9 @@ Implement `RR.render(result)` which writes the complete Tab 2 report HTML from a
 
 <test_requirements>
 
-- All calculation E2E tests (TC-01 through TC-45) read output from the report table DOM to assert correctness
-- Playwright selectors: use `data-` attributes or stable element IDs on total rows for reliable querying
-- E2E TC-94: Calculate → Tab 2 active
+- [ ] All calculation E2E tests (TC-01 through TC-45) read output from the report table DOM to assert correctness
+- [ ] Playwright selectors: use `data-` attributes or stable element IDs on total rows for reliable querying
+- [ ] E2E TC-94: Calculate → Tab 2 active
 
 </test_requirements>
 
@@ -122,7 +122,7 @@ Render the three service summary boxes below the calculation table and the engin
 
 <test_requirements>
 
-- E2E TC-04, TC-05: service size boundary values read from `data-rec-service`
+- [ ] E2E TC-04, TC-05: service size boundary values read from `data-rec-service`
 
 </test_requirements>
 
@@ -172,8 +172,8 @@ body.className = '';
 
 <test_requirements>
 
-- Manual print test: open Chrome print preview; verify layout on US Letter, portrait
-- Playwright: can assert `body.className === 'print-report'` briefly during print trigger (may require intercept)
+- [ ] Manual print test: open Chrome print preview; verify layout on US Letter, portrait
+- [ ] Playwright: can assert `body.className === 'print-report'` briefly during print trigger (may require intercept)
 
 </test_requirements>
 
