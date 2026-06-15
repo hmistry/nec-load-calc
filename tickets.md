@@ -1,0 +1,58 @@
+# Tickets Index: NECLoadCalc
+
+| Feature | File | Tickets | Done | Status |
+|---------|------|---------|------|--------|
+| App Setup & UI Shell | tickets-app-setup.md | 5 | 0 | TODO |
+| Calculation Engine | tickets-calculation-engine.md | 7 | 0 | TODO |
+| Load Calculation Report | tickets-report.md | 3 | 0 | TODO |
+| Panel Schedule | tickets-panel-schedule.md | 6 | 0 | TODO |
+| Worksheet Save / Load | tickets-worksheet-io.md | 3 | 0 | TODO |
+| Playwright Test Suite | tickets-test-suite.md | 5 | 0 | TODO |
+
+**Total: 29 tickets**
+
+## Recommended Build Order
+
+T-025 is set up immediately after the HTML scaffold so the test harness is available throughout the build. Each test ticket follows its feature group — tests are written and run to verify each group before moving on.
+
+```
+T-001  HTML scaffold + CSS + tab layout
+T-025  Playwright setup + fixtures          ← set up early; run tests throughout
+
+── App Setup ──
+T-006  Load class + constants (FIXED_DEFS etc.)
+T-005  FMT module + disclaimer
+T-002  CM module (code auto-detect)
+T-003  Building parameters form
+T-004  LRB + load grid sections
+
+── Calculation Engine ──
+T-007  DFS — Demand Factor Service
+T-008  IR — Input Reader
+T-009  CE — Optional Method
+T-010  CE — Standard Method
+T-011  CE — Measured Load Method
+T-012  Calculate button orchestration
+
+── Report ──
+T-013  RR — Report Renderer
+T-014  Report service summary + disclaimer
+T-015  Print report CSS
+T-026  Tests: calculation methods           ← verify CE + RR before moving on
+T-027  Tests: demand factor tables          ← verify DFS demand factor math
+
+── Panel Schedule ──
+T-016  PC — Slot model + table render
+T-017  PC — Slot locking (2P/3P/Tandem)
+T-018  PC — Summary bar
+T-019  PC — Panel config form
+T-020  PC — Pre-populate from calc result
+T-021  Print panel CSS
+T-028  Tests: panel schedule               ← verify PC before moving on
+
+── Worksheet I/O ──
+T-022  IO — Save Worksheet
+T-023  IO — Load Worksheet
+T-024  Top-bar button wiring
+T-029  Tests: worksheet + UI behavior      ← final verification pass
+```
