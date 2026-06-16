@@ -8,7 +8,7 @@
     "city": "San Diego",
     "state": "CA",
     "zip": "92101",
-    "by": "Test Engineer",
+    "calculatedBy": "Test Engineer",
     "occupancy": "single-family",
     "isNew": true,
     "sqft": "1500",
@@ -18,9 +18,9 @@
     "saCircuits": "2",
     "laundryCircuits": "1",
     "calcMethod": "optional",
-    "code": "CA2022",
-    "measuredKw": "",
-    "measuredAddVa": ""
+    "codeEdition": "CA2022",
+    "measuredKW": "",
+    "measuredAddVA": ""
   },
   "loads": {
     "fixed": [

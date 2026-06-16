@@ -1447,6 +1447,191 @@ const PC = {
 };
 PC.init();
 
+/* ── IO — Worksheet Save / Load (T-022, T-023) ─────────────────── */
+const IO = {
+  save() {
+    FMT.applyAll();
+    const g = id => document.getElementById(id);
+    const data = {
+      _app: APP_ID,
+      _schema: SCHEMA_VERSION,
+      _exported: new Date().toISOString(),
+      project: {
+        name: g('proj-name').value,
+        address: g('proj-address').value,
+        city: g('proj-city').value,
+        state: g('proj-state').value,
+        zip: g('proj-zip').value,
+        calculatedBy: g('proj-by').value,
+        codeEdition: g('code-select').value,
+        occupancy: g('occupancy').value,
+        isNew: document.querySelector('input[name="new-existing"]:checked').value === 'new',
+        sqft: g('sqft').value,
+        voltageSystem: document.querySelector('input[name="voltage"]:checked').value,
+        serviceSize: g('service-size').value,
+        panelCount: g('panel-count').value,
+        saCircuits: g('sa-circuits').value,
+        laundryCircuits: g('laundry-circuits').value,
+        calcMethod: document.querySelector('input[name="calc-method"]:checked').value,
+        measuredKW: g('measured-kw').value,
+        measuredAddVA: g('measured-add-va').value,
+      },
+      loads: {},
+    };
+
+    ['fixed', 'hvac', 'special'].forEach(sec => {
+      const defs = sec === 'fixed' ? FIXED_DEFS : sec === 'hvac' ? HVAC_DEFS : SPECIAL_DEFS;
+      data.loads[sec] = defs.map(def => {
+        const row = document.querySelector(`#${sec}-list [data-id="${def.id}"]`);
+        if (!row) return null;
+        const dfEl = row.querySelector('.load-df');
+        return {
+          id: def.id,
+          va: row.querySelector('.load-va')?.value || '',
+          voltage: row.querySelector('.load-voltage')?.value || '',
+          qty: row.querySelector('.load-qty')?.value || '0',
+          dfMode: row.querySelector('.df-auto') ? 'auto' : 'manual',
+          dfValue: dfEl?.value || '',
+          note: row.querySelector('.load-note')?.value || '',
+        };
+      }).filter(Boolean);
+    });
+
+    data.loads.custom = Array.from(
+      document.querySelectorAll('#custom-list .load-grid-row')
+    ).map(row => ({
+      desc: row.querySelector('.load-desc')?.value || '',
+      va: row.querySelector('.load-va')?.value || '',
+      voltage: row.querySelector('.load-voltage')?.value || '240',
+      qty: row.querySelector('.load-qty')?.value || '1',
+      df: row.querySelector('.load-df')?.value || '1.00',
+      note: row.querySelector('.load-note')?.value || '',
+    }));
+
+    data.panel = {
+      name: g('panel-name').value,
+      mainBreaker: g('panel-main-breaker').value,
+      slots: g('panel-slots').value,
+      voltage: g('panel-voltage').value,
+      bus: g('panel-bus').value,
+      location: g('panel-location').value,
+      L: PC.L.map(s => ({ num: s.num, type: s.type, desc: s.desc, amps: s.amps, va: s.va, tanB: s.tanB })),
+      R: PC.R.map(s => ({ num: s.num, type: s.type, desc: s.desc, amps: s.amps, va: s.va, tanB: s.tanB })),
+    };
+
+    const slug = (data.project.name || '')
+      .replace(/[^a-z0-9]+/gi, '_')
+      .toLowerCase()
+      .slice(0, 30)
+      .replace(/_$/, '') || 'project';
+    const defaultFilename = `${slug}-nec-load-calc.json`;
+    const filename = window.prompt('Save as:', defaultFilename);
+    if (filename === null) return;
+
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  },
+
+  load(file) {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      let data;
+      try { data = JSON.parse(ev.target.result); } catch { alert('Invalid JSON file.'); return; }
+      if (data._app !== APP_ID) {
+        if (!confirm('This may not be a NECLoadCalc file. Import anyway?')) return;
+      }
+
+      const g = id => document.getElementById(id);
+      const sv = (id, v) => { const el = g(id); if (el && v != null) el.value = v; };
+      const p = data.project || {};
+      sv('proj-name', p.name);
+      sv('proj-address', p.address);
+      sv('proj-city', p.city);
+      sv('proj-zip', p.zip);
+      sv('proj-by', p.calculatedBy);
+      sv('sqft', p.sqft);
+      sv('service-size', p.serviceSize);
+      sv('panel-count', p.panelCount);
+      sv('sa-circuits', p.saCircuits);
+      sv('laundry-circuits', p.laundryCircuits);
+      sv('measured-kw', p.measuredKW);
+      sv('measured-add-va', p.measuredAddVA);
+      sv('code-select', p.codeEdition);
+      sv('occupancy', p.occupancy);
+      if (p.state) { g('proj-state').value = p.state; CM.detect(); }
+      if (p.voltageSystem) document.querySelector(`input[name="voltage"][value="${p.voltageSystem}"]`)?.click();
+      if (p.isNew !== undefined) document.querySelector(`input[name="new-existing"][value="${p.isNew ? 'new' : 'existing'}"]`)?.click();
+      if (p.calcMethod) document.querySelector(`input[name="calc-method"][value="${p.calcMethod}"]`)?.click();
+
+      const restoreSec = sec => {
+        (data.loads?.[sec] || []).forEach(saved => {
+          const row = document.querySelector(`#${sec}-list [data-id="${saved.id}"]`);
+          if (!row) return;
+          const s = (cls, v) => { const el = row.querySelector('.' + cls); if (el && v != null && v !== '') el.value = v; };
+          s('load-va', saved.va);
+          s('load-voltage', saved.voltage);
+          s('load-qty', saved.qty);
+          s('load-note', saved.note);
+          const dfEl = row.querySelector('.load-df');
+          if (dfEl && saved.dfValue) dfEl.value = saved.dfValue;
+          row.querySelector('.load-qty').dispatchEvent(new Event('input'));
+        });
+      };
+      restoreSec('fixed');
+      restoreSec('hvac');
+      restoreSec('special');
+
+      const customList = g('custom-list');
+      customList.innerHTML = '';
+      (data.loads?.custom || []).forEach(c => {
+        const row = LRB._customRow();
+        const s = (cls, v) => { const el = row.querySelector('.' + cls); if (el && v != null) el.value = v; };
+        s('load-desc', c.desc);
+        s('load-va', c.va);
+        s('load-voltage', c.voltage);
+        s('load-qty', c.qty);
+        s('load-df', c.df);
+        s('load-note', c.note);
+        customList.appendChild(row);
+      });
+
+      if (data.panel) {
+        const pn = data.panel;
+        const sv2 = (id, v) => { const el = g(id); if (el && v != null && v !== '') el.value = v; };
+        sv2('panel-name', pn.name);
+        sv2('panel-main-breaker', pn.mainBreaker);
+        sv2('panel-slots', pn.slots);
+        sv2('panel-voltage', pn.voltage);
+        sv2('panel-bus', pn.bus);
+        sv2('panel-location', pn.location);
+        if (pn.L && pn.R && pn.slots) {
+          const half = parseInt(pn.slots) / 2;
+          PC.L = Array.from({ length: half }, (_, i) => ({ num: i * 2 + 1, side: 'L', type: '1P', desc: '', amps: '', va: '', tanB: null }));
+          PC.R = Array.from({ length: half }, (_, i) => ({ num: i * 2 + 2, side: 'R', type: '1P', desc: '', amps: '', va: '', tanB: null }));
+          pn.L.forEach(s => { const sl = PC.L.find(x => x.num === s.num); if (sl) Object.assign(sl, { type: s.type, desc: s.desc || '', amps: s.amps || '', va: s.va || '', tanB: s.tanB || null }); });
+          pn.R.forEach(s => { const sl = PC.R.find(x => x.num === s.num); if (sl) Object.assign(sl, { type: s.type, desc: s.desc || '', amps: s.amps || '', va: s.va || '', tanB: s.tanB || null }); });
+          PC._render();
+        }
+      }
+    };
+    reader.readAsText(file);
+  },
+};
+
+/* ── Save / Load button wiring (T-024) ─────────────────────────── */
+document.getElementById('btn-save').addEventListener('click', () => IO.save());
+document.getElementById('file-input').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  IO.load(f);
+  e.target.value = '';
+});
+
 /* ── Pre-populate button (T-020) ────────────────────────────────── */
 document.getElementById('btn-populate-panel').addEventListener('click', () => {
   if (!lastResult) {

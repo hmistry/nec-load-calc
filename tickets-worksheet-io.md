@@ -1,6 +1,6 @@
 # Feature Tickets: Worksheet Save / Load
 
-**Status:** Draft  
+**Status:** DONE  
 **Generated from:** tech_spec.md v1.0  
 **Date:** 2026-06-14  
 **Version:** 1.0  
@@ -13,9 +13,9 @@
 
 | ID | Title | Size | Depends On | Status |
 |----|-------|------|------------|--------|
-| T-022 | IO — Save Worksheet | M | T-003, T-004, T-016 | TODO |
-| T-023 | IO — Load Worksheet | M | T-003, T-004, T-016 | TODO |
-| T-024 | Top-bar Save/Load buttons and file input wiring | S | T-022, T-023 | TODO |
+| T-022 | IO — Save Worksheet | M | T-003, T-004, T-016 | DONE |
+| T-023 | IO — Load Worksheet | M | T-003, T-004, T-016 | DONE |
+| T-024 | Top-bar Save/Load buttons and file input wiring | S | T-022, T-023 | DONE |
 
 ---
 
@@ -57,26 +57,26 @@ slug = name.replace(/[^a-z0-9]+/gi, '_').toLowerCase().slice(0, 30).replace(/_$/
 
 <acceptance_criteria>
 
-- [ ] Downloaded file is valid JSON parseable by `JSON.parse`
-- [ ] `_app === 'nec-load-calc-residential'`; `_schema === '1.1'`
-- [ ] All project fields present in `loads.project` as strings
-- [ ] `loads.fixed` has exactly 9 entries (one per FIXED_DEFS, including qty=0)
-- [ ] `loads.hvac` has exactly 5 entries; `loads.special` has exactly 7 entries
-- [ ] `loads.custom` includes only user-added rows (not fixed/hvac/special)
-- [ ] `panel.L` and `panel.R` arrays serialized with correct num, type, desc, amps, va, tanB
-- [ ] Default filename prompt shows `smith_residence-nec-load-calc.json` for project name "Smith Residence"
-- [ ] Slug capped at 30 chars; runs of non-alphanumeric collapsed to single underscore
-- [ ] Empty project name → filename `project-nec-load-calc.json`
+- [x] Downloaded file is valid JSON parseable by `JSON.parse`
+- [x] `_app === 'nec-load-calc-residential'`; `_schema === '1.1'`
+- [x] All project fields present in `loads.project` as strings
+- [x] `loads.fixed` has exactly 9 entries (one per FIXED_DEFS, including qty=0)
+- [x] `loads.hvac` has exactly 5 entries; `loads.special` has exactly 7 entries
+- [x] `loads.custom` includes only user-added rows (not fixed/hvac/special)
+- [x] `panel.L` and `panel.R` arrays serialized with correct num, type, desc, amps, va, tanB
+- [x] Default filename prompt shows `smith_residence-nec-load-calc.json` for project name "Smith Residence"
+- [x] Slug capped at 30 chars; runs of non-alphanumeric collapsed to single underscore
+- [x] Empty project name → filename `project-nec-load-calc.json`
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- [ ] E2E TC-70: filename slug format
-- [ ] E2E TC-71: slug capped at 30 chars
-- [ ] E2E TC-72: special chars in name → underscores
-- [ ] E2E TC-80: empty name → "project" slug
-- [ ] E2E TC-73: save then load round-trip (joint with T-023)
+- [x] E2E TC-70: filename slug format
+- [x] E2E TC-71: slug capped at 30 chars
+- [x] E2E TC-72: special chars in name → underscores
+- [x] E2E TC-80: empty name → "project" slug
+- [x] E2E TC-73: save then load round-trip (joint with T-023)
 
 </test_requirements>
 
@@ -122,30 +122,30 @@ Implement `IO.load(file)`. Reads a JSON file from a `<input type="file">` change
 
 <acceptance_criteria>
 
-- [ ] Valid worksheet: all project fields restored to saved values
-- [ ] qty=0 rows get `.disabled-row` after restore (fired by input event on qty)
-- [ ] qty>0 rows are not dimmed
-- [ ] State field restored → `CM.detect()` fires → code auto-set → banner shown
-- [ ] isNew=true in JSON → New construction radio selected; isNew=false → Existing selected
-- [ ] calcMethod radio correctly selected (click fires change handler)
-- [ ] Custom rows rebuilt from `data.loads.custom`; blank custom list before rebuild
-- [ ] Panel data restored if `data.panel` present; `PC._render()` called
-- [ ] `data.panel` absent → panel unchanged (not reset)
-- [ ] Invalid JSON → alert shown; no form state changed
-- [ ] Wrong `_app` → confirm shown; cancel aborts; accept proceeds
+- [x] Valid worksheet: all project fields restored to saved values
+- [x] qty=0 rows get `.disabled-row` after restore (fired by input event on qty)
+- [x] qty>0 rows are not dimmed
+- [x] State field restored → `CM.detect()` fires → code auto-set → banner shown
+- [x] isNew=true in JSON → New construction radio selected; isNew=false → Existing selected
+- [x] calcMethod radio correctly selected (click fires change handler)
+- [x] Custom rows rebuilt from `data.loads.custom`; blank custom list before rebuild
+- [x] Panel data restored if `data.panel` present; `PC._render()` called
+- [x] `data.panel` absent → panel unchanged (not reset)
+- [x] Invalid JSON → alert shown; no form state changed
+- [x] Wrong `_app` → confirm shown; cancel aborts; accept proceeds
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- [ ] E2E TC-73: full round-trip (save then load, verify all fields)
-- [ ] E2E TC-74: panel restored from JSON
-- [ ] E2E TC-75: worksheet without panel key (panel unchanged)
-- [ ] E2E TC-76: wrong _app confirm
-- [ ] E2E TC-77: invalid JSON alert
-- [ ] E2E TC-78: qty=0 rows dimmed after load
-- [ ] E2E TC-79: state triggers code detect
-- [ ] E2E TC-80: empty project name
+- [x] E2E TC-73: full round-trip (save then load, verify all fields)
+- [x] E2E TC-74: panel restored from JSON
+- [x] E2E TC-75: worksheet without panel key (panel unchanged)
+- [x] E2E TC-76: wrong _app confirm
+- [x] E2E TC-77: invalid JSON alert
+- [x] E2E TC-78: qty=0 rows dimmed after load
+- [x] E2E TC-79: state triggers code detect
+- [x] E2E TC-80: empty project name
 
 </test_requirements>
 
@@ -182,17 +182,17 @@ Load: `#btn-load` click → programmatically clicks a hidden `<input type="file"
 
 <acceptance_criteria>
 
-- [ ] "Save Worksheet" button in top bar calls `IO.save()`
-- [ ] "Load Worksheet" button opens a file picker filtered to `.json` files
-- [ ] Selecting a file triggers `IO.load(file[0])`
-- [ ] File input value reset after load (so same file can be selected again)
-- [ ] Buttons are visible in top bar on all three tabs
+- [x] "Save Worksheet" button in top bar calls `IO.save()`
+- [x] "Load Worksheet" button opens a file picker filtered to `.json` files
+- [x] Selecting a file triggers `IO.load(file[0])`
+- [x] File input value reset after load (so same file can be selected again)
+- [x] Buttons are visible in top bar on all three tabs
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- [ ] E2E TC-73: full round-trip tests exercise these buttons via `page.setInputFiles()`
+- [x] E2E TC-73: full round-trip tests exercise these buttons via `page.setInputFiles()`
 
 </test_requirements>
 

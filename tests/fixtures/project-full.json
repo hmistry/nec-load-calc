@@ -8,7 +8,7 @@
     "city": "Austin",
     "state": "TX",
     "zip": "78701",
-    "by": "J. Engineer PE",
+    "calculatedBy": "J. Engineer PE",
     "occupancy": "single-family",
     "isNew": true,
     "sqft": "2400",
@@ -18,9 +18,9 @@
     "saCircuits": "3",
     "laundryCircuits": "1",
     "calcMethod": "optional",
-    "code": "TX2023",
-    "measuredKw": "",
-    "measuredAddVa": ""
+    "codeEdition": "TX2023",
+    "measuredKW": "",
+    "measuredAddVA": ""
   },
   "loads": {
     "fixed": [
@@ -62,16 +62,16 @@
     "bus": "200",
     "location": "Garage North Wall",
     "L": [
-      { "num": 1, "type": "1P",  "desc": "General Lighting",   "amps": "20", "va": 0, "tanB": null },
-      { "num": 3, "type": "2P",  "desc": "Range",              "amps": "50", "va": 0, "tanB": null },
-      { "num": 5, "type": "TanA","desc": "Dishwasher",         "amps": "20", "va": 0, "tanB": { "desc": "Disposal", "amps": "20", "va": 0 } },
-      { "num": 7, "type": "1P",  "desc": "",                   "amps": "",   "va": 0, "tanB": null }
+      { "num": 1, "type": "1P",     "desc": "General Lighting",   "amps": "20", "va": "0", "tanB": null },
+      { "num": 3, "type": "2P",     "desc": "Range",              "amps": "50", "va": "0", "tanB": null },
+      { "num": 5, "type": "locked", "desc": "",                   "amps": "",   "va": "0", "tanB": null },
+      { "num": 7, "type": "TanA",   "desc": "Dishwasher",         "amps": "20", "va": "0", "tanB": { "desc": "Disposal", "amps": "20", "va": "0" } }
     ],
     "R": [
-      { "num": 2, "type": "1P",  "desc": "Small Appliance Ckt 1","amps": "20", "va": 0, "tanB": null },
-      { "num": 4, "type": "1P",  "desc": "Small Appliance Ckt 2","amps": "20", "va": 0, "tanB": null },
-      { "num": 6, "type": "2P",  "desc": "Dryer",              "amps": "30", "va": 0, "tanB": null },
-      { "num": 8, "type": "1P",  "desc": "",                   "amps": "",   "va": 0, "tanB": null }
+      { "num": 2, "type": "1P",     "desc": "Small Appliance Ckt 1", "amps": "20", "va": "0", "tanB": null },
+      { "num": 4, "type": "1P",     "desc": "Small Appliance Ckt 2", "amps": "20", "va": "0", "tanB": null },
+      { "num": 6, "type": "2P",     "desc": "Dryer",                 "amps": "30", "va": "0", "tanB": null },
+      { "num": 8, "type": "locked", "desc": "",                      "amps": "",   "va": "0", "tanB": null }
     ]
   }
 }

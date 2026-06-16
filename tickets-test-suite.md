@@ -17,7 +17,7 @@
 | T-026 | Tests: calculation methods (Optional, Standard, Measured) | M | T-025, T-009–T-013 | DONE |
 | T-027 | Tests: demand factor tables | M | T-025, T-007–T-009, T-013 | DONE |
 | T-028 | Tests: panel schedule slot locking and pre-populate | M | T-025, T-016–T-020 | DONE |
-| T-029 | Tests: worksheet save/load and UI behavior | M | T-025, T-022–T-024 | TODO |
+| T-029 | Tests: worksheet save/load and UI behavior | M | T-025, T-022–T-024 | DONE |
 
 ---
 

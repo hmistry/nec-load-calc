@@ -6,8 +6,8 @@
 | Calculation Engine | tickets-calculation-engine.md | 7 | 7 | DONE |
 | Load Calculation Report | tickets-report.md | 3 | 3 | DONE |
 | Panel Schedule | tickets-panel-schedule.md | 6 | 6 | DONE |
-| Worksheet Save / Load | tickets-worksheet-io.md | 3 | 0 | TODO |
-| Playwright Test Suite | tickets-test-suite.md | 5 | 4 | IN PROGRESS |
+| Worksheet Save / Load | tickets-worksheet-io.md | 3 | 3 | DONE |
+| Playwright Test Suite | tickets-test-suite.md | 5 | 5 | DONE |
 
 **Total: 29 tickets**
 
