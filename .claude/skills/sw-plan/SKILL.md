@@ -120,10 +120,13 @@ Generated automatically after all feature ticket files are written. Contains:
 ```
 Do not use a template for this file — write it directly from the feature files produced.
 
+Start with setup tickets for project scaffolding, environment setup, test setup, and shared infrastructure. Then add feature tickets.
+
 #### tickets-{feature-slug}.md (Feature Files — use tickets_template.md)
 - One file per feature group. Derive the slug from the feature name: `## Feature: User Authentication` → `tickets-user-authentication.md`
 - Focus: decompose tech spec into implementable units for that feature.
 - Sizing: S = ~½ day, M = 1–2 days, L = 3–5 days. Split anything larger.
+- Start with setup tickets for project scaffolding, environment setup, test setup, and shared infrastructure. Then follow with feature tickets.
 - **Grouping:** Let the feature boundary drive scope. Target 10–20 tickets per file; if a feature exceeds ~20 tickets, split into sub-features first (e.g. `tickets-auth-core.md`, `tickets-auth-oauth.md`).
 - Each ticket must have testable acceptance criteria and test requirements — the implementation loop depends on these.
 - PM reviews for PRD alignment. QA reviews for test plan alignment.
