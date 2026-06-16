@@ -1220,18 +1220,251 @@ document.getElementById('btn-calculate').addEventListener('click', () => {
   document.getElementById('tab-report').classList.add('active');
 });
 
-/* ── Pre-populate button (T-013 / T-015) ───────────────────────── */
+/* ── PC — Panel Controller (T-016 through T-021) ───────────────── */
+const PC = {
+  L: [],
+  R: [],
+
+  _init(slotCount) {
+    const half = Math.floor(slotCount / 2);
+    this.L = Array.from({ length: half }, (_, i) => ({ num: i * 2 + 1, type: '1P', desc: '', amps: '', va: '', tanB: null }));
+    this.R = Array.from({ length: half }, (_, i) => ({ num: i * 2 + 2, type: '1P', desc: '', amps: '', va: '', tanB: null }));
+  },
+
+  _render() {
+    const tbody = document.getElementById('ps-tbody');
+    tbody.innerHTML = '';
+    for (let i = 0; i < this.L.length; i++) {
+      const L = this.L[i], R = this.R[i];
+      const tanL = L.type === 'TanA', tanR = R.type === 'TanA';
+      const needsB = tanL || tanR;
+      // rowspan=2 on the non-tandem side when one side is tandem
+      const rsL = (!tanL && tanR) ? 2 : 1;
+      const rsR = (tanL && !tanR) ? 2 : 1;
+
+      const trA = document.createElement('tr');
+      trA.innerHTML =
+        this._cellsA(L, 'L', i, rsL) +
+        `<td class="sep-col"${needsB ? ' rowspan="2"' : ''}></td>` +
+        this._cellsA(R, 'R', i, rsR);
+      tbody.appendChild(trA);
+
+      if (needsB) {
+        const trB = document.createElement('tr');
+        trB.className = 'tandem-b-row';
+        if (tanL) trB.innerHTML += this._cellsB(L, 'L', i);
+        if (tanR) trB.innerHTML += this._cellsB(R, 'R', i);
+        tbody.appendChild(trB);
+      }
+    }
+    this._updateSummary();
+  },
+
+  _cellsA(slot, side, idx, rowspan) {
+    const rs = rowspan > 1 ? ` rowspan="${rowspan}"` : '';
+    if (slot.type === 'locked') {
+      const arr = side === 'L' ? this.L : this.R;
+      let parentNum = slot.num - 2;
+      for (let j = idx - 1; j >= 0; j--) {
+        if (arr[j].type === '2P' || arr[j].type === '3P') { parentNum = arr[j].num; break; }
+      }
+      return `<td class="bn ${side} locked"${rs}>—</td>` +
+        `<td${rs}><select disabled data-key="${side}${idx}" data-f="type"><option value="locked" selected>(locked)</option></select></td>` +
+        `<td class="locked-cell" colspan="3"${rs}>↑ ${parentNum}+${slot.num}</td>`;
+    }
+    const opts = ['1P','2P','3P','TanA'].map(t =>
+      `<option value="${t}"${t === slot.type ? ' selected' : ''}>${t}</option>`).join('');
+    return `<td class="bn ${side}"${rs}>${slot.num}</td>` +
+      `<td${rs}><select data-key="${side}${idx}" data-f="type">${opts}</select></td>` +
+      `<td${rs}><input type="text" data-key="${side}${idx}" data-f="desc" value="${slot.desc}" placeholder="Description"></td>` +
+      `<td${rs}><input type="number" data-key="${side}${idx}" data-f="amps" value="${slot.amps}" placeholder="A" min="0"></td>` +
+      `<td${rs}><input type="number" data-key="${side}${idx}" data-f="va" value="${slot.va}" placeholder="VA" min="0"></td>`;
+  },
+
+  _cellsB(slot, side, idx) {
+    const b = slot.tanB || { desc: '', amps: '', va: '' };
+    return `<td class="bn ${side}"></td><td></td>` +
+      `<td><input type="text" data-key="${side}${idx}B" data-f="desc" value="${b.desc}" placeholder="Circuit B"></td>` +
+      `<td><input type="number" data-key="${side}${idx}B" data-f="amps" value="${b.amps}" placeholder="A" min="0"></td>` +
+      `<td><input type="number" data-key="${side}${idx}B" data-f="va" value="${b.va}" placeholder="VA" min="0"></td>`;
+  },
+
+  _onInput(e) {
+    const el = e.target;
+    if (el.tagName === 'SELECT') return;
+    const key = el.dataset.key;
+    if (!key) return;
+    const isB = key.endsWith('B');
+    const realKey = isB ? key.slice(0, -1) : key;
+    const side = realKey[0], idx = parseInt(realKey.slice(1));
+    const arr = side === 'L' ? this.L : this.R;
+    if (!arr[idx]) return;
+    if (isB) {
+      if (!arr[idx].tanB) arr[idx].tanB = { desc: '', amps: '', va: '' };
+      arr[idx].tanB[el.dataset.f] = el.value;
+    } else {
+      arr[idx][el.dataset.f] = el.value;
+    }
+    if (el.dataset.f === 'va') this._updateSummary();
+  },
+
+  _onTypeChange(e) {
+    const el = e.target;
+    if (el.dataset.f !== 'type') return;
+    const side = el.dataset.key[0], idx = parseInt(el.dataset.key.slice(1));
+    const arr = side === 'L' ? this.L : this.R;
+    const slot = arr[idx];
+    const prevType = slot.type, newType = el.value;
+    if (newType === prevType) return;
+
+    // Validate before modifying state
+    if (newType === '2P') {
+      if (!arr[idx + 1] || arr[idx + 1].type === 'locked' || arr[idx + 1].type === 'TanA') {
+        alert(`Cannot place 2P at slot ${slot.num} — insufficient adjacent free slots.`);
+        this._render(); return;
+      }
+    } else if (newType === '3P') {
+      if (!arr[idx + 1] || !arr[idx + 2] ||
+          arr[idx + 1].type === 'locked' || arr[idx + 1].type === 'TanA' ||
+          arr[idx + 2].type === 'locked' || arr[idx + 2].type === 'TanA') {
+        alert(`Cannot place 3P at slot ${slot.num} — insufficient adjacent free slots.`);
+        this._render(); return;
+      }
+    }
+
+    // Unlock slots from previous type
+    if (prevType === '2P' && arr[idx + 1] && arr[idx + 1].type === 'locked') arr[idx + 1].type = '1P';
+    if (prevType === '3P') {
+      if (arr[idx + 1] && arr[idx + 1].type === 'locked') arr[idx + 1].type = '1P';
+      if (arr[idx + 2] && arr[idx + 2].type === 'locked') arr[idx + 2].type = '1P';
+    }
+    if (prevType === 'TanA') slot.tanB = null;
+
+    // Apply new type
+    slot.type = newType;
+    if (newType === '2P') { arr[idx + 1].type = 'locked'; }
+    else if (newType === '3P') { arr[idx + 1].type = 'locked'; arr[idx + 2].type = 'locked'; }
+    else if (newType === 'TanA') { slot.tanB = { desc: '', amps: '', va: '' }; }
+
+    this._render();
+  },
+
+  _updateSummary() {
+    const busVoltage = parseInt(document.getElementById('panel-voltage').value) || 240;
+    const mainBreaker = parseInt(document.getElementById('panel-main-breaker').value) || 200;
+    const slotCount = parseInt(document.getElementById('panel-slots').value) || 40;
+    let totalVA = 0, circuitsUsed = 0;
+    [...this.L, ...this.R].forEach(slot => {
+      if (slot.type === 'locked') return;
+      totalVA += parseInt(slot.va) || 0;
+      if (slot.tanB) totalVA += parseInt(slot.tanB.va) || 0;
+      if (slot.desc || slot.va) circuitsUsed++;
+    });
+    const loadCurrent = (totalVA / busVoltage).toFixed(1);
+    const capPct = Math.round(parseFloat(loadCurrent) / mainBreaker * 100);
+    const capColor = capPct <= 75 ? 'var(--success)' : capPct <= 90 ? 'var(--warn)' : 'var(--danger)';
+    document.getElementById('panel-summary').innerHTML =
+      `<div class="ps-stat"><div class="ps-stat-label">Total Load</div><div class="ps-stat-value">${totalVA.toLocaleString()}</div><div class="ps-stat-sub">VA</div></div>` +
+      `<div class="ps-stat"><div class="ps-stat-label">Load Current</div><div class="ps-stat-value">${loadCurrent}</div><div class="ps-stat-sub">Amps</div></div>` +
+      `<div class="ps-stat"><div class="ps-stat-label">Capacity Used</div><div class="ps-stat-value" style="color:${capColor}">${capPct}%</div><div class="ps-stat-sub">of ${mainBreaker}A main</div></div>` +
+      `<div class="ps-stat"><div class="ps-stat-label">Physical Slots</div><div class="ps-stat-value">${slotCount}</div><div class="ps-stat-sub">${slotCount / 2} pairs</div></div>` +
+      `<div class="ps-stat"><div class="ps-stat-label">Circuits Used</div><div class="ps-stat-value">${circuitsUsed}</div><div class="ps-stat-sub">of ${slotCount} slots</div></div>`;
+  },
+
+  populate(result) {
+    const hasData = [...this.L, ...this.R].some(
+      s => s.type !== 'locked' && (s.desc || s.va || (s.tanB && (s.tanB.desc || s.tanB.va)))
+    );
+    if (hasData && !confirm('Re-populating will reset all circuit assignments. Continue?')) return;
+
+    const slotCount = parseInt(document.getElementById('panel-slots').value) || 40;
+    this._init(slotCount);
+
+    const assigns = [
+      { desc: 'General Lighting', amps: '15', va: '', voltage: 120 },
+      { desc: 'Small Appliance 1', amps: '20', va: '', voltage: 120 },
+      { desc: 'Laundry', amps: '20', va: '', voltage: 120 },
+    ];
+    result.sections.forEach(sec => {
+      if (sec.label === 'General Load') return;
+      sec.rows.forEach(load => {
+        assigns.push({ desc: load.description, amps: '', va: String(Math.max(0, load._cv)), voltage: load.voltage || 240 });
+      });
+    });
+
+    let li = 0, ri = 0;
+    assigns.forEach((a, i) => {
+      const goL = i % 2 === 0;
+      const arr = goL ? this.L : this.R;
+      const idx = goL ? li : ri;
+      if (idx >= arr.length) return;
+      if (a.voltage === 240 && arr[idx + 1] && arr[idx + 1].type !== 'locked' && arr[idx + 1].type !== 'TanA') {
+        arr[idx].type = '2P'; arr[idx + 1].type = 'locked';
+        arr[idx].desc = a.desc; arr[idx].amps = a.amps; arr[idx].va = a.va;
+        if (goL) li += 2; else ri += 2;
+      } else {
+        arr[idx].type = '1P';
+        arr[idx].desc = a.desc; arr[idx].amps = a.amps; arr[idx].va = a.va;
+        if (goL) li += 1; else ri += 1;
+      }
+    });
+
+    const p = result.project;
+    document.getElementById('panel-project-header').style.display = '';
+    document.getElementById('pph-title').textContent = p.name || 'Residential Load Calculation';
+    const meta = [p.address, [p.city, p.state, p.zip].filter(Boolean).join(', ')].filter(Boolean);
+    document.getElementById('pph-meta').textContent = meta.join(' · ');
+    const date = result.generatedAt.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    document.getElementById('pph-stamp').innerHTML =
+      `Code: ${result.codeEdition}<br>Method: ${result.method.replace(/ \(.*\)/, '')}<br>Date: ${date}`;
+
+    this._render();
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(tp => tp.classList.remove('active'));
+    document.querySelector('.tab-btn[data-tab="panel"]').classList.add('active');
+    document.getElementById('tab-panel').classList.add('active');
+  },
+
+  init() {
+    const slotCount = parseInt(document.getElementById('panel-slots').value) || 40;
+    this._init(slotCount);
+    this._render();
+
+    const tbody = document.getElementById('ps-tbody');
+    tbody.addEventListener('change', e => { if (e.target.dataset.f === 'type') this._onTypeChange(e); });
+    tbody.addEventListener('input', e => this._onInput(e));
+
+    document.getElementById('panel-slots').addEventListener('change', function () {
+      PC._init(parseInt(this.value)); PC._render();
+    });
+    document.getElementById('panel-main-breaker').addEventListener('change', () => this._updateSummary());
+    document.getElementById('panel-voltage').addEventListener('change', () => this._updateSummary());
+    document.getElementById('btn-reset-panel').addEventListener('click', () => {
+      this._init(parseInt(document.getElementById('panel-slots').value) || 40);
+      this._render();
+    });
+  },
+};
+PC.init();
+
+/* ── Pre-populate button (T-020) ────────────────────────────────── */
 document.getElementById('btn-populate-panel').addEventListener('click', () => {
-  // PC.populate(lastResult) wired in T-020
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.tab-panel').forEach(tp => tp.classList.remove('active'));
-  document.querySelector('.tab-btn[data-tab="panel"]').classList.add('active');
-  document.getElementById('tab-panel').classList.add('active');
+  if (!lastResult) {
+    alert('Run a calculation first.');
+    return;
+  }
+  PC.populate(lastResult);
 });
 
-/* ── Print buttons (T-015) ─────────────────────────────────────── */
+/* ── Print buttons (T-015 / T-021) ─────────────────────────────── */
 document.getElementById('btn-print-report').addEventListener('click', () => {
   document.body.className = 'print-report';
+  window.print();
+  document.body.className = '';
+});
+
+document.getElementById('btn-print-panel').addEventListener('click', () => {
+  document.body.className = 'print-panel';
   window.print();
   document.body.className = '';
 });

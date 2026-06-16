@@ -13,12 +13,12 @@
 
 | ID | Title | Size | Depends On | Status |
 |----|-------|------|------------|--------|
-| T-016 | PC — Panel slot data model and table render | M | T-001 | TODO |
-| T-017 | PC — Breaker type locking: 2P / 3P / Tandem | M | T-016 | TODO |
-| T-018 | PC — Load summary bar | S | T-016 | TODO |
-| T-019 | PC — Panel configuration form | S | T-001 | TODO |
-| T-020 | PC — Pre-populate from calc result | M | T-013, T-016, T-017 | TODO |
-| T-021 | Print panel CSS and print button | S | T-001, T-016 | TODO |
+| T-016 | PC — Panel slot data model and table render | M | T-001 | DONE |
+| T-017 | PC — Breaker type locking: 2P / 3P / Tandem | M | T-016 | DONE |
+| T-018 | PC — Load summary bar | S | T-016 | DONE |
+| T-019 | PC — Panel configuration form | S | T-001 | DONE |
+| T-020 | PC — Pre-populate from calc result | M | T-013, T-016, T-017 | DONE |
+| T-021 | Print panel CSS and print button | S | T-001, T-016 | DONE |
 
 ---
 
@@ -56,22 +56,22 @@ All input events call `PC._onInput(e)` which writes the value back to the slot a
 
 <acceptance_criteria>
 
-- [ ] Panel table renders correct number of row pairs for selected slot count (e.g. 40 slots = 20 row pairs)
-- [ ] L bus: slot numbers 1, 3, 5, … R bus: 2, 4, 6, …
-- [ ] All slots initially render as empty 1P rows with editable desc/amps/va inputs
-- [ ] Changing `panel-slots` select rebuilds slot arrays and re-renders table (all data cleared)
-- [ ] Locked slots render with `—` number, dimmed cells, disabled type select, `↑ {n-2}+{n}` label
-- [ ] TanA slot: Row B inputs appear in second `<tr>` for that slot index
-- [ ] Input changes update `PC.L[i].desc` / `PC.R[i].desc` (etc.) in the array
-- [ ] `PC._init` and `PC._render` are exposed and callable by other modules
+- [x] Panel table renders correct number of row pairs for selected slot count (e.g. 40 slots = 20 row pairs)
+- [x] L bus: slot numbers 1, 3, 5, … R bus: 2, 4, 6, …
+- [x] All slots initially render as empty 1P rows with editable desc/amps/va inputs
+- [x] Changing `panel-slots` select rebuilds slot arrays and re-renders table (all data cleared)
+- [x] Locked slots render with `—` number, dimmed cells, disabled type select, `↑ {n-2}+{n}` label
+- [x] TanA slot: Row B inputs appear in second `<tr>` for that slot index
+- [x] Input changes update `PC.L[i].desc` / `PC.R[i].desc` (etc.) in the array
+- [x] `PC._init` and `PC._render` are exposed and callable by other modules
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- [ ] E2E TC-63: slot count change resets and re-renders
-- [ ] E2E TC-57: TanA slot shows Row B inputs
-- [ ] E2E TC-50 through TC-56: slot locking (covered in T-017)
+- [x] E2E TC-63: slot count change resets and re-renders
+- [x] E2E TC-57: TanA slot shows Row B inputs
+- [x] E2E TC-50 through TC-56: slot locking (covered in T-017)
 
 </test_requirements>
 
@@ -124,29 +124,29 @@ Event handler is attached using event delegation on `#ps-tbody` — not per-cell
 
 <acceptance_criteria>
 
-- [ ] Selecting 2P on a valid slot: next slot becomes locked; re-render shows locked cell
-- [ ] Selecting 2P at the last slot index: alert shown; type reverts to 1P
-- [ ] Selecting 2P when adjacent slot is already locked: alert shown; reverts
-- [ ] Selecting 2P when adjacent is TanA: alert shown; reverts
-- [ ] Changing 2P back to 1P: adjacent slot unlocked and re-rendered as editable 1P
-- [ ] Selecting 3P on valid slot: next two slots locked
-- [ ] Selecting 3P with only one free adjacent slot: alert shown; reverts to 1P
-- [ ] Selecting TanA: Row B inputs appear in re-rendered table
-- [ ] Changing away from TanA: `tanB` cleared; Row B removed on re-render
+- [x] Selecting 2P on a valid slot: next slot becomes locked; re-render shows locked cell
+- [x] Selecting 2P at the last slot index: alert shown; type reverts to 1P
+- [x] Selecting 2P when adjacent slot is already locked: alert shown; reverts
+- [x] Selecting 2P when adjacent is TanA: alert shown; reverts
+- [x] Changing 2P back to 1P: adjacent slot unlocked and re-rendered as editable 1P
+- [x] Selecting 3P on valid slot: next two slots locked
+- [x] Selecting 3P with only one free adjacent slot: alert shown; reverts to 1P
+- [x] Selecting TanA: Row B inputs appear in re-rendered table
+- [x] Changing away from TanA: `tanB` cleared; Row B removed on re-render
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- [ ] E2E TC-50: 2P valid placement
-- [ ] E2E TC-51: 2P into already-locked slot
-- [ ] E2E TC-52: 2P at last slot
-- [ ] E2E TC-53: undo 2P → unlock
-- [ ] E2E TC-54: 3P valid
-- [ ] E2E TC-55: 3P insufficient slots
-- [ ] E2E TC-56: undo 3P → unlock two
-- [ ] E2E TC-57: TanA Row B appears
-- [ ] E2E TC-58: change away from TanA → Row B gone
+- [x] E2E TC-50: 2P valid placement
+- [x] E2E TC-51: 2P into already-locked slot
+- [x] E2E TC-52: 2P at last slot
+- [x] E2E TC-53: undo 2P → unlock
+- [x] E2E TC-54: 3P valid
+- [x] E2E TC-55: 3P insufficient slots
+- [x] E2E TC-56: undo 3P → unlock two
+- [x] E2E TC-57: TanA Row B appears
+- [x] E2E TC-58: change away from TanA → Row B gone
 
 </test_requirements>
 
@@ -192,19 +192,19 @@ Capacity color: ≤75% green, 76–90% amber, >90% red.
 
 <acceptance_criteria>
 
-- [ ] Total VA updates on every va input change without page reload
-- [ ] Load Current = totalVA / busVoltage (1 decimal place)
-- [ ] Capacity % = round(loadCurrent / mainBreaker × 100)
-- [ ] Capacity color is green at ≤75%, amber at 76–90%, red at >90%
-- [ ] Physical Slots reflects current `#panel-slots` value
-- [ ] Circuits Used counts only slots with non-empty desc or va (locked slots excluded)
-- [ ] Summary updates when `#panel-main-breaker` or `#panel-voltage` changes
+- [x] Total VA updates on every va input change without page reload
+- [x] Load Current = totalVA / busVoltage (1 decimal place)
+- [x] Capacity % = round(loadCurrent / mainBreaker × 100)
+- [x] Capacity color is green at ≤75%, amber at 76–90%, red at >90%
+- [x] Physical Slots reflects current `#panel-slots` value
+- [x] Circuits Used counts only slots with non-empty desc or va (locked slots excluded)
+- [x] Summary updates when `#panel-main-breaker` or `#panel-voltage` changes
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- [ ] E2E TC-62: summary bar values match expected totals
+- [x] E2E TC-62: summary bar values match expected totals
 
 </test_requirements>
 
@@ -239,18 +239,18 @@ The project header block (`#panel-project-header`) is hidden by default and show
 
 <acceptance_criteria>
 
-- [ ] All config fields render with correct defaults: 40 slots, 200A main, 120/240V, 200A bus
-- [ ] Changing Physical Slots resets and re-renders the circuit table (all data cleared)
-- [ ] Available slot options: 20, 24, 30, 40, 42, 54, 66
-- [ ] Available main breaker / bus options: 100, 125, 150, 200, 225, 320, 400
-- [ ] `#panel-project-header` is hidden on page load
-- [ ] Reset Circuits button calls `PC._init` and `PC._render` with current slot count
+- [x] All config fields render with correct defaults: 40 slots, 200A main, 120/240V, 200A bus
+- [x] Changing Physical Slots resets and re-renders the circuit table (all data cleared)
+- [x] Available slot options: 20, 24, 30, 40, 42, 54, 66
+- [x] Available main breaker / bus options: 100, 125, 150, 200, 225, 320, 400
+- [x] `#panel-project-header` is hidden on page load
+- [x] Reset Circuits button calls `PC._init` and `PC._render` with current slot count
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- [ ] E2E TC-63: slot count change clears data and re-renders
+- [x] E2E TC-63: slot count change clears data and re-renders
 
 </test_requirements>
 
@@ -291,22 +291,22 @@ Implement `PC.populate(result)`. Called from the "Pre-populate Panel Schedule �
 
 <acceptance_criteria>
 
-- [ ] L[0] = General Lighting 15A; R[0] = Small Appliance 1 20A; L[1] = Laundry 20A
-- [ ] 240V loads assigned as 2P where adjacent slot is free
-- [ ] 240V load at last available slot falls back to 1P silently (no alert)
-- [ ] `#panel-project-header` is shown after populate with project name and address
-- [ ] Clicking Pre-populate when panel has data shows confirm dialog; Cancel aborts
-- [ ] Clicking Pre-populate when panel is empty proceeds without confirm
-- [ ] Tab 3 becomes active after populate
+- [x] L[0] = General Lighting 15A; R[0] = Small Appliance 1 20A; L[1] = Laundry 20A
+- [x] 240V loads assigned as 2P where adjacent slot is free
+- [x] 240V load at last available slot falls back to 1P silently (no alert)
+- [x] `#panel-project-header` is shown after populate with project name and address
+- [x] Clicking Pre-populate when panel has data shows confirm dialog; Cancel aborts
+- [x] Clicking Pre-populate when panel is empty proceeds without confirm
+- [x] Tab 3 becomes active after populate
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- [ ] E2E TC-59: first three slots are standard circuits
-- [ ] E2E TC-60: 240V loads become 2P
-- [ ] E2E TC-61: confirm guard when panel has existing data
-- [ ] E2E TC-95: tab switches to Panel after pre-populate
+- [x] E2E TC-59: first three slots are standard circuits
+- [x] E2E TC-60: 240V loads become 2P
+- [x] E2E TC-61: confirm guard when panel has existing data
+- [x] E2E TC-95: tab switches to Panel after pre-populate
 
 </test_requirements>
 
@@ -341,11 +341,11 @@ Implement print-friendly CSS for the panel schedule and the Print Panel Schedule
 
 <acceptance_criteria>
 
-- [ ] Clicking "Print Panel Schedule" calls `window.print()`
-- [ ] `body.className` reset to empty after print
-- [ ] Print CSS: only Tab 3 content visible in `print-panel` mode
-- [ ] Circuit table prints with legible font (≥ 10px)
-- [ ] Panel project header (if visible) is included in print output
+- [x] Clicking "Print Panel Schedule" calls `window.print()`
+- [x] `body.className` reset to empty after print
+- [x] Print CSS: only Tab 3 content visible in `print-panel` mode
+- [x] Circuit table prints with legible font (≥ 10px)
+- [x] Panel project header (if visible) is included in print output
 
 </acceptance_criteria>
 

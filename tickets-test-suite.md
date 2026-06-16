@@ -16,7 +16,7 @@
 | T-025 | Playwright setup: config, package.json, HTTP server, fixtures | M | T-001 | DONE |
 | T-026 | Tests: calculation methods (Optional, Standard, Measured) | M | T-025, T-009–T-013 | DONE |
 | T-027 | Tests: demand factor tables | M | T-025, T-007–T-009, T-013 | DONE |
-| T-028 | Tests: panel schedule slot locking and pre-populate | M | T-025, T-016–T-020 | TODO |
+| T-028 | Tests: panel schedule slot locking and pre-populate | M | T-025, T-016–T-020 | DONE |
 | T-029 | Tests: worksheet save/load and UI behavior | M | T-025, T-022–T-024 | TODO |
 
 ---
@@ -242,20 +242,20 @@ For pre-populate tests: first run a calculation, then click "Pre-populate Panel 
 
 <acceptance_criteria>
 
-- [ ] TC-50: select 2P on slot 1L → slot 3L select shows "locked"; locked slot inputs disabled
-- [ ] TC-51: slot 3L already locked → attempt 2P there → alert shown; slot stays locked
-- [ ] TC-52: 2P at last L slot → alert shown; reverts to 1P
-- [ ] TC-53: change slot 1L from 2P to 1P → slot 3L becomes editable 1P
-- [ ] TC-54: 3P on slot 1L → slots 3L and 5L locked
-- [ ] TC-55: 3P at slot before last two → alert shown; reverts
-- [ ] TC-56: change 3P to 1P → slots 3L and 5L unlocked
-- [ ] TC-57: TanA on slot 1L → Row B inputs appear in DOM
-- [ ] TC-58: change TanA to 1P → Row B inputs gone from DOM
-- [ ] TC-59: pre-populate from Optional result → L[0]=General Lighting, R[0]=Small Appliance, L[1]=Laundry
-- [ ] TC-60: pre-populate with range load → range circuit assigned as 2P
-- [ ] TC-61: pre-populate with existing data → confirm dialog shown; cancel → no reset; confirm → reset and re-populate
-- [ ] TC-62: enter VA in slots → summary bar total VA updates
-- [ ] TC-63: change Physical Slots from 40 to 30 → table has 15 row pairs; all data cleared
+- [x] TC-50: select 2P on slot 1L → slot 3L select shows "locked"; locked slot inputs disabled
+- [x] TC-51: slot 3L already locked → attempt 2P there → alert shown; slot stays locked
+- [x] TC-52: 2P at last L slot → alert shown; reverts to 1P
+- [x] TC-53: change slot 1L from 2P to 1P → slot 3L becomes editable 1P
+- [x] TC-54: 3P on slot 1L → slots 3L and 5L locked
+- [x] TC-55: 3P at slot before last two → alert shown; reverts
+- [x] TC-56: change 3P to 1P → slots 3L and 5L unlocked
+- [x] TC-57: TanA on slot 1L → Row B inputs appear in DOM
+- [x] TC-58: change TanA to 1P → Row B inputs gone from DOM
+- [x] TC-59: pre-populate from Optional result → L[0]=General Lighting, R[0]=Small Appliance, L[1]=Laundry
+- [x] TC-60: pre-populate with range load → range circuit assigned as 2P
+- [x] TC-61: pre-populate with existing data → confirm dialog shown; cancel → no reset; confirm → reset and re-populate
+- [x] TC-62: enter VA in slots → summary bar total VA updates
+- [x] TC-63: change Physical Slots from 40 to 30 → table has 15 row pairs; all data cleared
 
 </acceptance_criteria>
 

@@ -5,9 +5,9 @@
 | App Setup & UI Shell | tickets-app-setup.md | 5 | 5 | DONE |
 | Calculation Engine | tickets-calculation-engine.md | 7 | 7 | DONE |
 | Load Calculation Report | tickets-report.md | 3 | 3 | DONE |
-| Panel Schedule | tickets-panel-schedule.md | 6 | 0 | TODO |
+| Panel Schedule | tickets-panel-schedule.md | 6 | 6 | DONE |
 | Worksheet Save / Load | tickets-worksheet-io.md | 3 | 0 | TODO |
-| Playwright Test Suite | tickets-test-suite.md | 5 | 3 | IN PROGRESS |
+| Playwright Test Suite | tickets-test-suite.md | 5 | 4 | IN PROGRESS |
 
 **Total: 29 tickets**
 
