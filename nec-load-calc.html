@@ -154,7 +154,7 @@ table.ps-table tr.tandem-b-row td{border-top:1px dashed #b8c0d8}
 .empty-state .icon{font-size:30px;margin-bottom:8px}
 
 @media print{
-  body{background:#fff;font-size:10pt}
+  body{background:#fff;font-size:10pt;--text-2: #1a1d24; --text-3: #444;}
   .top-bar,.tab-bar,.no-print,.action-bar{display:none!important}
   .tab-panel{display:block!important}
   .main-wrap{padding:0;width:100%;min-width:0}
@@ -1630,6 +1630,15 @@ const IO = {
           pn.R.forEach(s => { const sl = PC.R.find(x => x.num === s.num); if (sl) Object.assign(sl, { type: s.type, desc: s.desc || '', amps: s.amps || '', va: s.va || '', tanB: s.tanB || null }); });
           PC._render();
         }
+        const exportDate = data._exported ? new Date(data._exported) : new Date();
+        const dateStr = exportDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+        const methodMap = { optional: 'Optional', standard: 'Standard', measured: 'Measured' };
+        document.getElementById('panel-project-header').style.display = '';
+        document.getElementById('pph-title').textContent = p.name || 'Residential Load Calculation';
+        const meta = [p.address, [p.city, p.state, p.zip].filter(Boolean).join(', ')].filter(Boolean);
+        document.getElementById('pph-meta').textContent = meta.join(' · ');
+        document.getElementById('pph-stamp').innerHTML =
+          `Code: ${p.codeEdition || ''}<br>Method: ${methodMap[p.calcMethod] || ''}<br>Date: ${dateStr}`;
       }
     };
     reader.readAsText(file);

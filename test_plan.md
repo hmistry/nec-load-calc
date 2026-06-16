@@ -213,6 +213,7 @@ tests/
 | TC-78 | P1 | Load: qty=0 rows properly dimmed after restore | Worksheet with mix of qty=0 and qty>0 rows | Load Worksheet | qty=0 rows have .disabled-row class; qty>0 rows do not |
 | TC-79 | P2 | Load: state field triggers code auto-detection | Worksheet with state="CA" | Load Worksheet | Code auto-set to CA2022; AHJ banner shown |
 | TC-80 | P2 | Save: empty project name uses "project" slug | Project name = "" | Click Save Worksheet | Filename = "project-nec-load-calc.json" |
+| TC-81 | P2 | Load: panel project header shown after JSON load with panel data | Worksheet JSON with `panel` key and project name | Load Worksheet | `#panel-project-header` visible; `#pph-title` = project name |
 
 </test_cases>
 

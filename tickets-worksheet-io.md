@@ -146,6 +146,7 @@ Implement `IO.load(file)`. Reads a JSON file from a `<input type="file">` change
 - [x] E2E TC-78: qty=0 rows dimmed after load
 - [x] E2E TC-79: state triggers code detect
 - [x] E2E TC-80: empty project name
+- [x] E2E TC-81: panel project header visible after JSON load with panel data
 
 </test_requirements>
 
