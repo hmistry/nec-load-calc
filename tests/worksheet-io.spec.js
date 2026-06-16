@@ -149,6 +149,14 @@ test('TC-79: saved codeEdition override preserved after CM.detect() on load', as
   await expect(page.locator('#code-select')).toHaveValue('NEC2023');
 });
 
+// TC-81: loading worksheet with panel data shows panel project header
+test('TC-81: panel project header visible after loading worksheet with panel data', async ({ page }) => {
+  await page.locator('#file-input').setInputFiles(FIX('project-full.json'));
+  await page.click('.tab-btn[data-tab="panel"]');
+  await expect(page.locator('#panel-project-header')).toBeVisible();
+  await expect(page.locator('#pph-title')).toHaveText('Full Test Project');
+});
+
 // TC-80: empty project name → slug is "project"
 test('TC-80: empty project name produces "project" slug in filename', async ({ page }) => {
   await page.selectOption('#proj-state', 'TX');
