@@ -682,6 +682,9 @@ const FMT = {
     document.querySelectorAll('.load-note').forEach(el => {
       if (el.value) el.value = FMT.sentence(el.value);
     });
+    document.querySelectorAll('#custom-list .load-desc').forEach(el => {
+      if (el.value) el.value = FMT.title(el.value);
+    });
   },
 };
 
@@ -700,6 +703,13 @@ const FMT = {
     }
   }, true);
 });
+
+/* custom load descriptions: Title Case on blur */
+document.getElementById('custom-list').addEventListener('blur', e => {
+  if (e.target.classList.contains('load-desc') && e.target.value) {
+    e.target.value = FMT.title(e.target.value);
+  }
+}, true);
 
 /* ── Load Worksheet button triggers file input ─────────────────── */
 document.getElementById('btn-load').addEventListener('click', () => {
@@ -1150,6 +1160,10 @@ const RR = {
       `<div class="alert alert-warn" style="margin-top:18px;">
         <span class="alert-icon">⚠</span>
         <div><strong>Engineering estimate only.</strong> All installations require review by a licensed electrician and AHJ approval. Final service size subject to utility requirements and field conditions.</div>
+      </div>
+      <div class="alert alert-warn" style="margin-top:14px;" id="rpt-residential-disclaimer">
+        <span class="alert-icon">⚠</span>
+        <div><strong>Residential use only:</strong> For residential electrical load calculations only — NEC Article 220. Not for commercial or multi-family use. This tool is provided AS-IS, without warranty of any kind. You are solely responsible for all calculations and compliance with your local code. Use at your own risk.</div>
       </div>`;
   },
 
@@ -1188,10 +1202,13 @@ const RR = {
 
   _buildService(result) {
     const p = result.project;
-    const manual = p.serviceSize !== 'auto';
-    const svcNum = manual ? parseInt(p.serviceSize) : result.recService;
-    const svcLabel = manual ? `User specified: ${p.serviceSize}A` : `${result.recService}A`;
-    const svcSub = manual ? 'As specified' : `Next standard size ≥ ${result.totalAmps}A`;
+    const auto = p.serviceSize === 'auto';
+    const recSvc = result.recService;
+    const title = auto ? 'Recommended Service' : 'User Specified Service';
+    const displayNum = auto ? recSvc : parseInt(p.serviceSize);
+    const sub = auto
+      ? `Next standard size ≥ ${result.totalAmps}A`
+      : `Recommended Size: ${recSvc}A`;
     return `
       <div class="svc-box">
         <div class="svc-label">Total Connected Load</div>
@@ -1204,9 +1221,9 @@ const RR = {
         <div class="svc-sub">VA / ${result.totalAmps}A</div>
       </div>
       <div class="svc-box primary">
-        <div class="svc-label">Recommended Service</div>
-        <div class="svc-value" data-rec-service="${svcNum}">${svcLabel}</div>
-        <div class="svc-sub">${svcSub}</div>
+        <div class="svc-label" id="rpt-service-title">${title}</div>
+        <div class="svc-value" data-rec-service="${recSvc}">${displayNum}A</div>
+        <div class="svc-sub" id="rpt-service-sub">${sub}</div>
       </div>`;
   },
 };

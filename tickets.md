@@ -8,8 +8,9 @@
 | Panel Schedule | tickets-panel-schedule.md | 6 | 6 | DONE |
 | Worksheet Save / Load | tickets-worksheet-io.md | 3 | 3 | DONE |
 | Playwright Test Suite | tickets-test-suite.md | 5 | 5 | DONE |
+| UI & Report Enhancements | tickets-ui-report-enhancements.md | 4 | 4 | DONE |
 
-**Total: 29 tickets**
+**Total: 33 tickets**
 
 ## Recommended Build Order
 
