@@ -87,35 +87,36 @@ Note fields on custom rows (already handled by the existing Sentence Case blur d
 
 <description>
 
-Add the residential-scope disclaimer to the bottom of the Report tab (Tab 2), positioned below the existing "engineering estimate only" disclaimer.
+Add the residential-scope disclaimer to the Report tab (Tab 2), rendered as part of the report body. It appears only after a calculation is run — not on the empty report state.
 
 The disclaimer text is the same as on Tab 1:
 > "For residential electrical load calculations only — NEC Article 220. Not for commercial or multi-family use."
 
-This is static HTML — it does not need to be rendered dynamically by `RR.render()`. Place it in the Tab 2 static structure directly below the existing disclaimer block.
+The disclaimer is rendered dynamically by `RR.render()` inside `#rpt-notes`, positioned directly below the "engineering estimate only" alert and above the action buttons.
 
 </description>
 
 <acceptance_criteria>
 
-- [x] The residential disclaimer text is visible on Tab 2 at all times (even before a calculation is run)
-- [x] It appears below the "engineering estimate only" disclaimer
-- [x] It uses identical styling to the Tab 1 disclaimer (same class, same visual weight)
+- [x] The residential disclaimer is NOT visible before a calculation is run (empty report state)
+- [x] After Calculate is clicked, the disclaimer appears in the rendered report
+- [x] It appears directly below the "engineering estimate only" alert, above the Print/Pre-populate buttons
+- [x] It uses alert-warn styling consistent with the engineering estimate alert
 - [x] The disclaimer prints when `body.print-report` is active
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- [x] E2E TC-100: switch to Report tab; assert disclaimer element with "NEC Article 220" text is present and visible
+- [x] E2E TC-100: switch to Report tab before calculating — assert `#rpt-residential-disclaimer` is NOT visible; then fill project basics, calculate, and assert it IS visible and contains "NEC Article 220"
 
 </test_requirements>
 
 <technical_notes>
 
-- The Tab 1 disclaimer is rendered as a static div with a specific class (e.g. `.disclaimer`). Use the same class in Tab 2 to inherit all CSS including print styles.
-- Place immediately after the existing `#rpt-engineering-disclaimer` or equivalent element in the Tab 2 HTML.
-- No JS change needed — pure HTML addition.
+- Rendered inside `rpt-notes` by `RR.render()` as the second alert block, after the engineering estimate alert.
+- Uses `.alert.alert-warn` styling with `id="rpt-residential-disclaimer"`.
+- No static HTML placement — purely dynamic.
 
 </technical_notes>
 
@@ -210,7 +211,7 @@ Write Playwright E2E tests for T-030 (custom description casing), T-031 (disclai
 
 - [x] TC-98: custom load desc blur → Title Case applied
 - [x] TC-99: two custom rows; each desc formatted independently on blur
-- [x] TC-100: Report tab shows disclaimer containing "NEC Article 220" when Tab 2 is active
+- [x] TC-100: Disclaimer is NOT shown on empty report; after calculation it appears in report with "NEC Article 220" text
 - [x] TC-101: service-size=auto → title "Recommended Service" visible in report
 - [x] TC-102: service-size=200, calculated<200 → "User Specified Service" title; displayed value 200; sub-label contains "Recommended Size:"
 - [x] TC-103: service-size=100, calculated>100 → sub-label contains undersized recommendation
@@ -223,7 +224,7 @@ Write Playwright E2E tests for T-030 (custom description casing), T-031 (disclai
 - [x] New file: `tests/ui-report-enhancements.spec.js`
 - [x] TC-98: fill custom desc with lowercase, trigger blur (click elsewhere), assert Title Case
 - [x] TC-99: add two custom rows, fill each desc, blur each, assert both formatted
-- [x] TC-100: `page.click('.tab-btn[data-tab="report"]')` → `expect(page.locator('#tab-report')).toContainText('NEC Article 220')`
+- [x] TC-100: navigate to Report tab before calculating — assert `#rpt-residential-disclaimer` not visible; fill project basics + calculate — assert disclaimer visible and contains "NEC Article 220"
 - [x] TC-101–103: use `fillProjectBasics` + `calculate` helpers; optionally `page.selectOption('#service-size', value)` before calculate; read service title and sub-label text from report
 - [x] TC-104 (regression): run TC-04 equivalent with service-size=auto; assert `data-rec-service` is still the calculated value
 

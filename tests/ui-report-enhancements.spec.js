@@ -28,10 +28,16 @@ test('TC-99: two custom rows each apply Title Case independently', async ({ page
   await expect(descs.nth(1)).toHaveValue('Hvac Unit');
 });
 
-// TC-100: Report tab shows residential disclaimer containing "NEC Article 220"
-test('TC-100: Report tab shows residential disclaimer with NEC Article 220', async ({ page }) => {
+// TC-100: Residential disclaimer appears in Report tab only after a report is rendered
+test('TC-100: Report tab shows residential disclaimer with NEC Article 220 after calculation', async ({ page }) => {
+  // Disclaimer must NOT be present before a calculation is run
   await page.click('.tab-btn[data-tab="report"]');
-  await expect(page.locator('#tab-report')).toBeVisible();
+  await expect(page.locator('#rpt-residential-disclaimer')).not.toBeVisible();
+
+  // After calculation, disclaimer appears below the engineering estimate alert
+  await page.click('.tab-btn[data-tab="inputs"]');
+  await fillProjectBasics(page, { state: 'CA', sqft: '1000' });
+  await calculate(page);
   await expect(page.locator('#rpt-residential-disclaimer')).toBeVisible();
   await expect(page.locator('#rpt-residential-disclaimer')).toContainText('NEC Article 220');
 });
