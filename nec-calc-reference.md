@@ -240,11 +240,15 @@ Calculated VA = round(Total VA × demand%)
 
 Applies to: Dishwasher, Garbage Disposal, Microwave (built-in), Trash Compactor.
 
-```
-If quantity ≥ 4:  Demand Factor = 75%  (0.75)
-If quantity < 4:  Demand Factor = 100% (1.00)
+The 75% demand factor applies when the **total quantity across all four appliance types combined** is ≥ 4 (per NEC 220.53: "where four or more fixed appliances are served by the same feeder or service").
 
-Calculated VA = round(Connected VA × Demand Factor)
+```
+totalQty = sum of qty across all active appliance-type rows (dishwasher + disposal + microwave + compactor)
+
+If totalQty ≥ 4:  Demand Factor = 75%  (0.75)
+If totalQty < 4:  Demand Factor = 100% (1.00)
+
+Calculated VA = round(Connected VA × Demand Factor)   — applied per row
 ```
 
 Where Connected VA = Rated VA × Quantity.

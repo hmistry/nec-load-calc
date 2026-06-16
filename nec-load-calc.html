@@ -945,6 +945,17 @@ const IR = {
         l.necRef = 'NEC Tbl 220.55';
       });
     }
+    // NEC 220.53: 75% when total qty across all appliance types combined ≥ 4
+    const appIds = new Set(['dishwasher', 'disposal', 'microwave', 'compactor']);
+    const appliances = all.filter(l => appIds.has(l.id));
+    if (appliances.length > 0) {
+      const totalQty = appliances.reduce((s, l) => s + l.quantity, 0);
+      const df = totalQty >= 4 ? 0.75 : 1.0;
+      appliances.forEach(l => {
+        l._cv = Math.round(l.connectedVA * df);
+        l._dfLabel = `Auto (NEC 220.53 ${Math.round(df * 100)}%)`;
+      });
+    }
     return all;
   },
   hvac()    { return this._section('hvac-list',    HVAC_DEFS); },
@@ -956,7 +967,8 @@ const IR = {
       const desc = row.querySelector('.load-desc').value.trim();
       const vaStr = row.querySelector('.load-va').value;
       if (!desc && !vaStr) return;
-      const qty = parseInt(row.querySelector('.load-qty').value) || 1;
+      const qty = parseInt(row.querySelector('.load-qty').value) || 0;
+      if (qty === 0) return;
       const ratedVA = parseFloat(vaStr) || 0;
       const voltage = parseInt(row.querySelector('.load-voltage').value);
       const dfVal = parseFloat(row.querySelector('.load-df').value) || 1.0;
@@ -1561,9 +1573,9 @@ const IO = {
       sv('laundry-circuits', p.laundryCircuits);
       sv('measured-kw', p.measuredKW);
       sv('measured-add-va', p.measuredAddVA);
-      sv('code-select', p.codeEdition);
       sv('occupancy', p.occupancy);
       if (p.state) { g('proj-state').value = p.state; CM.detect(); }
+      sv('code-select', p.codeEdition);
       if (p.voltageSystem) document.querySelector(`input[name="voltage"][value="${p.voltageSystem}"]`)?.click();
       if (p.isNew !== undefined) document.querySelector(`input[name="new-existing"][value="${p.isNew ? 'new' : 'existing'}"]`)?.click();
       if (p.calcMethod) document.querySelector(`input[name="calc-method"][value="${p.calcMethod}"]`)?.click();
@@ -1598,6 +1610,7 @@ const IO = {
         s('load-df', c.df);
         s('load-note', c.note);
         customList.appendChild(row);
+        row.querySelector('.load-qty')?.dispatchEvent(new Event('input'));
       });
 
       if (data.panel) {

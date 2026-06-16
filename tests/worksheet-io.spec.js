@@ -141,6 +141,14 @@ test('TC-78: qty=0 rows in loaded worksheet have .disabled-row class', async ({ 
   await expect(page.locator('#fixed-list .load-grid-row[data-id="dryer"]')).toHaveClass(/disabled-row/);
 });
 
+// TC-79: state field triggers CM.detect() on load, but saved codeEdition override is preserved
+// NY auto-detects to NY2020; fixture has codeEdition=NEC2023 (manual override) — must survive import
+test('TC-79: saved codeEdition override preserved after CM.detect() on load', async ({ page }) => {
+  await page.locator('#file-input').setInputFiles(FIX('project-code-override.json'));
+  await expect(page.locator('#proj-state')).toHaveValue('NY');
+  await expect(page.locator('#code-select')).toHaveValue('NEC2023');
+});
+
 // TC-80: empty project name → slug is "project"
 test('TC-80: empty project name produces "project" slug in filename', async ({ page }) => {
   await page.selectOption('#proj-state', 'TX');

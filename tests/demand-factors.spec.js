@@ -101,17 +101,20 @@ test('TC-39: 3 appliance types at qty=1 each → all at 100%', async ({ page }) 
   expect(micro).toBe(1500); // 100%
 });
 
-// TC-40: 4 appliance types at qty=1 each → still 100% per type (75% only when a single type has qty≥4)
-test('TC-40: 4 appliance types at qty=1 each → all at 100% per type', async ({ page }) => {
+// TC-40: 4 appliance types at qty=1 each → all at 75% (totalQty=4 ≥ 4 across types per NEC 220.53)
+// dishwasher: 1500×0.75=1125; disposal: 900×0.75=675; microwave: 1500×0.75=1125; compactor: 1500×0.75=1125
+test('TC-40: 4 appliance types at qty=1 each → all at 75% (total qty ≥ 4)', async ({ page }) => {
   await fillRow(page, 'fixed', 'dishwasher', '1500', '1');
   await fillRow(page, 'fixed', 'disposal',   '900',  '1');
   await fillRow(page, 'fixed', 'microwave',  '1500', '1');
   await fillRow(page, 'fixed', 'compactor',  '1500', '1');
   await calculate(page);
   const dish = await getRowCalcVA(page, 'dishwasher');
+  const disp = await getRowCalcVA(page, 'disposal');
   const comp = await getRowCalcVA(page, 'compactor');
-  expect(dish).toBe(1500); // 100% — qty=1 per type
-  expect(comp).toBe(1500); // 100% — qty=1 per type
+  expect(dish).toBe(1125); // 1500 × 75%
+  expect(disp).toBe(675);  // 900 × 75%
+  expect(comp).toBe(1125); // 1500 × 75%
 });
 
 // Verify 75% applies when a single appliance type has qty≥4
