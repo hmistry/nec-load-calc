@@ -204,8 +204,8 @@ Pre-defined rows populated from `FIXED_DEFS`, `HVAC_DEFS`, `SPECIAL_DEFS` arrays
 - [x] Setting qty to 1 on any row removes `.disabled-row`; setting back to 0 restores it
 - [x] Rows with `dfAuto:true` show "Auto (NEC)" badge with tooltip; rows with `dfAuto:false` show numeric input
 - [x] "Add Custom Load" appends a blank custom row; clicking ✕ removes only that row
-- [ ] Custom rows have editable description, VA, voltage, qty (min 1), demand factor, note fields
-- [ ] Info boxes display correct text for each section
+- [x] Custom rows have editable description, VA, voltage, qty (min 1), demand factor, note fields
+- [x] Info boxes display correct text for each section
 
 </acceptance_criteria>
 
@@ -261,7 +261,7 @@ Also add the residential-only scope disclaimer to the UI — a permanently visib
 
 <test_requirements>
 
-- [ ] No dedicated E2E tests for casing; covered incidentally by worksheet round-trip tests
+- [x] No dedicated E2E tests for casing; covered incidentally by worksheet round-trip tests
 - [ ] Manual: type lowercase in project name field, tab away → Title Case applied
 
 </test_requirements>

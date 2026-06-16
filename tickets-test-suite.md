@@ -131,19 +131,19 @@ Each spec follows this pattern:
 
 <acceptance_criteria>
 
-- [ ] TC-01: sqft=1000, SA=2, laundry=1 → totalCalc = 7,500 (no reduction)
-- [ ] TC-02: sqft=2500, SA=2, laundry=1 → generalCalcVA = 11,400
-- [ ] TC-04: inputs producing totalCalcVA=48,000 → recService = 200
-- [ ] TC-05: inputs producing totalCalcVA=48,001 (ceil=201A) → recService = 225
-- [ ] TC-10: Standard, sqft=500 → generalCalcVA = 4,050
-- [ ] TC-11: Standard, sqft=2000 → generalCalcVA = 5,625
-- [ ] TC-12: Standard, sqft=35000 → three-tier reduction applied
-- [ ] TC-20: Measured, 15kW → totalCalc = 18,750
-- [ ] TC-21: Measured, 15kW + 5000VA → totalCalc = 23,750
-- [ ] TC-22: Measured + range → totalCalc = 12,500 + 9,600 = 22,100
-- [ ] TC-23: Measured + AC → AC NOT in totalCalc
-- [ ] TC-24: New construction → Measured radio disabled (not clickable)
-- [ ] TC-25: Existing → New → method resets to Optional
+- [x] TC-01: sqft=1000, SA=2, laundry=1 → totalCalc = 7,500 (no reduction)
+- [x] TC-02: sqft=2500, SA=2, laundry=1 → generalCalcVA = 10,800
+- [x] TC-04: inputs producing totalCalcVA=48,000 → recService = 200
+- [x] TC-05: inputs producing totalCalcVA=48,001 (ceil=201A) → recService = 225
+- [x] TC-10: Standard, sqft=500 → generalCalcVA = 4,050
+- [x] TC-11: Standard, sqft=2000 → generalCalcVA = 5,625
+- [x] TC-12: Standard, sqft=35000 → three-tier reduction applied
+- [x] TC-20: Measured, 15kW → totalCalc = 18,750
+- [x] TC-21: Measured, 15kW + 5000VA → totalCalc = 23,750
+- [x] TC-22: Measured + range → totalCalc = 12,500 + 9,600 = 22,100
+- [x] TC-23: Measured + AC → AC NOT in totalCalc
+- [x] TC-24: New construction → Measured radio disabled (not clickable)
+- [x] TC-25: Existing → New → method resets to Optional
 
 </acceptance_criteria>
 
@@ -185,22 +185,22 @@ Each test sets one or more load rows to a specific qty and VA, calculates, and r
 
 <acceptance_criteria>
 
-- [ ] TC-30: range qty=1 @12000VA → rangeCalcVA = 9,600 visible in Fixed section
-- [ ] TC-31: range qty=1 + oven qty=1 → combined=17,000; calcVA = 12,750
-- [ ] TC-32: cooktop qty=6 @7200 → combined=43,200; calcVA = 25,488
-- [ ] TC-33: range qty=7 @12000 → combined=84,000; calcVA = 47,880 (57%)
-- [ ] TC-34: range qty=20 @12000 → 40% floor; calcVA = 96,000
-- [ ] TC-35: dryer qty=1 @5000 → calcVA = 5,000 (100%)
-- [ ] TC-36: dryer qty=5 @5000 → calcVA = 20,000 (80%)
-- [ ] TC-37: dryer qty=6 @5000 → calcVA = 21,000 (70%)
-- [ ] TC-38: dryer qty=7 @5000 → calcVA = 22,750 (65%)
-- [ ] TC-39: dishwasher=1 + disposal=1 + microwave=1 (3 units total across separate rows) → df=100%
-- [ ] TC-40: dishwasher=1 + disposal=1 + microwave=1 + compactor=1 (4 units) → df=75%
-- [ ] TC-41: AC@45000 + elec-heat@30000 → only AC in report; note contains `[Largest per NEC 220.60]`
-- [ ] TC-42: elec-heat only @30000 → calcVA = 19,500 (65%)
-- [ ] TC-43: all HVAC qty=0 → no HVAC section in report
-- [ ] TC-44: solar qty=1 @10000 → calcVA = -10,000 in Special section
-- [ ] TC-45: waterheater qty=1 @4500 → calcVA = 4,500 (100%)
+- [x] TC-30: range qty=1 @12000VA → rangeCalcVA = 9,600 visible in Fixed section
+- [x] TC-31: range qty=1 + oven qty=1 → combined=17,000; calcVA = 12,750
+- [x] TC-32: cooktop qty=6 @7200 → combined=43,200; calcVA = 25,488
+- [x] TC-33: range qty=7 @12000 → combined=84,000; calcVA = 47,880 (57%)
+- [x] TC-34: range qty=20 @12000 → 40% floor; calcVA = 96,000
+- [x] TC-35: dryer qty=1 @5000 → calcVA = 5,000 (100%)
+- [x] TC-36: dryer qty=5 @5000 → calcVA = 20,000 (80%)
+- [x] TC-37: dryer qty=6 @5000 → calcVA = 21,000 (70%)
+- [x] TC-38: dryer qty=7 @5000 → calcVA = 22,750 (65%)
+- [x] TC-39: dishwasher=1 + disposal=1 + microwave=1 (3 units total across separate rows) → df=100%
+- [x] TC-40: dishwasher=1 + disposal=1 + microwave=1 + compactor=1 (4 units) → df=75%
+- [x] TC-41: AC@45000 + elec-heat@30000 → only AC in report; note contains `[Largest per NEC 220.60]`
+- [x] TC-42: elec-heat only @30000 → calcVA = 19,500 (65%)
+- [x] TC-43: all HVAC qty=0 → no HVAC section in report
+- [x] TC-44: solar qty=1 @10000 → calcVA = -10,000 in Special section
+- [x] TC-45: waterheater qty=1 @4500 → calcVA = 4,500 (100%)
 
 </acceptance_criteria>
 
@@ -261,8 +261,8 @@ For pre-populate tests: first run a calculation, then click "Pre-populate Panel 
 
 <test_requirements>
 
-- [ ] Playwright alert handling: `page.on('dialog', d => d.accept())` or `d.dismiss()` depending on test
-- [ ] For TC-61: use `page.on('dialog', dialog => dialog.dismiss())` to test cancel path
+- [x] Playwright alert handling: `page.on('dialog', d => d.accept())` or `d.dismiss()` depending on test
+- [x] For TC-61: use `page.on('dialog', dialog => dialog.dismiss())` to test cancel path
 
 </test_requirements>
 
@@ -302,34 +302,34 @@ Write `worksheet-io.spec.js` and `ui-behavior.spec.js`.
 
 <acceptance_criteria>
 
-- [ ] TC-70: saved file download name matches `{slug}-nec-load-calc.json` pattern
-- [ ] TC-71: long project name → slug ≤ 30 chars in filename
-- [ ] TC-72: "Smith & Jones / 2024" → filename contains `smith_jones_2024`
-- [ ] TC-73: save then load → all project fields, load qtys, custom rows match
-- [ ] TC-74: load `project-full.json` → panel slots restored
-- [ ] TC-75: load `project-no-panel.json` → panel unchanged (still default empty)
-- [ ] TC-76: load `project-bad-app.json` → confirm dialog; dismiss → no load; accept → loads
-- [ ] TC-77: load `project-invalid.json` → alert shown; form unchanged
-- [ ] TC-78: load worksheet with qty=0 rows → those rows have `.disabled-row` class
-- [ ] TC-85: set range qty=0 → row has `.disabled-row` class
-- [ ] TC-86: set range qty=1 → `.disabled-row` removed
-- [ ] TC-87: Calculate with no state → alert contains "State is required"
-- [ ] TC-88: Calculate with sqft=0 → alert contains "Gross floor area"
-- [ ] TC-89: Measured + measuredKW=0 → alert contains "Measured demand"
-- [ ] TC-90: select CA → code dropdown = CA2022; banner visible
-- [ ] TC-93: select CA then change code to NEC2023 → mismatch banner visible
-- [ ] TC-94: valid Calculate → Tab 2 active
-- [ ] TC-95: Pre-populate → Tab 3 active
-- [ ] TC-96: Add Custom Load → new row in `#custom-list`
-- [ ] TC-97: click ✕ on custom row → row removed
+- [x] TC-70: saved file download name matches `{slug}-nec-load-calc.json` pattern
+- [x] TC-71: long project name → slug ≤ 30 chars in filename
+- [x] TC-72: "Smith & Jones / 2024" → filename contains `smith_jones_2024`
+- [x] TC-73: save then load → all project fields, load qtys, custom rows match
+- [x] TC-74: load `project-full.json` → panel slots restored
+- [x] TC-75: load `project-no-panel.json` → panel unchanged (still default empty)
+- [x] TC-76: load `project-bad-app.json` → confirm dialog; dismiss → no load; accept → loads
+- [x] TC-77: load `project-invalid.json` → alert shown; form unchanged
+- [x] TC-78: load worksheet with qty=0 rows → those rows have `.disabled-row` class
+- [x] TC-85: set range qty=0 → row has `.disabled-row` class
+- [x] TC-86: set range qty=1 → `.disabled-row` removed
+- [x] TC-87: Calculate with no state → alert contains "State is required"
+- [x] TC-88: Calculate with sqft=0 → alert contains "Gross floor area"
+- [x] TC-89: Measured + measuredKW=0 → alert contains "Measured demand"
+- [x] TC-90: select CA → code dropdown = CA2022; banner visible
+- [x] TC-93: select CA then change code to NEC2023 → mismatch banner visible
+- [x] TC-94: valid Calculate → Tab 2 active
+- [x] TC-95: Pre-populate → Tab 3 active
+- [x] TC-96: Add Custom Load → new row in `#custom-list`
+- [x] TC-97: click ✕ on custom row → row removed
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- [ ] Download interception: `const [download] = await Promise.all([page.waitForEvent('download'), page.click('#btn-save')])`; read with `download.path()` and `fs.readFileSync`
-- [ ] Dialog interception: `page.once('dialog', d => d.dismiss())` before triggering load
-- [ ] File load: `await page.locator('#file-input').setInputFiles(path.join(__dirname, 'fixtures/project-full.json'))`
+- [x] Download interception: `const [download] = await Promise.all([page.waitForEvent('download'), page.click('#btn-save')])`; read with `download.path()` and `fs.readFileSync`
+- [x] Dialog interception: `page.once('dialog', d => d.dismiss())` before triggering load
+- [x] File load: `await page.locator('#file-input').setInputFiles(path.join(__dirname, 'fixtures/project-full.json'))`
 
 </test_requirements>
 

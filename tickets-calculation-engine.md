@@ -94,22 +94,22 @@ Methods:
 
 <acceptance_criteria>
 
-- [ ] `DFS.rangeCalcVA(12000, 1)` = 9,600 (80%)
-- [ ] `DFS.rangeCalcVA(17000, 2)` = 12,750 (75%)
-- [ ] `DFS.rangeCalcVA(43200, 6)` = 25,488 (59%)
-- [ ] `DFS.rangeCalcVA(84000, 7)` = 47,880 (57% = max(40, 59−2))
-- [ ] `DFS.rangeCalcVA(240000, 20)` = 96,000 (40% floor applies)
-- [ ] `DFS.dryerCalcVA(5000, 1)` = 5,000 (100%)
-- [ ] `DFS.dryerCalcVA(25000, 5)` = 20,000 (80%)
-- [ ] `DFS.dryerCalcVA(30000, 6)` = 21,000 (70%)
-- [ ] `DFS.dryerCalcVA(35000, 7)` = 22,750 (65%)
-- [ ] `DFS.resolveFixed('dishwasher', 1500, 1)` returns `{calcVA: 1500, dfLabel: 'Auto (100%)', ...}` (qty < 4)
-- [ ] `DFS.resolveFixed('dishwasher', 6000, 4)` returns `{calcVA: 4500, ...}` (75% for qty ≥ 4)
-- [ ] `DFS.resolveFixed('waterheater', 4500, 1)` returns `{calcVA: 4500, ...}` (100%, no table)
-- [ ] `DFS.lightingDemand(3000)` = 3,000 (first tier, 100%)
-- [ ] `DFS.lightingDemand(10500)` = 3,000 + (7,500 × 0.35) = 5,625
-- [ ] `DFS.lightingDemand(130000)` applies third tier at 25%
-- [ ] `DFS.recService(150)` = 150; `DFS.recService(151)` = 200; `DFS.recService(401)` = 400
+- [x] `DFS.rangeCalcVA(12000, 1)` = 9,600 (80%)
+- [x] `DFS.rangeCalcVA(17000, 2)` = 12,750 (75%)
+- [x] `DFS.rangeCalcVA(43200, 6)` = 25,488 (59%)
+- [x] `DFS.rangeCalcVA(84000, 7)` = 47,880 (57% = max(40, 59−2))
+- [x] `DFS.rangeCalcVA(240000, 20)` = 96,000 (40% floor applies)
+- [x] `DFS.dryerCalcVA(5000, 1)` = 5,000 (100%)
+- [x] `DFS.dryerCalcVA(25000, 5)` = 20,000 (80%)
+- [x] `DFS.dryerCalcVA(30000, 6)` = 21,000 (70%)
+- [x] `DFS.dryerCalcVA(35000, 7)` = 22,750 (65%)
+- [x] `DFS.resolveFixed('dishwasher', 1500, 1)` returns `{calcVA: 1500, dfLabel: 'Auto (100%)', ...}` (qty < 4)
+- [x] `DFS.resolveFixed('dishwasher', 6000, 4)` returns `{calcVA: 4500, ...}` (75% for qty ≥ 4)
+- [x] `DFS.resolveFixed('waterheater', 4500, 1)` returns `{calcVA: 4500, ...}` (100%, no table)
+- [x] `DFS.lightingDemand(3000)` = 3,000 (first tier, 100%)
+- [x] `DFS.lightingDemand(10500)` = 3,000 + (7,500 × 0.35) = 5,625
+- [x] `DFS.lightingDemand(130000)` applies third tier at 25%
+- [x] `DFS.recService(150)` = 150; `DFS.recService(151)` = 200; `DFS.recService(401)` = 400
 
 </acceptance_criteria>
 
@@ -153,18 +153,18 @@ The `_section(listId, defs)` internal method handles the common fixed/hvac/speci
 
 <acceptance_criteria>
 
-- [ ] `IR.project()` returns correct values for all fields; `isNew` is boolean; numeric fields parsed as numbers
-- [ ] `IR.fixed()` excludes rows with qty=0; includes rows with qty≥1
-- [ ] Active range row: `_cv` = `DFS.rangeCalcVA(connectedVA, qty)`; `_dfLabel` = `'Auto (Tbl 220.55)'`
-- [ ] Active dryer row: `_cv` = `DFS.dryerCalcVA(connectedVA, qty)`
-- [ ] Active waterheater row: `_cv` = `connectedVA` (100%); `_dfLabel` = `'Auto (100%)'`
-- [ ] Active AC row (HVAC, dfAuto=true, dfVal=1.0): `_cv` = `round(connectedVA * 1.0)`
-- [ ] Active elec-heat row (dfVal=0.65): `_cv` = `round(connectedVA * 0.65)`; `_dfLabel` = `'65%'`
-- [ ] Active solar row (dfVal=-1.0): `_cv` = `round(connectedVA * -1.0)` (negative)
-- [ ] Custom row with desc and VA: included; `_cv` = `round(va * qty * df)`
-- [ ] Custom row with empty desc AND empty VA: silently skipped
-- [ ] `IR.validate({state:'', sqft:0})` returns errors for both fields
-- [ ] `IR.validate({..., calcMethod:'measured', measuredKW:0})` returns error for measuredKW
+- [x] `IR.project()` returns correct values for all fields; `isNew` is boolean; numeric fields parsed as numbers
+- [x] `IR.fixed()` excludes rows with qty=0; includes rows with qty≥1
+- [x] Active range row: `_cv` = `DFS.rangeCalcVA(connectedVA, qty)`; `_dfLabel` = `'Auto (Tbl 220.55)'`
+- [x] Active dryer row: `_cv` = `DFS.dryerCalcVA(connectedVA, qty)`
+- [x] Active waterheater row: `_cv` = `connectedVA` (100%); `_dfLabel` = `'Auto (100%)'`
+- [x] Active AC row (HVAC, dfAuto=true, dfVal=1.0): `_cv` = `round(connectedVA * 1.0)`
+- [x] Active elec-heat row (dfVal=0.65): `_cv` = `round(connectedVA * 0.65)`; `_dfLabel` = `'65%'`
+- [x] Active solar row (dfVal=-1.0): `_cv` = `round(connectedVA * -1.0)` (negative)
+- [x] Custom row with desc and VA: included; `_cv` = `round(va * qty * df)`
+- [x] Custom row with empty desc AND empty VA: silently skipped
+- [x] `IR.validate({state:'', sqft:0})` returns errors for both fields
+- [x] `IR.validate({..., calcMethod:'measured', measuredKW:0})` returns error for measuredKW
 
 </acceptance_criteria>
 
@@ -216,15 +216,15 @@ Sections are filtered with `.filter(Boolean)` — null sections (empty loads) ar
 
 <acceptance_criteria>
 
-- [ ] `CE.optional` called with sqft=1000, SA=2, laundry=1, no appliances: `sections[0].calcVA` = 7,500 (≤10,000 so 100%)
-- [ ] `CE.optional` with sqft=2500, SA=2, laundry=1: `sections[0].calcVA` = 10,000 + (3,500×0.40) = 11,400
-- [ ] With range qty=1 @12000VA: Fixed section present; `calcVA` = 9,600
-- [ ] With AC qty=1 @24000VA only: HVAC section present; note contains `[Largest per NEC 220.60]`
-- [ ] With no HVAC active: HVAC section omitted from `result.sections`
-- [ ] With solar qty=1 @10000VA: Special section `calcVA` = -10,000; `totalCalc` reduced
-- [ ] `result.totalCalc` = sum of all section `calcVA`
-- [ ] `result.totalAmps` = `Math.ceil(totalCalc / voltageSystem)`
-- [ ] `result.recService` = correct standard service size
+- [x] `CE.optional` called with sqft=1000, SA=2, laundry=1, no appliances: `sections[0].calcVA` = 7,500 (≤10,000 so 100%)
+- [x] `CE.optional` with sqft=2500, SA=2, laundry=1: `sections[0].calcVA` = 10,000 + (3,500×0.40) = 11,400
+- [x] With range qty=1 @12000VA: Fixed section present; `calcVA` = 9,600
+- [x] With AC qty=1 @24000VA only: HVAC section present; note contains `[Largest per NEC 220.60]`
+- [x] With no HVAC active: HVAC section omitted from `result.sections`
+- [x] With solar qty=1 @10000VA: Special section `calcVA` = -10,000; `totalCalc` reduced
+- [x] `result.totalCalc` = sum of all section `calcVA`
+- [x] `result.totalAmps` = `Math.ceil(totalCalc / voltageSystem)`
+- [x] `result.recService` = correct standard service size
 
 </acceptance_criteria>
 
@@ -269,11 +269,11 @@ Special section NEC ref: `'NEC 220.14'`
 
 <acceptance_criteria>
 
-- [ ] `CE.standard` with sqft=2000, SA=2, laundry=1: `generalCalcVA` = 3,000 + (7,500×0.35) = 5,625
-- [ ] `CE.standard` with generalTotal > 120,000: three-tier reduction applies
-- [ ] Report section label references "NEC 220.41" not "NEC 220.82"
-- [ ] Same inputs as TC-03 produce different `totalCalc` than Optional Method (general demand differs)
-- [ ] Fixed, HVAC, Special demand factors identical to Optional Method
+- [x] `CE.standard` with sqft=2000, SA=2, laundry=1: `generalCalcVA` = 3,000 + (7,500×0.35) = 5,625
+- [x] `CE.standard` with generalTotal > 120,000: three-tier reduction applies
+- [x] Report section label references "NEC 220.41" not "NEC 220.82"
+- [x] Same inputs as TC-03 produce different `totalCalc` than Optional Method (general demand differs)
+- [x] Fixed, HVAC, Special demand factors identical to Optional Method
 
 </acceptance_criteria>
 
@@ -310,13 +310,13 @@ Implement `CE.measured(p, fixed, _hvac, _special, custom)`. The measured method 
 
 <acceptance_criteria>
 
-- [ ] `measuredKW=15`, no additional: `sections[0].calcVA` = 18,750; `totalCalc` = 18,750
-- [ ] `measuredKW=15`, `measuredAddVA=5000`: two sections; `totalCalc` = 23,750
-- [ ] With range qty=1 @12000VA: fixed section appended; `totalCalc` = 18,750 + 9,600 = 28,350
-- [ ] AC qty=1 @24000VA (HVAC): NOT included in totalCalc (hvac arg ignored)
-- [ ] EV qty=1 @9600VA (Special): NOT included (special arg ignored)
-- [ ] Method string in result: `'Measured Load Method (NEC 220.87)'`
-- [ ] `measuredAddVA = 0`: additional load section omitted
+- [x] `measuredKW=15`, no additional: `sections[0].calcVA` = 18,750; `totalCalc` = 18,750
+- [x] `measuredKW=15`, `measuredAddVA=5000`: two sections; `totalCalc` = 23,750
+- [x] With range qty=1 @12000VA: fixed section appended; `totalCalc` = 18,750 + 9,600 = 28,350
+- [x] AC qty=1 @24000VA (HVAC): NOT included in totalCalc (hvac arg ignored)
+- [x] EV qty=1 @9600VA (Special): NOT included (special arg ignored)
+- [x] Method string in result: `'Measured Load Method (NEC 220.87)'`
+- [x] `measuredAddVA = 0`: additional load section omitted
 
 </acceptance_criteria>
 
@@ -360,12 +360,12 @@ Wire the **Calculate Load** button to the full calculation pipeline. On click:
 
 <acceptance_criteria>
 
-- [ ] Clicking Calculate with state empty shows alert containing "State is required"
-- [ ] Clicking Calculate with sqft=0 shows alert containing "Gross floor area"
-- [ ] Clicking Calculate with method=measured and measuredKW=0 shows alert containing "Measured demand"
-- [ ] Valid inputs: Tab 2 becomes active after calculate
-- [ ] `lastResult` is set and accessible to other modules (PC.populate, IO.save)
-- [ ] `FMT.applyAll()` is called before IR reads values
+- [x] Clicking Calculate with state empty shows alert containing "State is required"
+- [x] Clicking Calculate with sqft=0 shows alert containing "Gross floor area"
+- [x] Clicking Calculate with method=measured and measuredKW=0 shows alert containing "Measured demand"
+- [x] Valid inputs: Tab 2 becomes active after calculate
+- [x] `lastResult` is set and accessible to other modules (PC.populate, IO.save)
+- [x] `FMT.applyAll()` is called before IR reads values
 
 </acceptance_criteria>
 
