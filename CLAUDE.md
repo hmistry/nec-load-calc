@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a single-file HTML application (`electrical-load-calculator.html`) — a NEC Article 220 residential electrical load calculator with panel schedule and JSON import/export. No build step, no dependencies, no package manager. Open the file directly in a browser to run it.
+This is a single-file HTML application (`nec-load-calc.html`) — a NEC Article 220 residential electrical load calculator with panel schedule and JSON import/export. No build step, no dependencies, no package manager. Open the file directly in a browser to run it.
 
-The spec is in `eleccalc-spec.md`. `boo-eleccalc.json` is a sample exported project file for testing import.
+The product spec is in `docs/prod_spec.md`; architecture detail is in `docs/tech_spec.md`. `foo_bar-nec-load-calc.json` is a sample exported project file for testing import.
 
 ## Architecture
 
@@ -25,7 +25,7 @@ Everything lives in one HTML file. The JavaScript is organized as plain objects 
 | `RR` | Report Renderer — turns a `CalcResult` into the Tab 2 HTML table |
 | `CM` | Code Manager — state → code auto-detection, mismatch warning banner |
 | `PC` | Panel Controller — `PC.L`/`PC.R` slot arrays, `_render()`, `populate(result)` pre-population from calculation result |
-| `IO` | Import/Export — reads/writes the JSON schema (see spec §8) |
+| `IO` | Import/Export — reads/writes the JSON schema (see `docs/tech_spec.md` §8) |
 
 ## Data Flow
 
@@ -46,4 +46,4 @@ Everything lives in one HTML file. The JavaScript is organized as plain objects 
 
 ## JSON Schema
 
-Schema version `1.0`, app id `eleccalc-residential`. The `panel` key is optional in imports. Fixed/hvac/special rows are always exported (even qty=0); custom rows export only user-added rows. `dfMode: "auto"` vs `"manual"` controls whether the NEC table factor or the user's `dfValue` is applied on import.
+Schema version `1.1`, app id `nec-load-calc-residential`. The `panel` key is optional in imports. Fixed/hvac/special rows are always exported (even qty=0); custom rows export only user-added rows. `dfMode: "auto"` vs `"manual"` controls whether the NEC table factor or the user's `dfValue` is applied on import.

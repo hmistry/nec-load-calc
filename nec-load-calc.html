@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NECLoadCalc — NEC Residential Electrical Load Calculator</title>
+<title>NEC Load Calc — NEC Residential Electrical Load Calculator</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -168,7 +168,7 @@ table.ps-table tr.tandem-b-row td{border-top:1px dashed #b8c0d8}
 <body>
 
 <div class="top-bar">
-  <div class="app-logo">NECLoadCalc <span>/ Residential (V1.1)</span></div>
+  <div class="app-logo">NEC Load Calc <span>/ Residential (V1.1)</span></div>
   <div class="top-bar-actions">
     <button class="btn btn-secondary btn-sm" id="btn-load">
       <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.5 1v8M3.5 6l3 3 3-3"/><path d="M1 10v1.5a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V10"/></svg>
@@ -1572,7 +1572,7 @@ const IO = {
       let data;
       try { data = JSON.parse(ev.target.result); } catch { alert('Invalid JSON file.'); return; }
       if (data._app !== APP_ID) {
-        if (!confirm('This may not be a NECLoadCalc file. Import anyway?')) return;
+        if (!confirm('This may not be a NEC Load Calc file. Import anyway?')) return;
       }
 
       const g = id => document.getElementById(id);
