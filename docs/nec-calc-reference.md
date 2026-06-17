@@ -3,7 +3,7 @@
 **Scope:** NEC Article 220 — Residential Dwelling Units only  
 **App:** NECLoadCalc (`necloadcalc-residential`)  
 **Schema Version:** 1.0  
-**Reference Editions:** NEC 2017, NEC 2020, NEC 2023; CA 2022, NY 2020, FL 2023, TX 2023  
+**Reference Editions:** NEC 2017, NEC 2020, NEC 2023; CA 2022, NY 2020, FL 2023, TX 2023
 
 > This document contains NEC calculation rules, demand factor formulas, and table values. It is the authoritative source for calculation correctness. Implementation details (data models, UI logic, code structure) belong in the Tech Spec.
 
@@ -33,26 +33,26 @@ State amendments (CA EV readiness, NY/FL local rules) are informational. Enforce
 
 ### State → Code Edition Mapping
 
-| State(s) | Code Edition | Amendment Note |
-|----------|-------------|----------------|
-| CA | CEC 2022 (`CA2022`) | Based on NEC 2020 with California amendments |
-| NY | NYSEC 2020 (`NY2020`) | Based on NEC 2017 with New York amendments |
-| FL | FBC 2023 (`FL2023`) | Based on NEC 2020 with Florida amendments |
-| TX | NEC 2023 (`TX2023`) | NEC 2023 adoption |
-| AK, CT, HI, MA, MN, MS, NM, VT | NEC 2020 (`NEC2020`) | — |
-| All remaining states + DC | NEC 2023 (`NEC2023`) | — |
+| State(s)                       | Code Edition          | Amendment Note                               |
+| ------------------------------ | --------------------- | -------------------------------------------- |
+| CA                             | CEC 2022 (`CA2022`)   | Based on NEC 2020 with California amendments |
+| NY                             | NYSEC 2020 (`NY2020`) | Based on NEC 2017 with New York amendments   |
+| FL                             | FBC 2023 (`FL2023`)   | Based on NEC 2020 with Florida amendments    |
+| TX                             | NEC 2023 (`TX2023`)   | NEC 2023 adoption                            |
+| AK, CT, HI, MA, MN, MS, NM, VT | NEC 2020 (`NEC2020`)  | —                                            |
+| All remaining states + DC      | NEC 2023 (`NEC2023`)  | —                                            |
 
 ### Available Code Editions
 
-| Code ID | Label |
-|---------|-------|
-| `NEC2023` | NEC 2023 (NFPA 70, 2023 Edition) |
-| `NEC2020` | NEC 2020 (NFPA 70, 2020 Edition) |
-| `NEC2017` | NEC 2017 (NFPA 70, 2017 Edition) |
-| `CA2022` | California Electrical Code 2022 (NEC 2020 based) |
-| `NY2020` | New York State Electrical Code 2020 (NEC 2017 based) |
-| `FL2023` | Florida Building Code – Electrical 2023 (NEC 2020 based) |
-| `TX2023` | Texas – NEC 2023 Adoption |
+| Code ID   | Label                                                    |
+| --------- | -------------------------------------------------------- |
+| `NEC2023` | NEC 2023 (NFPA 70, 2023 Edition)                         |
+| `NEC2020` | NEC 2020 (NFPA 70, 2020 Edition)                         |
+| `NEC2017` | NEC 2017 (NFPA 70, 2017 Edition)                         |
+| `CA2022`  | California Electrical Code 2022 (NEC 2020 based)         |
+| `NY2020`  | New York State Electrical Code 2020 (NEC 2017 based)     |
+| `FL2023`  | Florida Building Code – Electrical 2023 (NEC 2020 based) |
+| `TX2023`  | Texas – NEC 2023 Adoption                                |
 
 ### AHJ Disclaimer (always shown)
 
@@ -62,15 +62,16 @@ State amendments (CA EV readiness, NY/FL local rules) are informational. Enforce
 
 ## 2. Building Parameters That Affect Calculations
 
-| Parameter | Effect on Calculation |
-|-----------|----------------------|
-| Gross Floor Area (sq ft) | General lighting VA = sq ft × 3 VA/sq ft (NEC Table 220.12) |
-| Voltage System | Total amperes = Total Calculated VA ÷ voltage divisor (240V or 208V) |
-| Small Appliance Circuits (min 2) | SA load = count × 1,500 VA (NEC 210.11(C)(1)) |
-| Laundry Circuits (min 1) | Laundry load = count × 1,500 VA (NEC 210.11(C)(2)) |
-| Construction Type | Measured Load method is available only for Existing construction |
+| Parameter                        | Effect on Calculation                                                |
+| -------------------------------- | -------------------------------------------------------------------- |
+| Gross Floor Area (sq ft)         | General lighting VA = sq ft × 3 VA/sq ft (NEC Table 220.12)          |
+| Voltage System                   | Total amperes = Total Calculated VA ÷ voltage divisor (240V or 208V) |
+| Small Appliance Circuits (min 2) | SA load = count × 1,500 VA (NEC 210.11(C)(1))                        |
+| Laundry Circuits (min 1)         | Laundry load = count × 1,500 VA (NEC 210.11(C)(2))                   |
+| Construction Type                | Measured Load method is available only for Existing construction     |
 
 **Voltage divisor:**
+
 - 120/240V single-phase → divisor = 240
 - 120/208V three-phase → divisor = 208
 
@@ -80,15 +81,15 @@ State amendments (CA EV readiness, NY/FL local rules) are informational. Enforce
 
 ## 3. Calculation Methods Overview
 
-| Method | NEC Reference | Availability |
-|--------|--------------|--------------|
-| Optional Method | 220.82 | New and Existing construction |
-| Standard Method | 220.40, 220.41, Table 220.42 | New and Existing construction |
-| Measured Load Method | 220.87 | Existing construction only |
+| Method               | NEC Reference                | Availability                  |
+| -------------------- | ---------------------------- | ----------------------------- |
+| Optional Method      | 220.82                       | New and Existing construction |
+| Standard Method      | 220.40, 220.41, Table 220.42 | New and Existing construction |
+| Measured Load Method | 220.87                       | Existing construction only    |
 
 **Common final formula (all methods):**
 
-```
+```text
 Total Calculated Amperes = ⌈ Total Calculated VA ÷ Voltage System ⌉
 ```
 
@@ -98,7 +99,7 @@ Total Calculated Amperes = ⌈ Total Calculated VA ÷ Voltage System ⌉
 
 ### General Load Demand (NEC 220.82(B)(1))
 
-```
+```text
 General Total VA = (sq ft × 3) + (SA circuits × 1,500) + (laundry circuits × 1,500)
 
 If General Total VA ≤ 10,000:
@@ -110,20 +111,24 @@ If General Total VA > 10,000:
 ```
 
 ### Fixed Appliances (NEC 220.82(B)(2))
+
 100% of nameplate VA, except:
+
 - Ranges, cooktops, wall ovens → Table 220.55 (see §7.2)
 - Electric dryers → Table 220.54 (see §7.3)
 - Groups of ≥4 small appliances → NEC 220.53 75% demand (see §7.4)
 
 ### HVAC (NEC 220.82(C))
+
 Largest single heating or cooling load only (see §8).
 
 ### Special Loads (NEC 220.82(B)(4))
+
 At their individual demand factors (see §9).
 
-### Total
+### Total Optional Method
 
-```
+```text
 Total Calculated VA = General Calc VA
                     + Fixed Appliance Calc VA
                     + HVAC Calc VA
@@ -139,7 +144,7 @@ Total Calculated Amps = ⌈ Total Calculated VA ÷ Voltage System ⌉
 
 ### General Load Demand (NEC 220.41, Table 220.42)
 
-```
+```text
 General Total VA = (sq ft × 3) + (SA circuits × 1,500) + (laundry circuits × 1,500)
 
 Demand tiers:
@@ -149,7 +154,8 @@ Demand tiers:
 ```
 
 **Example:**
-```
+
+```text
 General Total VA = 12,000
 
 Calculated = 3,000 × 1.00 + (12,000 − 3,000) × 0.35
@@ -158,15 +164,18 @@ Calculated = 3,000 × 1.00 + (12,000 − 3,000) × 0.35
 ```
 
 ### Fixed Appliances (NEC 220.53, 220.54, 220.55)
+
 Same NEC table demand factors as Optional Method (see §7).
 
 ### HVAC (NEC 220.60)
+
 Same largest-load rule (see §8).
 
 ### Special Loads (NEC 220.14)
+
 At their individual demand factors (see §9).
 
-### Total
+### Total Standard Method
 
 Same formula as Optional Method.
 
@@ -180,7 +189,7 @@ Same formula as Optional Method.
 
 ### Calculation
 
-```
+```text
 Existing Calculated VA = Measured kW × 1,000 × 1.25     (125% safety factor per 220.87)
 
 If additional load is being added:
@@ -204,7 +213,7 @@ Covered by the general load demand formula in each method (§4 and §5). These t
 
 This implementation uses NEC Table 220.55 Column C percentage logic applied to the **combined nameplate VA** of all cooking appliances in the range/cooktop/oven category.
 
-```
+```text
 Combined Nameplate VA = Rated VA per unit × Quantity
 kW = Combined Nameplate VA ÷ 1,000
 
@@ -224,7 +233,7 @@ Calculated VA = round(kW × 1,000 × demand%)
 
 ### 7.3 Electric Clothes Dryers — NEC Table 220.54
 
-```
+```text
 Total VA = Rated VA × Quantity
 
 Demand percentage by quantity:
@@ -242,7 +251,7 @@ Applies to: Dishwasher, Garbage Disposal, Microwave (built-in), Trash Compactor.
 
 The 75% demand factor applies when the **total quantity across all four appliance types combined** is ≥ 4 (per NEC 220.53: "where four or more fixed appliances are served by the same feeder or service").
 
-```
+```text
 totalQty = sum of qty across all active appliance-type rows (dishwasher + disposal + microwave + compactor)
 
 If totalQty ≥ 4:  Demand Factor = 75%  (0.75)
@@ -257,7 +266,7 @@ Where Connected VA = Rated VA × Quantity.
 
 Demand Factor = 100%. No NEC table reduction for single-unit residential water heater.
 
-```
+```text
 Calculated VA = Rated VA × Quantity
 ```
 
@@ -273,13 +282,13 @@ If no HVAC rows are active (e.g. gas furnace, no electric HVAC), the HVAC sectio
 
 ### HVAC Demand Factors (NEC 220.82(C))
 
-| Load Type | Demand Factor |
-|-----------|--------------|
-| Air Conditioning (cooling) | 100% |
-| Heat Pump (heating mode) | 100% |
-| Electric Resistance Heating | 65% |
-| Auxiliary / Strip Heat | 65% |
-| Furnace Blower Motor | 100% |
+| Load Type                   | Demand Factor |
+| --------------------------- | ------------- |
+| Air Conditioning (cooling)  | 100%          |
+| Heat Pump (heating mode)    | 100%          |
+| Electric Resistance Heating | 65%           |
+| Auxiliary / Strip Heat      | 65%           |
+| Furnace Blower Motor        | 100%          |
 
 ---
 
@@ -287,15 +296,15 @@ If no HVAC rows are active (e.g. gas furnace, no electric HVAC), the HVAC sectio
 
 All special loads default to qty = 0 (excluded). User enters nameplate VA and sets qty ≥ 1 to include.
 
-| Load | Default VA | Voltage | Demand Factor | NEC Reference |
-|------|-----------|---------|---------------|---------------|
-| EV Charger (EVSE) | 9,600 | 240V | 100% | NEC 220.57 |
-| Hot Tub / Spa | 6,000 | 240V | 100% | NEC 680.62 |
-| Swimming Pool Pump | 2,000 | 240V | 100% | NEC 680.6 |
-| Sauna / Steam Room | 6,000 | 240V | 100% | NEC 424 |
-| Solar PV (offset) | — | 240V | −100% | NEC 220.5 |
-| Battery Storage | — | 240V | 100% | NEC 706 |
-| Workshop / Subpanel | — | 240V | 100% | NEC 220.14 |
+| Load                | Default VA | Voltage | Demand Factor | NEC Reference |
+| ------------------- | ---------- | ------- | ------------- | ------------- |
+| EV Charger (EVSE)   | 9,600      | 240V    | 100%          | NEC 220.57    |
+| Hot Tub / Spa       | 6,000      | 240V    | 100%          | NEC 680.62    |
+| Swimming Pool Pump  | 2,000      | 240V    | 100%          | NEC 680.6     |
+| Sauna / Steam Room  | 6,000      | 240V    | 100%          | NEC 424       |
+| Solar PV (offset)   | —          | 240V    | −100%         | NEC 220.5     |
+| Battery Storage     | —          | 240V    | 100%          | NEC 706       |
+| Workshop / Subpanel | —          | 240V    | 100%          | NEC 220.14    |
 
 **Solar PV:** Demand factor is −100% (−1.0), producing a negative calculated VA that offsets the total.
 
@@ -305,7 +314,7 @@ All special loads default to qty = 0 (excluded). User enters nameplate VA and se
 
 The recommended service size is the smallest standard value ≥ Total Calculated Amperes.
 
-```
+```text
 Standard service sizes (amperes): 100, 125, 150, 200, 225, 320, 400
 
 Recommended = first value in list ≥ Total Calculated Amps
@@ -320,24 +329,24 @@ When the user manually specifies a service size, the report displays that value 
 
 All pre-defined fixed appliance rows and their NEC references:
 
-| ID | Label | Default VA | Voltage | Demand Factor Rule | NEC Reference |
-|----|-------|-----------|---------|-------------------|---------------|
-| `range` | Range (freestanding) | 12,000 | 240V | Table 220.55 Column C | NEC Tbl 220.55 |
-| `cooktop` | Cooktop | 7,200 | 240V | Table 220.55 Column C | NEC Tbl 220.55 |
-| `oven` | Wall Oven | 5,000 | 240V | Table 220.55 Column C | NEC Tbl 220.55 |
-| `dryer` | Clothes Dryer (electric) | 5,000 | 240V | Table 220.54 | NEC Tbl 220.54 |
-| `dishwasher` | Dishwasher | 1,500 | 120V | NEC 220.53 | NEC 220.53 |
-| `disposal` | Garbage Disposal | 900 | 120V | NEC 220.53 | NEC 220.53 |
-| `microwave` | Microwave (built-in) | 1,500 | 120V | NEC 220.53 | NEC 220.53 |
-| `waterheater` | Water Heater (electric) | 4,500 | 240V | 100% | NEC 220.82 |
-| `compactor` | Trash Compactor | 1,500 | 120V | NEC 220.53 | NEC 220.53 |
+| ID            | Label                    | Default VA | Voltage | Demand Factor Rule    | NEC Reference  |
+| ------------- | ------------------------ | ---------- | ------- | --------------------- | -------------- |
+| `range`       | Range (freestanding)     | 12,000     | 240V    | Table 220.55 Column C | NEC Tbl 220.55 |
+| `cooktop`     | Cooktop                  | 7,200      | 240V    | Table 220.55 Column C | NEC Tbl 220.55 |
+| `oven`        | Wall Oven                | 5,000      | 240V    | Table 220.55 Column C | NEC Tbl 220.55 |
+| `dryer`       | Clothes Dryer (electric) | 5,000      | 240V    | Table 220.54          | NEC Tbl 220.54 |
+| `dishwasher`  | Dishwasher               | 1,500      | 120V    | NEC 220.53            | NEC 220.53     |
+| `disposal`    | Garbage Disposal         | 900        | 120V    | NEC 220.53            | NEC 220.53     |
+| `microwave`   | Microwave (built-in)     | 1,500      | 120V    | NEC 220.53            | NEC 220.53     |
+| `waterheater` | Water Heater (electric)  | 4,500      | 240V    | 100%                  | NEC 220.82     |
+| `compactor`   | Trash Compactor          | 1,500      | 120V    | NEC 220.53            | NEC 220.53     |
 
 All pre-defined HVAC rows:
 
-| ID | Label | Default VA | Voltage | Demand Factor | NEC Reference |
-|----|-------|-----------|---------|---------------|---------------|
-| `ac` | Air Conditioning (cooling) | — | 240V | 100% | NEC 220.82(C) |
-| `heatpump` | Heat Pump (heating mode) | — | 240V | 100% | NEC 220.82(C) |
-| `elec-heat` | Electric Resistance Heating | — | 240V | 65% | NEC 220.82(C) |
-| `aux-heat` | Auxiliary / Strip Heat | — | 240V | 65% | NEC 220.82(C) |
-| `furnace` | Furnace Blower Motor | — | 120V | 100% | NEC 220.82 |
+| ID          | Label                       | Default VA | Voltage | Demand Factor | NEC Reference |
+| ----------- | --------------------------- | ---------- | ------- | ------------- | ------------- |
+| `ac`        | Air Conditioning (cooling)  | —          | 240V    | 100%          | NEC 220.82(C) |
+| `heatpump`  | Heat Pump (heating mode)    | —          | 240V    | 100%          | NEC 220.82(C) |
+| `elec-heat` | Electric Resistance Heating | —          | 240V    | 65%           | NEC 220.82(C) |
+| `aux-heat`  | Auxiliary / Strip Heat      | —          | 240V    | 65%           | NEC 220.82(C) |
+| `furnace`   | Furnace Blower Motor        | —          | 120V    | 100%          | NEC 220.82    |

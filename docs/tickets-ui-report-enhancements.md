@@ -10,12 +10,12 @@
 
 ## Ticket Index
 
-| ID | Title | Size | Depends On | Status |
-|----|-------|------|------------|--------|
-| T-030 | FMT — Title Case for custom load descriptions | S | T-005, T-004 | DONE |
-| T-031 | Residential disclaimer in Report tab | S | T-013, T-014 | DONE |
-| T-032 | Service size display: auto vs user-specified | M | T-013, T-014 | DONE |
-| T-033 | Tests: UI & Report Enhancements | S | T-030, T-031, T-032 | DONE |
+| ID    | Title                                         | Size | Depends On          | Status |
+| ----- | --------------------------------------------- | ---- | ------------------- | ------ |
+| T-030 | FMT — Title Case for custom load descriptions | S    | T-005, T-004        | DONE   |
+| T-031 | Residential disclaimer in Report tab          | S    | T-013, T-014        | DONE   |
+| T-032 | Service size display: auto vs user-specified  | M    | T-013, T-014        | DONE   |
+| T-033 | Tests: UI & Report Enhancements               | S    | T-030, T-031, T-032 | DONE   |
 
 ---
 
@@ -63,11 +63,18 @@ Because custom rows are added dynamically, use **event delegation** on `#custom-
 <technical_notes>
 
 - Delegation pattern (add once after LRB.init()):
+  
   ```js
-  document.getElementById('custom-list').addEventListener('blur', e => {
-    if (e.target.classList.contains('load-desc')) e.target.value = FMT.title(e.target.value);
-  }, true); // capture phase so blur bubbles
+  document.getElementById("custom-list").addEventListener(
+    "blur",
+    (e) => {
+      if (e.target.classList.contains("load-desc"))
+        e.target.value = FMT.title(e.target.value);
+    },
+    true,
+  ); // capture phase so blur bubbles
   ```
+  
 - `FMT.applyAll()` already sweeps project fields and note fields — add a sweep of `#custom-list .load-desc` to the same function
 - Do NOT use `addEventListener` inside `LRB._customRow()` — that requires re-attaching on every new row and would not fire for rows added via `IO.load()`
 
@@ -90,6 +97,7 @@ Note fields on custom rows (already handled by the existing Sentence Case blur d
 Add the residential-scope disclaimer to the Report tab (Tab 2), rendered as part of the report body. It appears only after a calculation is run — not on the empty report state.
 
 The disclaimer text is the same as on Tab 1:
+
 > "For residential electrical load calculations only — NEC Article 220. Not for commercial or multi-family use."
 
 The disclaimer is rendered dynamically by `RR.render()` inside `#rpt-notes`, positioned directly below the "engineering estimate only" alert and above the action buttons.
@@ -137,12 +145,14 @@ Panel Schedule tab disclaimer (not requested).
 Change the Report service summary block behavior based on whether the user selected `"Auto"` or a specific service size in the `#service-size` dropdown.
 
 **Mode A — Auto (current behavior, unchanged):**
+
 - Title: "Recommended Service"
 - Value: calculated recommended service (amps), from `DFS.recService(totalAmps)`
 - Sub-label: "Amps" (or current label)
 - Data attribute: `data-rec-service` on the value element
 
 **Mode B — User Specified:**
+
 - Title: "User Specified Service"
 - Value: the user's selected size (amps) from `#service-size`
 - Sub-label: `"Recommended Size: {recService}A"` where `recService` is `DFS.recService(totalAmps)` — the calculated recommendation independent of the user's choice
@@ -151,6 +161,7 @@ Change the Report service summary block behavior based on whether the user selec
 The styling of the block (font size, weight, color) must be **identical** in both modes — only the title and sub-label text change.
 
 **Implementation notes:**
+
 - `IR.project()` already reads `serviceSize`; it is available in `result.project.serviceSize`
 - CE already computes `recommendedService = DFS.recService(...)` and stores it in CalcResult — keep this; it is the "calculated recommendation" used in Mode B's sub-label
 - `RR._buildService()` checks `result.project.serviceSize === 'auto'` to choose the display mode

@@ -1,14 +1,14 @@
 # Tickets Index: NECLoadCalc
 
-| Feature | File | Tickets | Done | Status |
-|---------|------|---------|------|--------|
-| App Setup & UI Shell | tickets-app-setup.md | 5 | 5 | DONE |
-| Calculation Engine | tickets-calculation-engine.md | 7 | 7 | DONE |
-| Load Calculation Report | tickets-report.md | 3 | 3 | DONE |
-| Panel Schedule | tickets-panel-schedule.md | 6 | 6 | DONE |
-| Worksheet Save / Load | tickets-worksheet-io.md | 3 | 3 | DONE |
-| Playwright Test Suite | tickets-test-suite.md | 5 | 5 | DONE |
-| UI & Report Enhancements | tickets-ui-report-enhancements.md | 4 | 4 | DONE |
+| Feature                  | File                              | Tickets | Done | Status |
+| ------------------------ | --------------------------------- | ------- | ---- | ------ |
+| App Setup & UI Shell     | tickets-app-setup.md              | 5       | 5    | DONE   |
+| Calculation Engine       | tickets-calculation-engine.md     | 7       | 7    | DONE   |
+| Load Calculation Report  | tickets-report.md                 | 3       | 3    | DONE   |
+| Panel Schedule           | tickets-panel-schedule.md         | 6       | 6    | DONE   |
+| Worksheet Save / Load    | tickets-worksheet-io.md           | 3       | 3    | DONE   |
+| Playwright Test Suite    | tickets-test-suite.md             | 5       | 5    | DONE   |
+| UI & Report Enhancements | tickets-ui-report-enhancements.md | 4       | 4    | DONE   |
 
 **Total: 33 tickets**
 
@@ -16,7 +16,7 @@
 
 T-025 is set up immediately after the HTML scaffold so the test harness is available throughout the build. Each test ticket follows its feature group — tests are written and run to verify each group before moving on.
 
-```
+```text
 T-001  HTML scaffold + CSS + tab layout
 T-025  Playwright setup + fixtures          ← set up early; run tests throughout
 

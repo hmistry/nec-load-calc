@@ -5,20 +5,20 @@
 **Date:** 2026-06-14  
 **Version:** 1.0  
 **Total tickets:** 6  
-**Author:** HM / Claude Code  
+**Author:** HM / Claude Code
 
 ---
 
 ## Ticket Index
 
-| ID | Title | Size | Depends On | Status |
-|----|-------|------|------------|--------|
-| T-016 | PC — Panel slot data model and table render | M | T-001 | DONE |
-| T-017 | PC — Breaker type locking: 2P / 3P / Tandem | M | T-016 | DONE |
-| T-018 | PC — Load summary bar | S | T-016 | DONE |
-| T-019 | PC — Panel configuration form | S | T-001 | DONE |
-| T-020 | PC — Pre-populate from calc result | M | T-013, T-016, T-017 | DONE |
-| T-021 | Print panel CSS and print button | S | T-001, T-016 | DONE |
+| ID    | Title                                       | Size | Depends On          | Status |
+| ----- | ------------------------------------------- | ---- | ------------------- | ------ |
+| T-016 | PC — Panel slot data model and table render | M    | T-001               | DONE   |
+| T-017 | PC — Breaker type locking: 2P / 3P / Tandem | M    | T-016               | DONE   |
+| T-018 | PC — Load summary bar                       | S    | T-016               | DONE   |
+| T-019 | PC — Panel configuration form               | S    | T-001               | DONE   |
+| T-020 | PC — Pre-populate from calc result          | M    | T-013, T-016, T-017 | DONE   |
+| T-021 | Print panel CSS and print button            | S    | T-001, T-016        | DONE   |
 
 ---
 
@@ -101,11 +101,13 @@ Breaker type locking logic (T-017). Summary bar (T-018). Pre-populate (T-020).
 Implement the type select `change` event handler for all panel slots. This is the most complex panel behavior.
 
 **Selecting 2P:**
+
 - Check `arr[idx+1]` exists AND is not `'locked'` or `'TanA'`
 - If check fails: alert `"Cannot place 2P at slot {n} — insufficient adjacent free slots."` and revert select to prior type
 - If check passes: set `arr[idx].type = '2P'`; set `arr[idx+1].type = 'locked'`; call `PC._render()`
 
 **Selecting 3P:**
+
 - Check both `arr[idx+1]` and `arr[idx+2]` exist and are neither `'locked'` nor `'TanA'`
 - If check fails: alert and revert
 - If check passes: set `arr[idx].type = '3P'`; lock next two slots; re-render
@@ -177,7 +179,7 @@ Implement the panel summary bar that recalculates on every slot input change. Sh
 
 Reads from `PC.L` and `PC.R` arrays (not from DOM) to compute totals.
 
-```
+```text
 totalVA = sum of parseInt(slot.va)||0 for all non-locked slots + parseInt(slot.tanB.va)||0 for TanA slots
 busVoltage = parseInt(#panel-voltage value)  // 240 or 208
 mainBreaker = parseInt(#panel-main-breaker value)
@@ -280,6 +282,7 @@ Implement `PC.populate(result)`. Called from the "Pre-populate Panel Schedule �
 **Guard:** If any slot in `PC.L` or `PC.R` has non-empty desc, amps, or va: show `confirm("Re-populating will reset all circuit assignments. Continue?")` — abort if cancelled.
 
 **Assignment logic:**
+
 1. Call `PC._init(currentSlotCount)` to reset all slots
 2. Build assigns array: prepend 3 standard circuits (General Lighting 15A 120V, Small Appliance 1 20A 120V, Laundry 20A 120V), then append all load rows from non-general sections in `result.sections`
 3. Iterate assigns alternating L (even index) / R (odd index). For 240V loads: attempt 2P placement (check adjacent slot free); fall back to 1P if not.
@@ -321,7 +324,7 @@ Implement `PC.populate(result)`. Called from the "Pre-populate Panel Schedule �
 
 #### Out of Scope
 
-Summary bar recalc after populate (triggered automatically by T-018 via PC._render call).
+Summary bar recalc after populate (triggered automatically by T-018 via PC.\_render call).
 
 ---
 

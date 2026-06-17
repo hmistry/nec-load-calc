@@ -5,19 +5,19 @@
 **Date:** 2026-06-14  
 **Version:** 1.0  
 **Total tickets:** 5  
-**Author:** HM / Claude Code  
+**Author:** HM / Claude Code
 
 ---
 
 ## Ticket Index
 
-| ID | Title | Size | Depends On | Status |
-|----|-------|------|------------|--------|
-| T-001 | HTML file scaffold, CSS design system, three-tab layout | M | — | DONE |
-| T-002 | Code edition selector with state auto-detect and AHJ disclaimer | M | T-001 | DONE |
-| T-003 | Building & service parameters form | M | T-001 | DONE |
-| T-004 | Load grid sections: Fixed, HVAC, Special, Custom (LRB module) | M | T-001, T-005 | DONE |
-| T-005 | FMT module: Title Case / Sentence Case + residential disclaimer | S | T-001 | DONE |
+| ID    | Title                                                           | Size | Depends On   | Status |
+| ----- | --------------------------------------------------------------- | ---- | ------------ | ------ |
+| T-001 | HTML file scaffold, CSS design system, three-tab layout         | M    | —            | DONE   |
+| T-002 | Code edition selector with state auto-detect and AHJ disclaimer | M    | T-001        | DONE   |
+| T-003 | Building & service parameters form                              | M    | T-001        | DONE   |
+| T-004 | Load grid sections: Fixed, HVAC, Special, Custom (LRB module)   | M    | T-001, T-005 | DONE   |
+| T-005 | FMT module: Title Case / Sentence Case + residential disclaimer | S    | T-001        | DONE   |
 
 ---
 

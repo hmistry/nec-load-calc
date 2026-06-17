@@ -11,17 +11,20 @@ A free, single-file residential electrical load calculator built to NEC Article 
 ### Load Calculator Tab
 
 <!-- screenshot: load-calculator.png -->
-*Tab 1 — project info, code edition auto-detection, and load entry for fixed, HVAC, special, and custom loads.*
+
+_Tab 1 — project info, code edition auto-detection, and load entry for fixed, HVAC, special, and custom loads._
 
 ### Report Tab
 
 <!-- screenshot: report.png -->
-*Tab 2 — printable load calculation report with NEC citations, demand factors, and recommended service size.*
+
+_Tab 2 — printable load calculation report with NEC citations, demand factors, and recommended service size._
 
 ### Panel Schedule Tab
 
 <!-- screenshot: panel-schedule.png -->
-*Tab 3 — circuit schedule pre-populated from the calculation result, with load summary bar.*
+
+_Tab 3 — circuit schedule pre-populated from the calculation result, with load summary bar._
 
 ---
 
@@ -49,11 +52,11 @@ Enter the project name, address, state, occupancy type, construction type (new /
 
 ### 3. Select a calculation method
 
-| Method | NEC Ref | When to use |
-|--------|---------|-------------|
-| Optional | 220.82 | New or existing residential — simplified, most common |
-| Standard | 220.40+ | When full tiered demand analysis is required |
-| Measured Load | 220.87 | Existing service upgrades using 12-month utility demand data |
+| Method        | NEC Ref | When to use                                                  |
+| ------------- | ------- | ------------------------------------------------------------ |
+| Optional      | 220.82  | New or existing residential — simplified, most common        |
+| Standard      | 220.40+ | When full tiered demand analysis is required                 |
+| Measured Load | 220.87  | Existing service upgrades using 12-month utility demand data |
 
 ### 4. Enter loads
 
@@ -103,22 +106,22 @@ npx playwright test --grep "TC-100"
 
 ### Test files
 
-| File | Coverage |
-|------|----------|
-| `calc-optional.spec.js` | Optional method (220.82) |
-| `calc-standard.spec.js` | Standard method (220.40+) |
-| `calc-measured.spec.js` | Measured Load method (220.87) |
-| `demand-factors.spec.js` | Table 220.55, 220.54, 220.53, 220.60 |
-| `panel-schedule.spec.js` | Slot assignment, 2P/3P locking, load summary |
-| `worksheet-io.spec.js` | JSON import/export, round-trip fidelity |
-| `ui-behavior.spec.js` | Row disable, text formatting, UI state |
+| File                             | Coverage                                               |
+| -------------------------------- | ------------------------------------------------------ |
+| `calc-optional.spec.js`          | Optional method (220.82)                               |
+| `calc-standard.spec.js`          | Standard method (220.40+)                              |
+| `calc-measured.spec.js`          | Measured Load method (220.87)                          |
+| `demand-factors.spec.js`         | Table 220.55, 220.54, 220.53, 220.60                   |
+| `panel-schedule.spec.js`         | Slot assignment, 2P/3P locking, load summary           |
+| `worksheet-io.spec.js`           | JSON import/export, round-trip fidelity                |
+| `ui-behavior.spec.js`            | Row disable, text formatting, UI state                 |
 | `ui-report-enhancements.spec.js` | Report service display, disclaimer, custom load casing |
 
 ---
 
 ## Project Structure
 
-```
+```text
 nec-load-calc.html        ← entire application (single file)
 foo_bar-nec-load-calc.json ← sample project file for testing import
 tests/

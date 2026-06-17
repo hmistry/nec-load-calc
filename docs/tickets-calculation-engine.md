@@ -5,21 +5,21 @@
 **Date:** 2026-06-14  
 **Version:** 1.0  
 **Total tickets:** 7  
-**Author:** HM / Claude Code  
+**Author:** HM / Claude Code
 
 ---
 
 ## Ticket Index
 
-| ID | Title | Size | Depends On | Status |
-|----|-------|------|------------|--------|
-| T-006 | Load class and load definition constants | S | — | DONE |
-| T-007 | DFS — Demand Factor Service | M | T-006 | DONE |
-| T-008 | IR — Input Reader | M | T-004, T-006, T-007 | DONE |
-| T-009 | CE — Optional Method (NEC 220.82) | M | T-007, T-008 | DONE |
-| T-010 | CE — Standard Method (NEC 220.40+) | M | T-007, T-008 | DONE |
-| T-011 | CE — Measured Load Method (NEC 220.87) | M | T-007, T-008 | DONE |
-| T-012 | Calculate button: orchestration and validation | S | T-003, T-008, T-009, T-010, T-011 | DONE |
+| ID    | Title                                          | Size | Depends On                        | Status |
+| ----- | ---------------------------------------------- | ---- | --------------------------------- | ------ |
+| T-006 | Load class and load definition constants       | S    | —                                 | DONE   |
+| T-007 | DFS — Demand Factor Service                    | M    | T-006                             | DONE   |
+| T-008 | IR — Input Reader                              | M    | T-004, T-006, T-007               | DONE   |
+| T-009 | CE — Optional Method (NEC 220.82)              | M    | T-007, T-008                      | DONE   |
+| T-010 | CE — Standard Method (NEC 220.40+)             | M    | T-007, T-008                      | DONE   |
+| T-011 | CE — Measured Load Method (NEC 220.87)         | M    | T-007, T-008                      | DONE   |
+| T-012 | Calculate button: orchestration and validation | S    | T-003, T-008, T-009, T-010, T-011 | DONE   |
 
 ---
 
@@ -84,6 +84,7 @@ Demand factor computation, DOM interaction.
 Implement the `DFS` (Demand Factor Service) plain object. This module contains all NEC table math and must produce exact results per `nec-calc-reference.md`.
 
 Methods:
+
 - `DFS.rangeCalcVA(totalNameplateVA, qty)` — NEC Table 220.55 Column C
 - `DFS.dryerCalcVA(totalNameplateVA, qty)` — NEC Table 220.54
 - `DFS.resolveFixed(id, connectedVA, qty)` — routes to correct table for fixed appliance IDs
@@ -202,6 +203,7 @@ Rendering validation errors (done in T-012). Panel schedule reading (done in IO 
 Implement `CE.optional(p, fixed, hvac, special, custom)` returning a `CalcResult`. The method builds five sections using internal helpers and calls `CE._finalize()`.
 
 Internal helpers:
+
 - `CE._generalSec(p, dfFn, necRef)` — computes general load with the provided demand function; builds 3 sub-rows (lighting, SA, laundry) each with pro-rated `_cv` and `_dfLabel`
 - `CE._fixedSec(loads, necRef)` — sums fixed load `_cv` values
 - `CE._hvacSec(loads)` — selects largest-connectedVA load; appends `[Largest per NEC 220.60]` to its note; returns section with only that load
@@ -348,6 +350,7 @@ Optional and Standard methods.
 <description>
 
 Wire the **Calculate Load** button to the full calculation pipeline. On click:
+
 1. Call `FMT.applyAll()` (apply casing before reading values)
 2. Call `IR.project()` and `IR.validate(p)` — if errors, show alert with all messages and stop
 3. Call `IR.fixed()`, `IR.hvac()`, `IR.special()`, `IR.custom()`

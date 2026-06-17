@@ -5,17 +5,17 @@
 **Date:** 2026-06-14  
 **Version:** 1.0  
 **Total tickets:** 3  
-**Author:** HM / Claude Code  
+**Author:** HM / Claude Code
 
 ---
 
 ## Ticket Index
 
-| ID | Title | Size | Depends On | Status |
-|----|-------|------|------------|--------|
-| T-013 | RR — Report Renderer | M | T-009, T-010, T-011 | DONE |
-| T-014 | Report: service summary and footer disclaimer | S | T-013 | DONE |
-| T-015 | Print report CSS and print button | S | T-001, T-013 | DONE |
+| ID    | Title                                         | Size | Depends On          | Status |
+| ----- | --------------------------------------------- | ---- | ------------------- | ------ |
+| T-013 | RR — Report Renderer                          | M    | T-009, T-010, T-011 | DONE   |
+| T-014 | Report: service summary and footer disclaimer | S    | T-013               | DONE   |
+| T-015 | Print report CSS and print button             | S    | T-001, T-013        | DONE   |
 
 ---
 
@@ -36,10 +36,12 @@ Tab 2: rendered from a `CalcResult`, displays all sections with NEC citations, s
 Implement `RR.render(result)` which writes the complete Tab 2 report HTML from a `CalcResult`. The report is hidden until first calculation; after that it's always visible.
 
 **Header block (two-column):**
+
 - Left: title (`Load Calculation — {name}` or `Residential Load Calculation`), meta line (address, city/state/zip, sqft, new/existing, occupancy)
 - Right (monospace stamp): Code, Method, System (120/{voltageSystem}V), Date, By (omit if blank)
 
 **Calculation table** (5 columns: Load Description | Connected VA | Demand Factor | Calculated VA | NEC Reference):
+
 - Section header row: section label + NEC ref (spans all columns)
 - Data rows: one per `load` in `section.rows`; description + sub-note below in smaller monospace if note present
 - Subtotal row: label, connVA, —, calcVA; subtotal note inline if present
@@ -56,7 +58,7 @@ Implement `RR.render(result)` which writes the complete Tab 2 report HTML from a
 - [x] Report title = `"Residential Load Calculation"` when project name is empty
 - [x] Stamp shows Code, Method, System, Date; omits "By" line if calculatedBy is empty
 - [x] Each section renders a header row with section label and NEC reference
-- [x] Each load row shows connectedVA, _dfLabel, _cv, necRef
+- [x] Each load row shows connectedVA, \_dfLabel, \_cv, necRef
 - [x] Load note (e.g. `[Largest per NEC 220.60]`) appears as sub-text below description
 - [x] Section subtotal row shows correct connVA and calcVA sums
 - [x] Grand total row is visually distinct (bold/highlighted)
@@ -100,11 +102,13 @@ Service summary boxes and engineering disclaimer (T-014). Print CSS (T-015).
 Render the three service summary boxes below the calculation table and the engineering disclaimer footer.
 
 **Service summary (3-box grid):**
+
 - Total Connected: `totalConn VA`
 - Calculated Load: `totalCalc VA / totalAmps A`
 - Recommended Service (highlighted): `{recService}A` or `User specified: {n}A` if service size was manually set
 
 **Footer disclaimer:**
+
 > Engineering estimate only. All installations require review by a licensed electrician and AHJ approval. Final service size subject to utility requirements and field conditions.
 
 </description>
@@ -152,10 +156,11 @@ Implement print-friendly CSS for the report and the Print Report button behavior
 `body.print-report` CSS: hides Tab 1 and Tab 3, nav bars, action buttons (`.no-print`); shows only the report content. Sets appropriate font sizes, page margins, and ensures the calculation table prints without horizontal overflow. Removes background colors from most elements (except service summary highlight which should print with a light shading).
 
 **Print button handler:**
+
 ```js
-body.className = 'print-report';
+body.className = "print-report";
 window.print();
-body.className = '';
+body.className = "";
 ```
 
 </description>

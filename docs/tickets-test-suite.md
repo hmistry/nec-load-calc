@@ -5,19 +5,19 @@
 **Date:** 2026-06-14  
 **Version:** 1.0  
 **Total tickets:** 5  
-**Author:** HM / Claude Code  
+**Author:** HM / Claude Code
 
 ---
 
 ## Ticket Index
 
-| ID | Title | Size | Depends On | Status |
-|----|-------|------|------------|--------|
-| T-025 | Playwright setup: config, package.json, HTTP server, fixtures | M | T-001 | DONE |
-| T-026 | Tests: calculation methods (Optional, Standard, Measured) | M | T-025, T-009–T-013 | DONE |
-| T-027 | Tests: demand factor tables | M | T-025, T-007–T-009, T-013 | DONE |
-| T-028 | Tests: panel schedule slot locking and pre-populate | M | T-025, T-016–T-020 | DONE |
-| T-029 | Tests: worksheet save/load and UI behavior | M | T-025, T-022–T-024 | DONE |
+| ID    | Title                                                         | Size | Depends On                | Status |
+| ----- | ------------------------------------------------------------- | ---- | ------------------------- | ------ |
+| T-025 | Playwright setup: config, package.json, HTTP server, fixtures | M    | T-001                     | DONE   |
+| T-026 | Tests: calculation methods (Optional, Standard, Measured)     | M    | T-025, T-009–T-013        | DONE   |
+| T-027 | Tests: demand factor tables                                   | M    | T-025, T-007–T-009, T-013 | DONE   |
+| T-028 | Tests: panel schedule slot locking and pre-populate           | M    | T-025, T-016–T-020        | DONE   |
+| T-029 | Tests: worksheet save/load and UI behavior                    | M    | T-025, T-022–T-024        | DONE   |
 
 ---
 
@@ -38,6 +38,7 @@ E2E test suite that runs against the completed `nec-load-calc.html`. Every test 
 Set up the Playwright test infrastructure in `tests/`.
 
 **`tests/package.json`:**
+
 ```json
 {
   "name": "nec-load-calc-tests",
@@ -48,6 +49,7 @@ Set up the Playwright test infrastructure in `tests/`.
 ```
 
 **`tests/playwright.config.js`:**
+
 - Browser: Chromium only
 - Base URL: `http://localhost:3000`
 - `webServer`: `npx serve .. -l 3000` (serves parent directory so `nec-load-calc.html` is at `/nec-load-calc.html`)
@@ -55,6 +57,7 @@ Set up the Playwright test infrastructure in `tests/`.
 - `use.baseURL`, `use.headless: true`
 
 **Fixture files** in `tests/fixtures/`:
+
 - `project-basic.json` — minimal valid worksheet (CA, 1500 sqft, Optional, no appliances, no panel)
 - `project-full.json` — complete worksheet with all load types, panel with 1P/2P/TanA slots
 - `project-no-panel.json` — worksheet without `panel` key
@@ -65,6 +68,7 @@ Set up the Playwright test infrastructure in `tests/`.
 - `expected-measured.json` — same for Measured Method
 
 **Helper `tests/helpers.js`:**
+
 ```js
 // fillProjectBasics(page, opts) — fills state, sqft, SA, laundry, method
 // calculate(page) — clicks Calculate, waits for report tab active
@@ -72,6 +76,7 @@ Set up the Playwright test infrastructure in `tests/`.
 ```
 
 **Pre-computed fixture values** must be calculated by hand from `nec-calc-reference.md` before writing tests. Reference case:
+
 - Optional: sqft=2000, SA=2, laundry=1, range qty=1 @12000VA, dryer qty=1 @5000VA, AC qty=1 @24000VA, EV qty=1 @9600VA → totalCalc=59,600, totalAmps=249 (ceil(59600/240)), recService=320
 
 </description>
@@ -121,6 +126,7 @@ CI/CD configuration (not in spec). Firefox/WebKit test setup.
 Write `calc-optional.spec.js`, `calc-standard.spec.js`, `calc-measured.spec.js` covering TC-01 through TC-25.
 
 Each spec follows this pattern:
+
 1. `beforeEach`: navigate to `nec-load-calc.html`
 2. Set inputs via `page.fill()`, `page.selectOption()`, `page.click()`
 3. Click Calculate (`#btn-calculate`)
@@ -292,10 +298,12 @@ Print panel testing (manual only).
 Write `worksheet-io.spec.js` and `ui-behavior.spec.js`.
 
 **Worksheet I/O tests (TC-70 through TC-80):**
+
 - Save: use `page.waitForEvent('download')` to intercept the download, read the downloaded JSON, assert structure and values
 - Load: use `page.setInputFiles('#file-input', fixturePath)` then dispatch change event
 
 **UI behavior tests (TC-85 through TC-97):**
+
 - Row state, validation alerts, code auto-detect, mismatch banner, tab switching, custom load add/remove
 
 </description>

@@ -22,6 +22,9 @@
   - [7. Goals / Success Criteria](#7-goals--success-criteria)
   - [8. User Experience](#8-user-experience)
     - [8.1 User Flows](#81-user-flows)
+      - [Flow 1: New Load Calculation](#flow-1-new-load-calculation)
+      - [Flow 2: Panel Schedule](#flow-2-panel-schedule)
+      - [Flow 3: Save / Load Worksheet](#flow-3-save--load-worksheet)
     - [8.2 UI/UX Considerations](#82-uiux-considerations)
   - [9. Competitor Analysis](#9-competitor-analysis)
   - [10. Key Features and Roadmap](#10-key-features-and-roadmap)
@@ -91,7 +94,7 @@ We help electricians, engineers, and homeowners perform NEC-compliant residentia
 ## 6. Target Personas
 
 | Persona | Description | Primary Need |
-|---------|-------------|--------------|
+| --------- | ------------- | -------------- |
 | Licensed Electrician | C-10 or equivalent; prepares permit packages; time-pressured | Fast, accurate, printable report with NEC citations |
 | Electrical Engineer | Sizes service for residential projects; needs auditability | Correct NEC math, code edition traceability |
 | Electrical Contractor | Runs multiple jobs; needs to save/restore project data | Worksheet save/load, panel schedule pre-population |
@@ -102,7 +105,7 @@ We help electricians, engineers, and homeowners perform NEC-compliant residentia
 ## 7. Goals / Success Criteria
 
 | Metric | Target | Measurement Method |
-|--------|--------|--------------------|
+| -------- | -------- | -------------------- |
 | Calculation accuracy | All NEC 220 test cases pass | Automated test suite against known correct outputs |
 | Code traceability | Every output line cites a NEC article | Manual audit of report output |
 | Method completeness | All three calc methods fully implemented and tested | Test suite coverage |
@@ -116,7 +119,8 @@ We help electricians, engineers, and homeowners perform NEC-compliant residentia
 
 ### 8.1 User Flows
 
-**Flow 1: New Load Calculation**
+#### Flow 1: New Load Calculation
+
 1. User opens HTML file in browser (no install)
 2. Enters project info: name, address, state, occupancy, construction type, floor area
 3. App auto-detects code edition for the state; user sees AHJ disclaimer banner
@@ -128,7 +132,8 @@ We help electricians, engineers, and homeowners perform NEC-compliant residentia
 9. Reviews printable report: connected VA, calculated VA, demand factors, NEC citations, recommended service size
 10. Clicks **Print Report** or proceeds to panel schedule
 
-**Flow 2: Panel Schedule**
+#### Flow 2: Panel Schedule
+
 1. From Report tab, clicks **Pre-populate Panel Schedule →**
 2. App assigns loads to panel slots alternating L/R; 240V loads placed as 2P
 3. User reviews circuit schedule; adjusts descriptions, ampere ratings, VA as needed
@@ -136,7 +141,8 @@ We help electricians, engineers, and homeowners perform NEC-compliant residentia
 5. Monitors load summary bar (total VA, load current, capacity %, circuits used)
 6. Clicks **Print Panel Schedule**
 
-**Flow 3: Save / Load Worksheet**
+#### Flow 3: Save / Load Worksheet
+
 1. After entering data, clicks **Save Worksheet** → downloads `.json` project file
 2. On a future session, clicks **Load Worksheet** → all fields, loads, and panel circuits restored
 3. User adjusts inputs and recalculates
@@ -165,7 +171,7 @@ N/A
 ### 10.1 Functional Requirements
 
 | ID | Priority | Requirement |
-|----|----------|-------------|
+| ---- | ---------- | ------------- |
 | FR-1 | Must Have | Code edition selection with state auto-detection and AHJ disclaimer |
 | FR-2 | Must Have | Building & service parameters (occupancy, sqft, voltage system, service size, circuit counts) |
 | FR-3 | Must Have | Optional Method calculation (NEC 220.82) |
@@ -191,7 +197,7 @@ N/A
 ### 10.2 Non-Functional Requirements
 
 | ID | Requirement | Target |
-|----|-------------|--------|
+| ---- | ------------- | -------- |
 | NFR-1 | Single file | Entire app ships as one `.html` file; CDN fonts are acceptable runtime dependency |
 | NFR-2 | No server | All calculation logic runs client-side; no API calls for computation |
 | NFR-3 | Browser compatibility | Chrome, Firefox, Safari, Edge (current stable versions) |
@@ -204,7 +210,7 @@ N/A
 ## 11. User Stories and Requirements
 
 | Feature | User Story | FR |
-|---------|------------|----|
+| --------- | ------------ | ---- |
 | Code Selection | As an electrician, I want the app to auto-detect my state's code edition so I don't have to look it up | FR-1 |
 | Code Selection | As a user, I want to override the auto-detected code and see a warning so I know I've deviated from state defaults | FR-1, FR-21 |
 | Calc Method | As an engineer on an existing-service job, I want to use measured demand data (220.87) so I can size an upgrade accurately | FR-5 |
@@ -242,6 +248,7 @@ N/A
 ## 14. Appendix
 
 **NEC Calculation Rules Reference:** All NEC Article 220 demand factor formulas, table lookups, method logic, and state code adoption data are documented in [`nec-calc-reference.md`](nec-calc-reference.md). This file is the authoritative source for calculation correctness and is used by both the Tech Spec and the test suite.
-https://nassaunationalcable.com/blogs/blog/nec-220-a-practical-guide-to-load-calculations-for-feeders-and-services
+
+[NEC 220: A Practical Guide to Load Calculations for Feeders and Services](https://nassaunationalcable.com/blogs/blog/nec-220-a-practical-guide-to-load-calculations-for-feeders-and-services)
 
 **License:** MIT — distributed as-is, no warranty. See engineering disclaimer in FR-18.

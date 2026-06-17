@@ -1,11 +1,11 @@
 # Test Plan: NECLoadCalc — NEC Residential Electrical Load Calculator
 
-**Status:** Draft  
+**Status:** Approved  
 **Version:** 1.0  
 **Date:** 2026-06-14  
 **Author:** HM / Claude Code  
 **Reviewers:** —  
-**Related Tech Spec:** [tech_spec.md](tech_spec.md)  
+**Related Tech Spec:** [tech_spec.md](tech_spec.md)
 
 ---
 
@@ -27,6 +27,7 @@
 ### 1.1 Scope
 
 **In scope:**
+
 - NEC Article 220 calculation correctness for all three methods (Optional, Standard, Measured)
 - Demand factor table implementation (NEC 220.53, 220.54, 220.55, 220.60)
 - Panel schedule slot model: 1P / 2P / 3P / Tandem locking behavior
@@ -35,6 +36,7 @@
 - UI behavior: row disabled state, tab switching, code auto-detection, mismatch warning
 
 **Out of scope:**
+
 - Print output formatting (manual test only — Playwright cannot verify print CSS)
 - Cross-browser testing beyond Chromium (Firefox and Safari are manual)
 - Performance benchmarking (calculations are synchronous and instantaneous)
@@ -52,19 +54,19 @@
 
 ## 2. Test Environment
 
-| Item | Details |
-|------|---------|
-| Runtime | Node.js >= 20.x (use system installation if available; install only if `node --version` < 20) |
-| Framework | Playwright (`@playwright/test`) |
-| Browser | Chromium (Playwright bundled — no system browser required) |
-| Server | `npx serve` or equivalent static HTTP server serving `nec-load-calc.html` |
-| CI/CD | Not configured — run locally with `npx playwright test` |
-| Fixtures | `tests/fixtures/` — JSON worksheet files and expected calc outputs |
-| External Mocks | None — app has no external API calls |
+| Item           | Details                                                                                       |
+| -------------- | --------------------------------------------------------------------------------------------- |
+| Runtime        | Node.js >= 20.x (use system installation if available; install only if `node --version` < 20) |
+| Framework      | Playwright (`@playwright/test`)                                                               |
+| Browser        | Chromium (Playwright bundled — no system browser required)                                    |
+| Server         | `npx serve` or equivalent static HTTP server serving `nec-load-calc.html`                     |
+| CI/CD          | Not configured — run locally with `npx playwright test`                                       |
+| Fixtures       | `tests/fixtures/` — JSON worksheet files and expected calc outputs                            |
+| External Mocks | None — app has no external API calls                                                          |
 
 **Test file layout:**
 
-```
+```text
 tests/
   playwright.config.js
   fixtures/
@@ -89,7 +91,7 @@ tests/
 ### 3.1 Test Types
 
 | Type | Tool | Scope | Notes |
-|------|------|-------|-------|
+| ------ | ------ | ------- | ------- |
 | E2E (automated) | Playwright / Chromium | All functional requirements | Primary test type; fills role of unit + integration tests given single-file architecture |
 | Manual | Browser (Chrome, Firefox, Safari) | Print output, cross-browser visual | Not automatable via Playwright |
 
@@ -110,7 +112,7 @@ tests/
 <test_cases>
 
 | ID | Priority | Description | Preconditions | Steps | Expected Result |
-|----|----------|-------------|---------------|-------|-----------------|
+| ---- | ---------- | ------------- | --------------- | ------- | ----------------- |
 | TC-01 | P1 | General load: small dwelling (total ≤ 10,000 VA, 100% rate) | Page loaded | Set sqft=1000, SA=2, laundry=1; no appliances; click Calculate | generalCalcVA = (1000×3)+(2×1500)+(1×1500) = 7,500; no reduction; totalCalc = 7,500 |
 | TC-02 | P1 | General load: larger dwelling (total > 10,000 VA, tiered rate) | Page loaded | Set sqft=2500, SA=2, laundry=1; no appliances; click Calculate | generalTotal = 13,500; generalCalcVA = 10,000 + (3,500×0.40) = 11,400 |
 | TC-03 | P1 | Full Optional Method: sqft + appliances + HVAC + service size | Page loaded | sqft=2000, SA=2, laundry=1; range qty=1 (12000VA); AC qty=1 (24000VA); click Calculate | Verify totalCalc = generalCalc + rangeCalcVA + ACCalcVA; recService = correct size |
@@ -124,7 +126,7 @@ tests/
 <test_cases>
 
 | ID | Priority | Description | Preconditions | Steps | Expected Result |
-|----|----------|-------------|---------------|-------|-----------------|
+| ---- | ---------- | ------------- | --------------- | ------- | ----------------- |
 | TC-10 | P1 | Tier 1 only (general ≤ 3,000 VA) | Page loaded; method = Standard | sqft=500, SA=2, laundry=1; click Calculate | generalTotal = 1,500+3,000+1,500 = 6,000 → tier calc: 3,000×1.0 + 3,000×0.35 = 4,050 |
 | TC-11 | P1 | Tier 1 + 2 (general between 3,001–120,000 VA) | Page loaded; method = Standard | sqft=2000, SA=2, laundry=1; click Calculate | generalTotal=10,500; calc=3,000+(7,500×0.35)=5,625 |
 | TC-12 | P1 | Tier 1 + 2 + 3 (general > 120,000 VA) | Page loaded; method = Standard | sqft=35000, SA=5, laundry=2; click Calculate | verify three-tier reduction: 3,000+(117,000×0.35)+((total−120,000)×0.25) |
@@ -138,7 +140,7 @@ tests/
 <test_cases>
 
 | ID | Priority | Description | Preconditions | Steps | Expected Result |
-|----|----------|-------------|---------------|-------|-----------------|
+| ---- | ---------- | ------------- | --------------- | ------- | ----------------- |
 | TC-20 | P1 | Basic: measured demand only, no additional load | Construction = Existing; method = Measured | Enter measuredKW=15; click Calculate | calcVA = 15,000×1.25 = 18,750; totalCalc = 18,750 |
 | TC-21 | P1 | With additional load VA | Construction = Existing; method = Measured | measuredKW=15; additionalVA=5000; click Calculate | totalCalc = 18,750+5,000 = 23,750 |
 | TC-22 | P1 | Fixed appliances appended to measured total | Construction = Existing; method = Measured | measuredKW=10; range qty=1 (12000VA); click Calculate | totalCalc = (10,000×1.25) + rangeCalcVA |
@@ -153,7 +155,7 @@ tests/
 <test_cases>
 
 | ID | Priority | Description | Preconditions | Steps | Expected Result |
-|----|----------|-------------|---------------|-------|-----------------|
+| ---- | ---------- | ------------- | --------------- | ------- | ----------------- |
 | TC-30 | P1 | Table 220.55: 1 range @ 12,000 VA (80%) | Range qty=1 | Calculate | rangeCalcVA = round(12,000×0.80) = 9,600 |
 | TC-31 | P1 | Table 220.55: range + oven combined (qty=2, 75%) | Range qty=1 @ 12000; oven qty=1 @ 5000 | Calculate | combined=17,000; calcVA = round(17,000×0.75) = 12,750 |
 | TC-32 | P1 | Table 220.55: qty=6 (59%) | Cooktop qty=6 @ 7200VA each | Calculate | combined=43,200; calcVA = round(43,200×0.59) = 25,488 |
@@ -178,7 +180,7 @@ tests/
 <test_cases>
 
 | ID | Priority | Description | Preconditions | Steps | Expected Result |
-|----|----------|-------------|---------------|-------|-----------------|
+| ---- | ---------- | ------------- | --------------- | ------- | ----------------- |
 | TC-50 | P1 | 2P placement: valid slot | Panel loaded; slot idx=0 is free, idx=1 is free | Change slot 1 type to 2P | Slot 1 = 2P; slot 3 = locked; locked slot type select disabled |
 | TC-51 | P1 | 2P placement: adjacent slot already locked | Slot 1 = 2P (so slot 3 = locked) | Attempt to change slot 3 type to 2P | Alert shown; slot 3 reverts to locked (no change) |
 | TC-52 | P1 | 2P placement: last slot on bus | Navigate to last slot index | Change last slot to 2P | Alert: "Cannot place 2P…"; slot reverts to 1P |
@@ -201,7 +203,7 @@ tests/
 <test_cases>
 
 | ID | Priority | Description | Preconditions | Steps | Expected Result |
-|----|----------|-------------|---------------|-------|-----------------|
+| ---- | ---------- | ------------- | --------------- | ------- | ----------------- |
 | TC-70 | P1 | Save: filename slug format | Project name = "Smith Residence" | Click Save Worksheet | Filename prompt shows "smith_residence-nec-load-calc.json" |
 | TC-71 | P1 | Save: slug capped at 30 chars | Project name = "A Very Long Project Name That Exceeds Thirty Characters" | Click Save Worksheet | Slug portion ≤ 30 chars before "-nec-load-calc.json" |
 | TC-72 | P1 | Save: special chars collapsed to underscore | Project name = "Smith & Jones / 2024" | Click Save Worksheet | Slug = "smith_jones_2024" |
@@ -222,7 +224,7 @@ tests/
 <test_cases>
 
 | ID | Priority | Description | Preconditions | Steps | Expected Result |
-|----|----------|-------------|---------------|-------|-----------------|
+| ---- | ---------- | ------------- | --------------- | ------- | ----------------- |
 | TC-85 | P1 | Row disabled: qty=0 dims row and excludes from calc | Any fixed appliance row | Set qty to 0 | Row has .disabled-row class (opacity 0.4); load not included in totalCalc |
 | TC-86 | P1 | Row enabled: qty>0 includes in calc | Any fixed appliance row | Set qty to 1 (from 0) | .disabled-row class removed; load included in next Calculate |
 | TC-87 | P1 | Validation: state required | State = blank | Click Calculate | Error alert contains "State is required" |
@@ -266,7 +268,7 @@ N/A — All calculations are synchronous, client-side, and complete in < 1ms. No
 ### Fixture Files (in `tests/fixtures/`)
 
 | File | Purpose |
-|------|---------|
+| ------ | --------- |
 | `project-basic.json` | Minimal valid worksheet: CA, 1500 sqft, Optional Method, no appliances, no panel |
 | `project-full.json` | Complete worksheet: all load types, panel with mixed 1P/2P/Tandem, all fields populated |
 | `project-no-panel.json` | Worksheet missing `panel` key — tests graceful panel-skip on import |
@@ -281,13 +283,16 @@ N/A — All calculations are synchronous, client-side, and complete in < 1ms. No
 The following inputs produce deterministic outputs per `nec-calc-reference.md` and must be pre-computed and stored in fixture files before test authoring:
 
 **Optional Method reference case:**
+
 - sqft=2000, SA=2, laundry=1, range qty=1 @12000VA, dryer qty=1 @5000VA, AC qty=1 @24000VA, EV qty=1 @9600VA
 - Expected: generalCalcVA=11,400, rangeCalcVA=9,600, dryerCalcVA=5,000, hvacCalcVA=24,000, evCalcVA=9,600, totalCalc=59,600, totalAmps=249 (÷240), recService=320
 
 **Standard Method reference case:**
+
 - Same inputs; different generalCalcVA per tiered demand; all other sections identical to Optional
 
 **Measured Method reference case:**
+
 - measuredKW=18, measuredAddVA=0, range qty=1 @12000VA
 - Expected: existingCalcVA=22,500, rangeCalcVA=9,600, totalCalc=32,100, totalAmps=134, recService=150
 
@@ -297,12 +302,12 @@ The following inputs produce deterministic outputs per `nec-calc-reference.md` a
 
 **Release gate:** All P1 test cases pass. Zero open P1 bugs. Zero calculation correctness failures.
 
-| Criterion | Target |
-|-----------|--------|
-| P1 test cases | 100% pass |
-| P2 test cases | ≥ 90% pass |
-| Calculation accuracy | All TC-01 through TC-45 pass with exact VA match (no tolerance) |
-| Panel slot locking | All TC-50 through TC-58 pass |
-| Worksheet round-trip | TC-73 restores all fields exactly |
-| Known bugs at release | 0 P1, ≤ 2 P2 |
-| Manual print check | Report and panel schedule print without layout breaks on Chrome (manual) |
+| Criterion             | Target                                                                   |
+| --------------------- | ------------------------------------------------------------------------ |
+| P1 test cases         | 100% pass                                                                |
+| P2 test cases         | ≥ 90% pass                                                               |
+| Calculation accuracy  | All TC-01 through TC-45 pass with exact VA match (no tolerance)          |
+| Panel slot locking    | All TC-50 through TC-58 pass                                             |
+| Worksheet round-trip  | TC-73 restores all fields exactly                                        |
+| Known bugs at release | 0 P1, ≤ 2 P2                                                             |
+| Manual print check    | Report and panel schedule print without layout breaks on Chrome (manual) |

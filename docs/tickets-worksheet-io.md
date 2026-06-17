@@ -5,17 +5,17 @@
 **Date:** 2026-06-14  
 **Version:** 1.0  
 **Total tickets:** 3  
-**Author:** HM / Claude Code  
+**Author:** HM / Claude Code
 
 ---
 
 ## Ticket Index
 
-| ID | Title | Size | Depends On | Status |
-|----|-------|------|------------|--------|
-| T-022 | IO — Save Worksheet | M | T-003, T-004, T-016 | DONE |
-| T-023 | IO — Load Worksheet | M | T-003, T-004, T-016 | DONE |
-| T-024 | Top-bar Save/Load buttons and file input wiring | S | T-022, T-023 | DONE |
+| ID    | Title                                           | Size | Depends On          | Status |
+| ----- | ----------------------------------------------- | ---- | ------------------- | ------ |
+| T-022 | IO — Save Worksheet                             | M    | T-003, T-004, T-016 | DONE   |
+| T-023 | IO — Load Worksheet                             | M    | T-003, T-004, T-016 | DONE   |
+| T-024 | Top-bar Save/Load buttons and file input wiring | S    | T-022, T-023        | DONE   |
 
 ---
 
@@ -36,6 +36,7 @@ JSON-based worksheet persistence. The `IO` module serializes all form state and 
 Implement `IO.save()`. Reads all form state into the v1.1 JSON schema and triggers a browser file download.
 
 **Steps:**
+
 1. Call `FMT.applyAll()` first (apply casing before serializing)
 2. Build `project` object from all project/building param fields (string values)
 3. Build `loads.fixed` — one entry per `FIXED_DEFS` item (including qty=0 rows); read from `#fixed-list`
@@ -47,8 +48,14 @@ Implement `IO.save()`. Reads all form state into the v1.1 JSON schema and trigge
 9. Generate slug, prompt user for filename (default: `{slug}-nec-load-calc.json`), download
 
 **Slug formula:**
+
 ```js
-slug = name.replace(/[^a-z0-9]+/gi, '_').toLowerCase().slice(0, 30).replace(/_$/, '') || 'project'
+slug =
+  name
+    .replace(/[^a-z0-9]+/gi, "_")
+    .toLowerCase()
+    .slice(0, 30)
+    .replace(/_$/, "") || "project";
 ```
 
 **Download:** `URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}))` + synthetic `<a>` click + `URL.revokeObjectURL`.
@@ -106,10 +113,12 @@ Loading/importing (T-023). Panel project header (written by PC.populate, not IO)
 Implement `IO.load(file)`. Reads a JSON file from a `<input type="file">` change event and restores all form state.
 
 **Validation steps:**
+
 1. Parse JSON — `alert('Invalid JSON file.')` and return on parse error
 2. Check `data._app === 'nec-load-calc-residential'` — if mismatch: `confirm('This may not be a NECLoadCalc file. Import anyway?')` — return if cancelled
 
 **Restore sequence:**
+
 1. Project fields: iterate known field IDs and set `.value` from `data.project.*`; skip if undefined/null
 2. Boolean `isNew`: fire `.click()` on the correct radio button to trigger change handlers
 3. Voltage, calc-method radios: fire `.click()` on matching radio
@@ -141,7 +150,7 @@ Implement `IO.load(file)`. Reads a JSON file from a `<input type="file">` change
 - [x] E2E TC-73: full round-trip (save then load, verify all fields)
 - [x] E2E TC-74: panel restored from JSON
 - [x] E2E TC-75: worksheet without panel key (panel unchanged)
-- [x] E2E TC-76: wrong _app confirm
+- [x] E2E TC-76: wrong \_app confirm
 - [x] E2E TC-77: invalid JSON alert
 - [x] E2E TC-78: qty=0 rows dimmed after load
 - [x] E2E TC-79: state triggers code detect

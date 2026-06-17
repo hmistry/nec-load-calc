@@ -1,11 +1,11 @@
 # Tech Spec: NECLoadCalc — NEC Residential Electrical Load Calculator
 
-**Status:** Draft  
+**Status:** Approved  
 **Version:** 1.0  
 **Date:** 2026-06-14  
 **Author:** HM / Claude Code  
 **Reviewers:** —  
-**Related PRD:** [prod_spec.md](prod_spec.md)  
+**Related PRD:** [prod_spec.md](prod_spec.md)
 
 ---
 
@@ -66,6 +66,7 @@ All FR-1 through FR-21 from `prod_spec.md`. Key technical requirements:
 ### Out of Scope
 
 Matches PRD §12. Additionally:
+
 - Migration path from `eleccalc-residential` v1.0 JSON files (clean break)
 - IE11 or legacy browser support
 - Offline font bundling (CDN fonts acceptable)
@@ -85,7 +86,7 @@ Matches PRD §12. Additionally:
 `electrical-load-calculator.html` implements the full module pipeline with the following status:
 
 | Module | Status | Notes |
-|--------|--------|-------|
+| -------- | -------- | ------- |
 | `FIXED_DEFS`, `HVAC_DEFS`, `SPECIAL_DEFS` | Complete | Static load definition arrays |
 | `STATE_CODES` | Complete | All 50 states + DC mapped |
 | `Load` (class) | Complete | `connectedVA` getter correct |
@@ -103,7 +104,7 @@ Matches PRD §12. Additionally:
 
 No structural changes to the module pipeline. Output file renamed `nec-load-calc.html`. Modules retained with targeted fixes:
 
-```
+```text
 [HTML Form — Tab 1]
        │
        ▼
@@ -138,7 +139,7 @@ No structural changes to the module pipeline. Output file renamed `nec-load-calc
 
 #### IR — Input Reader
 
-```
+```js
 IR.project()  → ProjectParams
 IR.fixed()    → Load[]      // active rows only (qty > 0); _cv + _dfLabel set
 IR.hvac()     → Load[]      // active rows only
@@ -149,7 +150,7 @@ IR.validate(p: ProjectParams) → string[]  // error messages; empty = valid
 
 #### CE — Calculation Engine
 
-```
+```js
 CE.optional(p, fixed, hvac, special, custom)  → CalcResult
 CE.standard(p, fixed, hvac, special, custom)  → CalcResult
 CE.measured(p, fixed, _hvac, _special, custom) → CalcResult
@@ -158,7 +159,7 @@ CE.measured(p, fixed, _hvac, _special, custom) → CalcResult
 
 #### DFS — Demand Factor Service
 
-```
+```js
 DFS.rangeCalcVA(totalNameplateVA: number, qty: number)   → number
 DFS.dryerCalcVA(totalNameplateVA: number, qty: number)   → number
 DFS.resolveFixed(id: string, connectedVA: number, qty: number)
@@ -169,13 +170,13 @@ DFS.recService(amps: number)    → number   // smallest standard size ≥ amps
 
 #### RR — Report Renderer
 
-```
+```js
 RR.render(result: CalcResult) → void   // mutates Tab 2 DOM
 ```
 
 #### PC — Panel Controller
 
-```
+```js
 PC.L: PanelSlot[]
 PC.R: PanelSlot[]
 PC._render()               → void   // rebuilds ps-tbody from PC.L / PC.R
@@ -184,14 +185,14 @@ PC.populate(result: CalcResult) → void  // resets slots, assigns loads, render
 
 #### IO — Worksheet I/O
 
-```
+```js
 IO.save()              → void   // prompts filename, triggers download
 IO.load(file: File)    → void   // parses JSON, restores all form state
 ```
 
 #### FMT — Casing Utilities
 
-```
+```js
 FMT.title(s: string)    → string
 FMT.sentence(s: string) → string
 FMT.applyAll()          → void   // applies to all project + load + panel fields
@@ -205,7 +206,7 @@ FMT.applyAll()          → void   // applies to all project + load + panel fiel
 
 #### ProjectParams (runtime object)
 
-```
+```js
 ProjectParams {
   name:             string
   address:          string
@@ -230,7 +231,7 @@ ProjectParams {
 
 #### Load (class)
 
-```
+```js
 Load {
   id:           string
   description:  string
@@ -253,7 +254,7 @@ Load {
 
 #### CalcResult
 
-```
+```js
 CalcResult {
   method:         string       // e.g. 'Optional Method (NEC 220.82)'
   codeEdition:    string
@@ -279,7 +280,7 @@ Section {
 
 #### PanelSlot
 
-```
+```js
 PanelSlot {
   num:   number      // physical slot number; L = 1,3,5,…  R = 2,4,6,…
   side:  'L' | 'R'
@@ -295,7 +296,7 @@ PanelSlot {
 
 ```jsonc
 {
-  "_app": "nec-load-calc-residential",   // validates on import
+  "_app": "nec-load-calc-residential", // validates on import
   "_schema": "1.1",
   "_exported": "ISO 8601 timestamp",
 
@@ -305,42 +306,63 @@ PanelSlot {
     "state": "CA",
     "sqft": "2400",
     "voltageSystem": "240",
-    "isNew": true,             // boolean preserved
+    "isNew": true, // boolean preserved
     "calcMethod": "optional",
     // ... all other ProjectParams fields
   },
 
   "loads": {
     "fixed": [
-      { "id": "range", "va": "12000", "voltage": "240", "qty": "1",
-        "dfMode": "auto",    // "auto" | "manual"
-        "dfValue": "",       // numeric string if manual, empty if auto
-        "note": "" }
+      {
+        "id": "range",
+        "va": "12000",
+        "voltage": "240",
+        "qty": "1",
+        "dfMode": "auto", // "auto" | "manual"
+        "dfValue": "", // numeric string if manual, empty if auto
+        "note": "",
+      },
       // one entry per FIXED_DEFS item, including qty=0 rows
     ],
-    "hvac":    [ /* same shape, one per HVAC_DEFS */ ],
-    "special": [ /* same shape, one per SPECIAL_DEFS */ ],
+    "hvac": [
+      /* same shape, one per HVAC_DEFS */
+    ],
+    "special": [
+      /* same shape, one per SPECIAL_DEFS */
+    ],
     "custom": [
-      { "desc": "Shop Compressor", "va": "3000", "voltage": "240",
-        "qty": "1", "df": "1.00", "note": "" }
+      {
+        "desc": "Shop Compressor",
+        "va": "3000",
+        "voltage": "240",
+        "qty": "1",
+        "df": "1.00",
+        "note": "",
+      },
       // only user-added rows exported
-    ]
+    ],
   },
 
-  "panel": {            // optional key — omitted if panel is empty/default
+  "panel": {
+    // optional key — omitted if panel is empty/default
     "name": "Panel A — Main",
     "mainBreaker": "200",
     "slots": "40",
     "voltage": "240",
     "bus": "200",
     "location": "",
-    "L": [ { "num": 1, "type": "1P", "desc": "", "amps": "", "va": 0, "tanB": null } ],
-    "R": [ /* same shape */ ]
-  }
+    "L": [
+      { "num": 1, "type": "1P", "desc": "", "amps": "", "va": 0, "tanB": null },
+    ],
+    "R": [
+      /* same shape */
+    ],
+  },
 }
 ```
 
 **Import validation:**
+
 1. Parse JSON — alert `Invalid JSON file.` and abort on parse error
 2. Check `_app === 'nec-load-calc-residential'` — if mismatch, `confirm()` `This may not be a NECLoadCalc file. Import anyway?`
 3. Restore fields — null / undefined / empty-string values skip the element (leave unchanged)
@@ -348,10 +370,17 @@ PanelSlot {
 5. Call `CM.detect()` if state field was restored
 
 **Save filename:** Default `{slug}-nec-load-calc.json` where:
+
 ```js
-slug = name.replace(/[^a-z0-9]+/gi, '_').toLowerCase().slice(0, 30).replace(/_$/, '') || 'project'
+slug =
+  name
+    .replace(/[^a-z0-9]+/gi, "_")
+    .toLowerCase()
+    .slice(0, 30)
+    .replace(/_$/, "") || "project";
 // "Smith Residence - 123 Main St" → "smith_residence_123_main_st"
 ```
+
 Slug capped at 30 characters, runs of non-alphanumeric chars collapsed to single underscore, trailing underscore trimmed. User is presented with an editable filename prompt before download.
 
 </data_model>
@@ -360,7 +389,7 @@ Slug capped at 30 characters, runs of non-alphanumeric chars collapsed to single
 
 #### HVAC Largest-Load Selection (NEC 220.60)
 
-```
+```text
 activeHVAC = hvacLoads.filter(l => l.quantity > 0 && l._cv > 0)
 if activeHVAC is empty: omit HVAC section entirely
 
@@ -371,7 +400,7 @@ largest.note += ' [Largest per NEC 220.60]'
 
 #### Panel Slot Locking (2P / 3P)
 
-```
+```text
 On type select change to '2P':
   if arr[idx+1] does not exist OR arr[idx+1].type is 'locked' or 'TanA':
     alert("Cannot place 2P at slot {n} — insufficient adjacent free slots.")
@@ -408,7 +437,7 @@ On type select change away from 'TanA':
 
 **Load Worksheet behavior:** If the imported JSON includes a `panel` key, the panel schedule IS restored from file. Subsequent load changes on Tab 1 still do not auto-update the restored panel.
 
-```
+```js
 // Guard check
 hasData = PC.L.concat(PC.R).some(s => s.desc || s.amps || s.va)
 if hasData && !confirm("Re-populating will reset all circuit assignments. Continue?"): return
@@ -432,7 +461,7 @@ assigns.forEach((a, i) => {
 
 #### Service Size Recommendation
 
-```
+```js
 candidates = [100, 125, 150, 200, 225, 320, 400]
 recService = candidates.find(s => s >= totalAmps) ?? 400
 ```
@@ -443,31 +472,31 @@ recService = candidates.find(s => s >= totalAmps) ?? 400
 
 ### 5.1 Feature Breakdown
 
-| F-ID | Feature | Status | Complexity | Dependencies |
-|------|---------|--------|------------|--------------|
-| F-1 | Code edition select + state auto-detect + AHJ disclaimer | Existing | S | — |
-| F-2 | Building & service parameters form | Existing | S | — |
-| F-3 | Optional Method (NEC 220.82) | Existing / Audit | M | F-2, F-6, F-7, F-8 |
-| F-4 | Standard Method (NEC 220.40+) | Existing / Audit | M | F-2, F-6, F-7, F-8 |
-| F-5 | Measured Load Method (NEC 220.87) | Existing / Audit | M | F-2 |
-| F-6 | Fixed appliances + demand factor tables | Existing / Audit | M | DFS |
-| F-7 | HVAC section + largest-load rule | Existing / Audit | S | DFS |
-| F-8 | Special loads (incl. solar offset) | Existing / Audit | S | DFS |
-| F-9 | Custom loads (user-defined rows) | Existing | S | — |
-| F-10 | Load calculation report (Tab 2) | Existing / Audit | M | CE |
-| F-11 | Print report (print-report CSS) | Existing / Fix | S | F-10 |
-| F-12 | Panel schedule: slot data model + table render | Existing / Fix | L | — |
-| F-13 | Panel schedule: 2P / 3P / Tandem breaker types + slot locking | Existing / Fix | M | F-12 |
-| F-14 | Panel schedule: load summary bar | Existing | S | F-12 |
-| F-15 | Pre-populate panel from calc result | Existing / Fix | M | CE, F-12 |
-| F-16 | Print panel schedule (print-panel CSS) | Existing / Fix | S | F-12 |
-| F-17 | Save Worksheet (new schema v1.1, filename prompt) | Existing / Rewrite | M | F-18 |
-| F-18 | Load Worksheet (new schema v1.1, import validation) | Existing / Rewrite | M | — |
-| F-19 | Residential-only scope disclaimer in UI | Missing | S | — |
-| F-20 | Engineering disclaimer on report | Existing | S | — |
-| F-21 | Text casing (Title Case / Sentence Case) | Existing | S | — |
-| F-22 | Code mismatch warning banner | Existing | S | — |
-| F-23 | Playwright test suite | New | L | All F-1 through F-18 |
+| F-ID | Feature                                                       | Status             | Complexity | Dependencies         |
+| ---- | ------------------------------------------------------------- | ------------------ | ---------- | -------------------- |
+| F-1  | Code edition select + state auto-detect + AHJ disclaimer      | Existing           | S          | —                    |
+| F-2  | Building & service parameters form                            | Existing           | S          | —                    |
+| F-3  | Optional Method (NEC 220.82)                                  | Existing / Audit   | M          | F-2, F-6, F-7, F-8   |
+| F-4  | Standard Method (NEC 220.40+)                                 | Existing / Audit   | M          | F-2, F-6, F-7, F-8   |
+| F-5  | Measured Load Method (NEC 220.87)                             | Existing / Audit   | M          | F-2                  |
+| F-6  | Fixed appliances + demand factor tables                       | Existing / Audit   | M          | DFS                  |
+| F-7  | HVAC section + largest-load rule                              | Existing / Audit   | S          | DFS                  |
+| F-8  | Special loads (incl. solar offset)                            | Existing / Audit   | S          | DFS                  |
+| F-9  | Custom loads (user-defined rows)                              | Existing           | S          | —                    |
+| F-10 | Load calculation report (Tab 2)                               | Existing / Audit   | M          | CE                   |
+| F-11 | Print report (print-report CSS)                               | Existing / Fix     | S          | F-10                 |
+| F-12 | Panel schedule: slot data model + table render                | Existing / Fix     | L          | —                    |
+| F-13 | Panel schedule: 2P / 3P / Tandem breaker types + slot locking | Existing / Fix     | M          | F-12                 |
+| F-14 | Panel schedule: load summary bar                              | Existing           | S          | F-12                 |
+| F-15 | Pre-populate panel from calc result                           | Existing / Fix     | M          | CE, F-12             |
+| F-16 | Print panel schedule (print-panel CSS)                        | Existing / Fix     | S          | F-12                 |
+| F-17 | Save Worksheet (new schema v1.1, filename prompt)             | Existing / Rewrite | M          | F-18                 |
+| F-18 | Load Worksheet (new schema v1.1, import validation)           | Existing / Rewrite | M          | —                    |
+| F-19 | Residential-only scope disclaimer in UI                       | Missing            | S          | —                    |
+| F-20 | Engineering disclaimer on report                              | Existing           | S          | —                    |
+| F-21 | Text casing (Title Case / Sentence Case)                      | Existing           | S          | —                    |
+| F-22 | Code mismatch warning banner                                  | Existing           | S          | —                    |
+| F-23 | Playwright test suite                                         | New                | L          | All F-1 through F-18 |
 
 ### 5.2 Rollout Strategy
 
@@ -499,7 +528,7 @@ Browser `console.error()` may be used during development for error states (e.g. 
 
 **Playwright** E2E tests running against a locally served `nec-load-calc.html`. Test runner: `@playwright/test`. Tests live in `tests/` alongside the HTML file.
 
-```
+```text
 tests/
   calc-optional.spec.js    // Optional Method (NEC 220.82) verification
   calc-standard.spec.js    // Standard Method (NEC 220.40+) verification
@@ -519,7 +548,7 @@ Each calculation test provides known inputs and asserts exact output values deri
 <test_cases>
 
 | ID | Spec | Scenario | Key Assertions |
-|----|------|----------|----------------|
+| ---- | ------ | ---------- | ---------------- |
 | TC-01 | §4 | Optional Method: 2,000 sq ft, 2 SA circuits, 1 laundry, no appliances | generalCalcVA = 10,000 + (9,000 − 0) × 0.40 = 10,000 + (9,000 × 0.40) ... verify formula |
 | TC-02 | §4 | Optional Method: generalTotal ≤ 10,000 VA (small dwelling) | generalCalcVA = generalTotal (100%, no reduction) |
 | TC-03 | §5 | Standard Method: 2,000 sq ft, 2 SA, 1 laundry | Tier 1: 3,000 × 1.0; Tier 2: remainder × 0.35 |
@@ -562,7 +591,7 @@ All 30+ test cases pass with no failures before the implementation is considered
 ## 9. Risks & Mitigations
 
 | Likelihood | Impact | Risk | Mitigation |
-|------------|--------|------|------------|
+| ------------ | -------- | ------ | ------------ |
 | M | H | Table 220.55 Column C applied per-appliance rather than to combined nameplate VA (common misimplementation) | TC-08 specifically tests combined nameplate; audit DFS.rangeCalcVA inputs |
 | M | H | Standard Method Standard Method tier calculation off-by-one or incorrect boundary (3,000 VA vs 3,001 VA) | TC-03/TC-04 with exact boundary values |
 | M | M | HVAC demand factor (65% for electric heat) applied even when not the largest load | TC-14/TC-15 test both selection and demand factor application |
