@@ -6,28 +6,6 @@ A free, single-file residential electrical load calculator built to NEC Article 
 
 ---
 
-## Screenshots
-
-### Load Calculator Tab
-
-<!-- screenshot: load-calculator.png -->
-
-_Tab 1 — project info, code edition auto-detection, and load entry for fixed, HVAC, special, and custom loads._
-
-### Report Tab
-
-<!-- screenshot: report.png -->
-
-_Tab 2 — printable load calculation report with NEC citations, demand factors, and recommended service size._
-
-### Panel Schedule Tab
-
-<!-- screenshot: panel-schedule.png -->
-
-_Tab 3 — circuit schedule pre-populated from the calculation result, with load summary bar._
-
----
-
 ## Features
 
 - **Three NEC 220 calculation methods:** Optional (220.82), Standard (220.40+), and Measured Load (220.87) for service upgrades
@@ -80,6 +58,66 @@ Click **Save Worksheet** to download a `.json` project file. Click **Load Worksh
 
 ---
 
+## Limitations
+
+- **Residential NEC Article 220 only.** Not valid for commercial, industrial, or multi-family occupancies.
+- **Single panel.** One panel schedule per project file. Multi-panel or sub-panel layouts are not supported.
+- **No automatic NEC code edition enforcement.** The app cites the detected edition in the report but does not restrict or alter calculations based on edition differences — most Article 220 math is identical across 2017/2020/2023.
+- **State adoption data as of May 2026.** Auto-detected code editions may not reflect local amendments or recent AHJ adoptions. Always verify with the local building department.
+- **Engineering estimate only.** All installations require review by a licensed electrician and AHJ approval. Final service size is subject to utility requirements and field conditions.
+- **No offline font fallback.** The app loads fonts from Google Fonts CDN. The UI degrades gracefully to system fonts when offline, but print output may differ.
+
+---
+
+## Screenshots
+
+### Load Calculator Tab
+
+<!-- screenshot: load-calculator.png -->
+
+![Load Calculator][loadCalculator]
+
+_Tab 1 — project info, code edition auto-detection, and load entry for fixed, HVAC, special, and custom loads._
+
+### Report Tab
+
+<!-- screenshot: report.png -->
+
+![Load Calculation Report][loadReport]
+
+_Tab 2 — printable load calculation report with NEC citations, demand factors, and recommended service size._
+
+### Panel Schedule Tab
+
+<!-- screenshot: panel-schedule.png -->
+
+![Panel Schedule][panelSchedule]
+
+_Tab 3 — circuit schedule pre-populated from the calculation result, with load summary bar._
+
+---
+
+## Project Structure
+
+```text
+nec-load-calc.html        ← entire application (single file)
+foo_bar-nec-load-calc.json ← sample project file for testing import
+tests/
+  *.spec.js               ← Playwright E2E tests
+  helpers.js              ← shared test helpers (fillProjectBasics, calculate)
+  fixtures/               ← test fixture data
+  playwright.config.js    ← test configuration
+docs/
+  prod_spec.md            ← product requirements
+  tech_spec.md            ← architecture and module reference
+  test_plan.md            ← test strategy
+  nec-calc-reference.md   ← NEC Article 220 reference notes
+  tickets*.md             ← implementation tickets by feature
+  code-review*.md         ← code review log
+```
+
+---
+
 ## Running Tests
 
 Tests use [Playwright](https://playwright.dev/) and require Node.js.
@@ -119,27 +157,6 @@ npx playwright test --grep "TC-100"
 
 ---
 
-## Project Structure
-
-```text
-nec-load-calc.html        ← entire application (single file)
-foo_bar-nec-load-calc.json ← sample project file for testing import
-tests/
-  *.spec.js               ← Playwright E2E tests
-  helpers.js              ← shared test helpers (fillProjectBasics, calculate)
-  fixtures/               ← test fixture data
-  playwright.config.js    ← test configuration
-docs/
-  prod_spec.md            ← product requirements
-  tech_spec.md            ← architecture and module reference
-  test_plan.md            ← test strategy
-  nec-calc-reference.md   ← NEC Article 220 reference notes
-  tickets*.md             ← implementation tickets by feature
-  code-review*.md         ← code review log
-```
-
----
-
 ## JSON Worksheet Format
 
 Schema version `1.1`, app id `nec-load-calc-residential`. Projects export as a single `.json` file containing project info, load rows (with demand factor mode and values), and the panel circuit schedule. The `panel` key is optional on import.
@@ -148,17 +165,10 @@ See [`docs/tech_spec.md`](docs/tech_spec.md) §8 for the full schema.
 
 ---
 
-## Limitations
-
-- **Residential NEC Article 220 only.** Not valid for commercial, industrial, or multi-family occupancies.
-- **Single panel.** One panel schedule per project file. Multi-panel or sub-panel layouts are not supported.
-- **No automatic NEC code edition enforcement.** The app cites the detected edition in the report but does not restrict or alter calculations based on edition differences — most Article 220 math is identical across 2017/2020/2023.
-- **State adoption data as of May 2026.** Auto-detected code editions may not reflect local amendments or recent AHJ adoptions. Always verify with the local building department.
-- **Engineering estimate only.** All installations require review by a licensed electrician and AHJ approval. Final service size is subject to utility requirements and field conditions.
-- **No offline font fallback.** The app loads fonts from Google Fonts CDN. The UI degrades gracefully to system fonts when offline, but print output may differ.
-
----
-
 ## MIT License
 
 MIT — free to use, modify, and distribute. Provided as-is, without warranty of any kind. You are solely responsible for all calculations and compliance with your local code.
+
+[loadCalculator]: <docs/load-calc-tab.png>
+[loadReport]: <docs/report-tab.png>
+[panelSchedule]: <docs/panel-schedule-tab.png>

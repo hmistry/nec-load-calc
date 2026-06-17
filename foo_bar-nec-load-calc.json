@@ -1,0 +1,580 @@
+{
+  "_app": "nec-load-calc-residential",
+  "_schema": "1.1",
+  "_exported": "2026-06-16T20:16:58.156Z",
+  "project": {
+    "name": "Foo Bar",
+    "address": "123 Main St",
+    "city": "City Of Gold",
+    "state": "CA",
+    "zip": "90000",
+    "calculatedBy": "Fuz Baz",
+    "codeEdition": "CA2022",
+    "occupancy": "single-family",
+    "isNew": true,
+    "sqft": "2000",
+    "voltageSystem": "240",
+    "serviceSize": "auto",
+    "panelCount": "1",
+    "saCircuits": "2",
+    "laundryCircuits": "1",
+    "calcMethod": "optional",
+    "measuredKW": "",
+    "measuredAddVA": ""
+  },
+  "loads": {
+    "fixed": [
+      {
+        "id": "range",
+        "va": "1000",
+        "voltage": "120",
+        "qty": "1",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "cooktop",
+        "va": "7200",
+        "voltage": "240",
+        "qty": "0",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "oven",
+        "va": "5000",
+        "voltage": "240",
+        "qty": "0",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "dryer",
+        "va": "5000",
+        "voltage": "240",
+        "qty": "0",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "dishwasher",
+        "va": "1500",
+        "voltage": "120",
+        "qty": "1",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "disposal",
+        "va": "900",
+        "voltage": "120",
+        "qty": "1",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "microwave",
+        "va": "1500",
+        "voltage": "120",
+        "qty": "1",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "waterheater",
+        "va": "4500",
+        "voltage": "240",
+        "qty": "0",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "compactor",
+        "va": "1500",
+        "voltage": "120",
+        "qty": "0",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      }
+    ],
+    "hvac": [
+      {
+        "id": "ac",
+        "va": "4800",
+        "voltage": "240",
+        "qty": "1",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "heatpump",
+        "va": "",
+        "voltage": "240",
+        "qty": "0",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "elec-heat",
+        "va": "",
+        "voltage": "240",
+        "qty": "0",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "aux-heat",
+        "va": "",
+        "voltage": "240",
+        "qty": "0",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "furnace",
+        "va": "1200",
+        "voltage": "120",
+        "qty": "1",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      }
+    ],
+    "special": [
+      {
+        "id": "ev",
+        "va": "9600",
+        "voltage": "240",
+        "qty": "1",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "hottub",
+        "va": "6000",
+        "voltage": "240",
+        "qty": "0",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "pool",
+        "va": "2000",
+        "voltage": "240",
+        "qty": "0",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "sauna",
+        "va": "6000",
+        "voltage": "240",
+        "qty": "0",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "solar",
+        "va": "",
+        "voltage": "240",
+        "qty": "0",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "battery",
+        "va": "",
+        "voltage": "240",
+        "qty": "0",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      },
+      {
+        "id": "workshop",
+        "va": "",
+        "voltage": "240",
+        "qty": "0",
+        "dfMode": "auto",
+        "dfValue": "",
+        "note": ""
+      }
+    ],
+    "custom": [
+      {
+        "desc": "Living Room Outlets",
+        "va": "1200",
+        "voltage": "120",
+        "qty": "2",
+        "df": "0.4",
+        "note": ""
+      },
+      {
+        "desc": "Bedroom Outlets",
+        "va": "1200",
+        "voltage": "120",
+        "qty": "2",
+        "df": "0.4",
+        "note": ""
+      },
+      {
+        "desc": "Network",
+        "va": "1200",
+        "voltage": "120",
+        "qty": "1",
+        "df": "1.00",
+        "note": ""
+      }
+    ]
+  },
+  "panel": {
+    "name": "Panel A — Main",
+    "mainBreaker": "200",
+    "slots": "40",
+    "voltage": "240",
+    "bus": "200",
+    "location": "",
+    "L": [
+      {
+        "num": 1,
+        "type": "1P",
+        "desc": "General Lighting",
+        "amps": "15",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 3,
+        "type": "1P",
+        "desc": "Laundry",
+        "amps": "20",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 5,
+        "type": "1P",
+        "desc": "Dishwasher",
+        "amps": "",
+        "va": "1500",
+        "tanB": null
+      },
+      {
+        "num": 7,
+        "type": "1P",
+        "desc": "Microwave (built-in)",
+        "amps": "",
+        "va": "1500",
+        "tanB": null
+      },
+      {
+        "num": 9,
+        "type": "2P",
+        "desc": "EV Charger (EVSE)",
+        "amps": "",
+        "va": "9600",
+        "tanB": null
+      },
+      {
+        "num": 11,
+        "type": "locked",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 13,
+        "type": "1P",
+        "desc": "Bedroom Outlets",
+        "amps": "",
+        "va": "960",
+        "tanB": null
+      },
+      {
+        "num": 15,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 17,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 19,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 21,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 23,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 25,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 27,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 29,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 31,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 33,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 35,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 37,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 39,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      }
+    ],
+    "R": [
+      {
+        "num": 2,
+        "type": "1P",
+        "desc": "Small Appliance 1",
+        "amps": "20",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 4,
+        "type": "1P",
+        "desc": "Range (freestanding)",
+        "amps": "",
+        "va": "800",
+        "tanB": null
+      },
+      {
+        "num": 6,
+        "type": "1P",
+        "desc": "Garbage Disposal",
+        "amps": "",
+        "va": "900",
+        "tanB": null
+      },
+      {
+        "num": 8,
+        "type": "2P",
+        "desc": "Air Conditioning (cooling)",
+        "amps": "",
+        "va": "4800",
+        "tanB": null
+      },
+      {
+        "num": 10,
+        "type": "locked",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 12,
+        "type": "1P",
+        "desc": "Living Room Outlets",
+        "amps": "",
+        "va": "960",
+        "tanB": null
+      },
+      {
+        "num": 14,
+        "type": "1P",
+        "desc": "Network",
+        "amps": "",
+        "va": "1200",
+        "tanB": null
+      },
+      {
+        "num": 16,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 18,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 20,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 22,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 24,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 26,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 28,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 30,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 32,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 34,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 36,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 38,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      },
+      {
+        "num": 40,
+        "type": "1P",
+        "desc": "",
+        "amps": "",
+        "va": "",
+        "tanB": null
+      }
+    ]
+  }
+}

@@ -2,5 +2,4 @@ node_modules/
 tests/test-results/
 .DS_Store
 *.pdf
-/*.json
 code-review*.md
