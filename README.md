@@ -167,8 +167,9 @@ See [`docs/tech_spec.md`](docs/tech_spec.md) §8 for the full schema.
 
 ## MIT License
 
-MIT — free to use, modify, and distribute. Provided as-is, without warranty of any kind. You are solely responsible for all calculations and compliance with your local code.
+[MIT License][license] — free to use, modify, and distribute. Provided as-is, without warranty of any kind. You are solely responsible for all calculations and compliance with your local code.
 
 [loadCalculator]: <docs/load-calc-tab.png>
 [loadReport]: <docs/report-tab.png>
 [panelSchedule]: <docs/panel-schedule-tab.png>
+[license]: <LICENSE>
