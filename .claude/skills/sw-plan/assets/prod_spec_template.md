@@ -36,126 +36,128 @@
 
 ## 1. Problem
 
-*Describe the problem/s being solved for your customers. Describe any internal problems being solved for your business.*
-*You can talk about the problem in different ways:*
+_Describe the problem/s being solved for your customers. Describe any internal problems being solved for your business._
+_You can talk about the problem in different ways:_
 
-- *Gaps in the existing product*
-- *How it is difficult for customers/users to do certain things*
-- *How business value or growth is limited or challenging*
-- *Technical challenges of the product which have customer impact*
+- _Gaps in the existing product_
+- _How it is difficult for customers/users to do certain things_
+- _How business value or growth is limited or challenging_
+- _Technical challenges of the product which have customer impact_
 
-*Internal business problems solved:*
+_Internal business problems solved:_
 
-- *Process efficiency*
-- *Cost savings*
-- *Enabling other teams/product needs*
+- _Process efficiency_
+- _Cost savings_
+- _Enabling other teams/product needs_
 
-*Add metrics, data (qualitative and quantitative) in order to measure and quantify the problem*
+_Add metrics, data (qualitative and quantitative) in order to measure and quantify the problem_
 
 ---
 
 ## 2. Context
 
-*Add additional context if needed like background knowledge or key information to better understand the problem in context.*
+_Add additional context if needed like background knowledge or key information to better understand the problem in context._
 
 ---
 
 ## 3. Solution
 
-*Describe the approach and/ or capabilities/ features of the product will solve the problems described above.*
-*A mobile and desktop app that:*
+_Describe the approach and/ or capabilities/ features of the product will solve the problems described above._
+_A mobile and desktop app that:_
 
-- *Does this thing*
-- *And this other thing*
-- *In a centralized and simplified way*
+- _Does this thing_
+- _And this other thing_
+- _In a centralized and simplified way_
 
-*Why now?*
+_Why now?_
 
 ---
 
 ## 4. Use Cases
 
-*What are some of the most important ways in which a customer will use the product? What are the jobs to be done?*
-*As a [user], I want to do [xyz]*
+_What are some of the most important ways in which a customer will use the product? What are the jobs to be done?_
+_As a [user], I want to do [xyz]_
 
 ---
 
 ## 5. Value Proposition
 
-*What benefit/ value will this deliver to customers? What edge do you have over competitors? Why would a customer choose this product? Read more here and download Value Prop Canvas here*
-*We help [X] do [Y] by doing [Z]*
+_What benefit/ value will this deliver to customers? What edge do you have over competitors? Why would a customer choose this product? Read more here and download Value Prop Canvas here_
+_We help [X] do [Y] by doing [Z]_
 
 ---
 
 ## 6. Target Personas
 
-*Who is the ideal customer you are building this product for? Describe who they are and how they will benefit.*
-*Primary persona: the main customer who will benefit, and who you are building the product for*
-*Secondary persona: other customers who will benefit, but are not your immediate or direct focus*
+_Who is the ideal customer you are building this product for? Describe who they are and how they will benefit._
+_Primary persona: the main customer who will benefit, and who you are building the product for_
+_Secondary persona: other customers who will benefit, but are not your immediate or direct focus_
 
 | Persona | Description | Primary Need |
-|---------|-------------|--------------|
-| | | |
+| ------- | ----------- | ------------ |
+|         |             |              |
 
 ---
 
 ## 7. Goals / Success Criteria
 
-*What should this product initiative achieve? What does a successful product look like? What are you aiming for? Think about your problems, and reverse them into goals. I.e. problem = churn, a goal = retention*
-*Example: Increase customer retention by 20%*
+_What should this product initiative achieve? What does a successful product look like? What are you aiming for? Think about your problems, and reverse them into goals. I.e. problem = churn, a goal = retention_
+_Example: Increase customer retention by 20%_
 
 | Metric | Baseline | Target | Measurement Method |
-|--------|----------|--------|--------------------|
-| | | | |
-
+| ------ | -------- | ------ | ------------------ |
+|        |          |        |                    |
 
 ## 8. User Experience
 
-*How will customers discover, access and interact with the product? Create a bullet list of the main parts of the experience.*
+_How will customers discover, access and interact with the product? Create a bullet list of the main parts of the experience._
 
-*Designs / Flows*
-*Refer to any mockups, concepts, storyboards, user journey flows, low fidelity designs (Figma or Miro links are appropriate).*
+_Designs / Flows_
+_Refer to any mockups, concepts, storyboards, user journey flows, low fidelity designs (Figma or Miro links are appropriate)._
 
 ### 8.1 User Flows
-*Key user journeys. Reference wireframes or describe step-by-step.*
+
+_Key user journeys. Reference wireframes or describe step-by-step._
 
 **Flow 1: {NAME}**
+
 1. User does X
 2. System responds with Y
 3. User sees Z
 
 ### 8.2 UI/UX Considerations
-*Design principles, constraints, key screens.*
+
+_Design principles, constraints, key screens._
 
 ---
 
 ## 9. Competitor Analysis
 
-*Summarize key findings from competition analysis. You can link out to to any detailed competitive research. Indicate how this product positions itself against the competition.*
-*List competitors and an overview of their offering as it relates the problem you are trying to solve*
+_Summarize key findings from competition analysis. You can link out to to any detailed competitive research. Indicate how this product positions itself against the competition._
+_List competitors and an overview of their offering as it relates the problem you are trying to solve_
 
 ---
 
 ## 10. Key Features and Roadmap
 
-*Provide an organized list of features and how the will be broken up into different releases. Outline any phases/ versions relevant to launching the product. Think about the value proposition of each phase and how launch plans can leverage these. (Can be in list or table format)*
+_Provide an organized list of features and how the will be broken up into different releases. Outline any phases/ versions relevant to launching the product. Think about the value proposition of each phase and how launch plans can leverage these. (Can be in list or table format)_
 
 ### 10.1 Functional Requirements
 
-| ID | Priority | Requirement |
-|----|----------|-------------|
-| FR-1 | Must Have | |
-| FR-2 | Should Have | |
-| FR-3 | Nice to Have | |
+| ID   | Priority     | Requirement |
+| ---- | ------------ | ----------- |
+| FR-1 | Must Have    |             |
+| FR-2 | Should Have  |             |
+| FR-3 | Nice to Have |             |
 
 ### 10.2 Non-Functional Requirements
 
-| ID | Requirement | Target |
-|----|-------------|--------|
-| NFR-1 | Performance | |
-| NFR-2 | Security | |
-| NFR-3 | Accessibility | |
-| NFR-4 | Availability | |
+| ID    | Requirement   | Target |
+| ----- | ------------- | ------ |
+| NFR-1 | Performance   |        |
+| NFR-2 | Security      |        |
+| NFR-3 | Accessibility |        |
+| NFR-4 | Availability  |        |
 
 - Release phase 1
   - FR-1
@@ -170,29 +172,29 @@
 
 ## 11. User Stories and Requirements
 
-*Focus on main user stories and key edge cases or non-obvious cases to cover the different target personas.*
+_Focus on main user stories and key edge cases or non-obvious cases to cover the different target personas._
 
-| Feature | User Story | Requirements | Release |
-| --- | --- | --- | --- |
-| 1. Feature A | 1.1 As a [user], I want to ... | | |
-| | 1.2 As a [user], I want the [app] to ... | | |
+| Feature      | User Story                               | Requirements | Release |
+| ------------ | ---------------------------------------- | ------------ | ------- |
+| 1. Feature A | 1.1 As a [user], I want to ...           |              |         |
+|              | 1.2 As a [user], I want the [app] to ... |              |         |
 
 ---
 
 ## 12. Out of Scope
 
-*Be clear about the boundaries of the initiative and what is and isn’t in scope.*
+_Be clear about the boundaries of the initiative and what is and isn’t in scope._
 
 ---
 
 ## 13. Open Questions
 
-| # | Question | Owner |
-|---|----------|-------|
-| 1 | | |
+| #   | Question | Owner |
+| --- | -------- | ----- |
+| 1   |          |       |
 
 ---
 
 ## 14. Appendix
 
-*Supporting research, competitive analysis, mockups, etc.*
+_Supporting research, competitive analysis, mockups, etc._

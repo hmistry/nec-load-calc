@@ -6,22 +6,22 @@
 **Version:** 1.0  
 **Total tickets:** {N}  
 **Author:** {AUTHOR}  
-**Reviewers:** {REVIEWERS}  
+**Reviewers:** {REVIEWERS}
 
 ---
 
 ## Ticket Index
 
-| ID | Title | Feature Group | Size | Depends On | Status |
-|----|-------|---------------|------|------------|--------|
-| T-001 | | {FEATURE_GROUP} | S/M/L | — | TODO |
-| T-002 | | {FEATURE_GROUP} | S/M/L | T-001 | TODO |
+| ID    | Title | Feature Group   | Size  | Depends On | Status |
+| ----- | ----- | --------------- | ----- | ---------- | ------ |
+| T-001 |       | {FEATURE_GROUP} | S/M/L | —          | TODO   |
+| T-002 |       | {FEATURE_GROUP} | S/M/L | T-001      | TODO   |
 
 ---
 
 ## Feature: {FEATURE_GROUP_NAME}
 
-*Brief description of this feature group and what it delivers.*
+_Brief description of this feature group and what it delivers._
 
 ---
 
@@ -29,7 +29,7 @@
 
 **Size:** S / M / L  
 **Depends on:** —  
-**Related spec section:** Tech Spec §{N}  
+**Related spec section:** Tech Spec §{N}
 
 <description>
 
@@ -41,7 +41,7 @@ What needs to be built. Enough context that an engineer can start without readin
 
 - [ ] Given X, when Y, then Z
 - [ ] Given A, when B, then C
-- [ ] Given D, when E, then F  
+- [ ] Given D, when E, then F
 
 </acceptance_criteria>
 
@@ -49,7 +49,7 @@ What needs to be built. Enough context that an engineer can start without readin
 
 - Unit: {what to unit test}
 - Integration: {what to integration test}
-- Edge cases: {key edge cases}  
+- Edge cases: {key edge cases}
 
 </test_requirements>
 
@@ -60,7 +60,8 @@ Key implementation hints, gotchas, patterns to follow.
 </technical_notes>
 
 #### Out of Scope
-*What this ticket explicitly does not do.*
+
+_What this ticket explicitly does not do._
 
 ---
 
@@ -68,7 +69,7 @@ Key implementation hints, gotchas, patterns to follow.
 
 **Size:** S / M / L  
 **Depends on:** T-001  
-**Related spec section:** Tech Spec §{N}  
+**Related spec section:** Tech Spec §{N}
 
 <description>
 </description>
@@ -76,7 +77,7 @@ Key implementation hints, gotchas, patterns to follow.
 <acceptance_criteria>
 
 - [ ] Given X, when Y, then Z
-- [ ] Given A, when B, then C  
+- [ ] Given A, when B, then C
 
 </acceptance_criteria>
 
@@ -84,7 +85,7 @@ Key implementation hints, gotchas, patterns to follow.
 
 - [ ] Unit:
 - [ ] Integration:
-- [ ] Edge cases:  
+- [ ] Edge cases:
 
 </test_requirements>
 
@@ -97,7 +98,7 @@ Key implementation hints, gotchas, patterns to follow.
 
 ## Feature: {NEXT_FEATURE_GROUP_NAME}
 
-*Brief description.*
+_Brief description._
 
 ---
 
@@ -105,22 +106,22 @@ Key implementation hints, gotchas, patterns to follow.
 
 **Size:** S / M / L  
 **Depends on:** —  
-**Related spec section:** Tech Spec §{N}  
+**Related spec section:** Tech Spec §{N}
 
 <description>
 </description>
 
 <acceptance_criteria>
 
-- [ ] Given X, when Y, then Z  
+- [ ] Given X, when Y, then Z
 
 </acceptance_criteria>
 
 <test_requirements>
 
-- [ ] Unit:  
-- [ ] Integration:  
-- [ ] Edge cases:  
+- [ ] Unit:
+- [ ] Integration:
+- [ ] Edge cases:
 
 </test_requirements>
 

@@ -44,22 +44,23 @@
 ## 1. Overview
 
 ### 1.1 Summary
-*One paragraph: what this builds, how it fits into the system, key technical decisions, concise summary.*
+
+_One paragraph: what this builds, how it fits into the system, key technical decisions, concise summary._
 
 ---
 
 ## 2. Context
 
-*Relevant background technical context (PRD already has product context)*
+_Relevant background technical context (PRD already has product context)_
 
 **Constraints**
-*Language/framework, relevant existing APIs, performance budgets.*
+_Language/framework, relevant existing APIs, performance budgets._
 
 ---
 
 ## 3. Product/Technical Requirements
 
-*State key product requirements and technical requirements needed for features and scope to in-scope/out-of-scope/future-goals. Also state any assumptions being made ie conditions and resources that need to be present and accessible for the solution to work as described.*
+_State key product requirements and technical requirements needed for features and scope to in-scope/out-of-scope/future-goals. Also state any assumptions being made ie conditions and resources that need to be present and accessible for the solution to work as described._
 
 ### In Scope
 
@@ -74,55 +75,64 @@
 ## 4. Solutions
 
 ### 4.1 Current Solution Architecture
-*Relevant parts of the existing system. Include a diagram if helpful.*
+
+_Relevant parts of the existing system. Include a diagram if helpful._
 
 ### 4.2 Proposed Solution Architecture
-*High-level diagram or description. Components and how they interact.*
 
-```
+_High-level diagram or description. Components and how they interact._
+
+```text
 [Component A] --> [Component B] --> [Component C]
 ```
 
 <api_design>
 
 #### API / Interface Design
-*List proposed api/interfaces with I/O and errors. Include diagram if helpful.*
-*Include API/Interface design or key algorithm/logic if something novel*
+
+_List proposed api/interfaces with I/O and errors. Include diagram if helpful._
+_Include API/Interface design or key algorithm/logic if something novel_
 
 </api_design>
 
 <data_model>
 
 #### Data Model
-*Entities, fields, types, relationships. Add schema or ERD if helpful.*
+
+_Entities, fields, types, relationships. Add schema or ERD if helpful._
 
 </data_model>
 
 #### Key Algorithms / Logic
-*Pseudocode or prose for non-obvious logic or call out potential complex problem logic areas*
+
+_Pseudocode or prose for non-obvious logic or call out potential complex problem logic areas_
 
 #### Pros/Cons
 
 ### 4.3 Other Solutions Architecture
-*Provide a very brief summary and/or table of other solutions explored with top 3 pros/cons, include link to appropriate section under References. Provide more in-depth details for solutions in the References.*
+
+_Provide a very brief summary and/or table of other solutions explored with top 3 pros/cons, include link to appropriate section under References. Provide more in-depth details for solutions in the References._
 
 ---
 
 ## 5. Implementation Plan
 
 ### 5.1 Roadmap and Scope
-*Based on the PRD roadmap and scope, restate or update roadmap/scope if any features have changed in release or scope after technical exploration.*
+
+_Based on the PRD roadmap and scope, restate or update roadmap/scope if any features have changed in release or scope after technical exploration._
 
 ### 5.2 Feature Breakdown
-*High-level list of buildable units (a product feature might be composed of one or more buildable units). Use phases to group features and/or buildable units into sensible release units if needed. Full ticket detail goes in tickets.md.*
 
-| # | Feature | Complexity | Dependencies |
-|---|---------|------------|--------------|
-| F-1 | | S/M/L | |
-| F-2 | | S/M/L | F-1 |
+_High-level list of buildable units (a product feature might be composed of one or more buildable units). Use phases to group features and/or buildable units into sensible release units if needed. Full ticket detail goes in tickets.md._
+
+| #   | Feature | Complexity | Dependencies |
+| --- | ------- | ---------- | ------------ |
+| F-1 |         | S/M/L      |              |
+| F-2 |         | S/M/L      | F-1          |
 
 ### 5.3 Rollout Strategy
-*Feature flags, phased rollout, migration plan, backwards compatibility, rollback.*
+
+_Feature flags, phased rollout, migration plan, backwards compatibility, rollback._
 
 ---
 
@@ -144,7 +154,8 @@
 ---
 
 ## 8. Testing Strategy
-*High-level. Test stack, overall strategy, scope. Full test plan in test_plan.md.*
+
+_High-level. Test stack, overall strategy, scope. Full test plan in test_plan.md._
 
 - Unit test scope:
 - Integration test scope:
@@ -155,31 +166,32 @@
 ## 9. Risks & Mitigations
 
 | Likelihood | Impact | Risk |
-|------------|--------|------|
-| H/M/L | H/M/L | |
+| ---------- | ------ | ---- |
+| H/M/L      | H/M/L  |      |
 
 ---
 
 ## 10. Open Questions
 
-| # | Owner | Question |
-|---|-------|----------|
-| 1 | | |
+| #   | Owner | Question |
+| --- | ----- | -------- |
+| 1   |       |          |
 
 ---
 
 ## 11. Conclusion
-*Summarize why proposed solution was chosen over alternatives, briefly highlighting key strengths or tradeoffs and why it meets product requirements. Briefly address any key risks if needed.*
+
+_Summarize why proposed solution was chosen over alternatives, briefly highlighting key strengths or tradeoffs and why it meets product requirements. Briefly address any key risks if needed._
 
 ## 12. References
-*Provide any additional references if needed*
+
+_Provide any additional references if needed_
 
 ### 12.1 Other Solutions
 
-*Alternate Solution 1 Details*
-*High-level diagram or description. Components and how they interact.*
+_Alternate Solution 1 Details_
+_High-level diagram or description. Components and how they interact._
 
-```
+```text
 [Component A] --> [Component B] --> [Component C]
 ```
-

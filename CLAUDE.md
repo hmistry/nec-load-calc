@@ -13,7 +13,7 @@ The product spec is in `docs/prod_spec.md`; architecture detail is in `docs/tech
 Everything lives in one HTML file. The JavaScript is organized as plain objects (modules) in a specific pipeline:
 
 | Object | Role |
-|---|---|
+| ------ | ---- |
 | `FIXED_DEFS`, `HVAC_DEFS`, `SPECIAL_DEFS` | Static arrays defining all pre-configured load rows (id, label, default VA, NEC ref, dfAuto) |
 | `STATE_CODES` | State → code edition lookup for auto-detection |
 | `Load` (class) | Domain model; `connectedVA` is a getter (`ratedVA × quantity`) |
