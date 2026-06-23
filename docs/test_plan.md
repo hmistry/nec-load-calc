@@ -2,7 +2,7 @@
 
 **Status:** Approved  
 **Version:** 1.0  
-**Date:** 2026-06-14  
+**Date:** 2026-06-23  
 **Author:** HM / Claude Code  
 **Reviewers:** —  
 **Related Tech Spec:** [tech_spec.md](tech_spec.md)
@@ -34,6 +34,7 @@
 - Panel pre-populate from calculation result
 - Worksheet save/load round-trip (JSON schema v1.1)
 - UI behavior: row disabled state, tab switching, code auto-detection, mismatch warning
+- Help tab: tab switching to/from Help, print exclusion in both print modes
 
 **Out of scope:**
 
@@ -41,6 +42,7 @@
 - Cross-browser testing beyond Chromium (Firefox and Safari are manual)
 - Performance benchmarking (calculations are synchronous and instantaneous)
 - Accessibility / screen reader compliance
+- Help tab content accuracy/wording (content review is editorial, not a test concern; content matches `docs/load-calc-field-guide.md` by construction)
 
 ### 1.2 Test Objectives
 
@@ -49,6 +51,7 @@
 - Validate panel slot locking prevents invalid 2P/3P placement
 - Confirm worksheet round-trip restores all form state, loads, and panel circuits exactly
 - Confirm UI correctly enforces row disabled state and gates Measured Method to Existing construction
+- Confirm the Help tab displays on click and is excluded from both print modes
 
 ---
 
@@ -82,6 +85,7 @@ tests/
   panel-schedule.spec.js
   worksheet-io.spec.js
   ui-behavior.spec.js
+  help-tab.spec.js
 ```
 
 ---
@@ -241,6 +245,20 @@ tests/
 
 </test_cases>
 
+### 4.8 Help Tab
+
+<test_cases>
+
+| ID | Priority | Description | Preconditions | Steps | Expected Result |
+| ---- | ---------- | ------------- | --------------- | ------- | ----------------- |
+| TC-100 | P1 | Help tab activates on click | Tab 1 active | Click Help tab button | `#tab-help` becomes the active `.tab-panel`; Help tab button gets `.active`; other tab buttons/panels lose `.active` |
+| TC-101 | P1 | Help tab excluded from print-report mode | Help tab active | Trigger `body.print-report` print path | `#tab-help` has `display:none` in print media; `#tab-report` visible |
+| TC-102 | P1 | Help tab excluded from print-panel mode | Help tab active | Trigger `body.print-panel` print path | `#tab-help` has `display:none` in print media; `#tab-panel` visible |
+| TC-103 | P2 | Help tab content renders without errors | Page loaded | Click Help tab | No console errors; tables/headings from the field guide are present in `#tab-help` DOM |
+| TC-104 | P2 | Navigating away from Help tab does not affect calculation state | Calculation already run; Report tab has data | Click Help tab, then click back to Report tab | Report tab content unchanged from before visiting Help |
+
+</test_cases>
+
 ---
 
 ## 5. Edge Cases & Error Scenarios
@@ -302,12 +320,13 @@ The following inputs produce deterministic outputs per `nec-calc-reference.md` a
 
 **Release gate:** All P1 test cases pass. Zero open P1 bugs. Zero calculation correctness failures.
 
-| Criterion             | Target                                                                   |
-| --------------------- | ------------------------------------------------------------------------ |
-| P1 test cases         | 100% pass                                                                |
-| P2 test cases         | ≥ 90% pass                                                               |
-| Calculation accuracy  | All TC-01 through TC-45 pass with exact VA match (no tolerance)          |
-| Panel slot locking    | All TC-50 through TC-58 pass                                             |
-| Worksheet round-trip  | TC-73 restores all fields exactly                                        |
-| Known bugs at release | 0 P1, ≤ 2 P2                                                             |
-| Manual print check    | Report and panel schedule print without layout breaks on Chrome (manual) |
+| Criterion             | Target                                                                        |
+| --------------------- | ----------------------------------------------------------------------------- |
+| P1 test cases         | 100% pass                                                                     |
+| P2 test cases         | ≥ 90% pass                                                                    |
+| Calculation accuracy  | All TC-01 through TC-45 pass with exact VA match (no tolerance)               |
+| Panel slot locking    | All TC-50 through TC-58 pass                                                  |
+| Worksheet round-trip  | TC-73 restores all fields exactly                                             |
+| Known bugs at release | 0 P1, ≤ 2 P2                                                                  |
+| Manual print check    | Report and panel schedule print without layout breaks on Chrome (manual)      |
+| Help tab              | TC-100 through TC-102 pass (P1); Help tab never appears in either print mode  |

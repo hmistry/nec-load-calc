@@ -9,8 +9,9 @@
 | Worksheet Save / Load    | tickets-worksheet-io.md           | 3       | 3    | DONE   |
 | Playwright Test Suite    | tickets-test-suite.md             | 5       | 5    | DONE   |
 | UI & Report Enhancements | tickets-ui-report-enhancements.md | 4       | 4    | DONE   |
+| Help Tab                 | tickets-help-tab.md               | 3       | 3    | DONE   |
 
-**Total: 33 tickets**
+**Total: 36 tickets**
 
 ## Recommended Build Order
 
@@ -56,4 +57,9 @@ T-022  IO — Save Worksheet
 T-023  IO — Load Worksheet
 T-024  Top-bar button wiring
 T-029  Tests: worksheet + UI behavior      ← final verification pass
+
+── Help Tab ──
+T-034  Convert field guide markdown to static HTML
+T-035  Wire Help tab into tab bar + print exclusion CSS
+T-036  Tests: Help tab
 ```

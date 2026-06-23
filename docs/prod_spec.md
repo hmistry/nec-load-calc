@@ -3,7 +3,7 @@
 **Status:** Approved  
 **Version:** 1.0  
 **Created:** 2026-06-14  
-**Updated:** 2026-06-14  
+**Updated:** 2026-06-23  
 **Author:** HM / Claude Code  
 **Reviewers:** —  
 
@@ -25,6 +25,7 @@
       - [Flow 1: New Load Calculation](#flow-1-new-load-calculation)
       - [Flow 2: Panel Schedule](#flow-2-panel-schedule)
       - [Flow 3: Save / Load Worksheet](#flow-3-save--load-worksheet)
+      - [Flow 4: Help / Field Guide](#flow-4-help--field-guide)
     - [8.2 UI/UX Considerations](#82-uiux-considerations)
   - [9. Competitor Analysis](#9-competitor-analysis)
   - [10. Key Features and Roadmap](#10-key-features-and-roadmap)
@@ -147,9 +148,15 @@ We help electricians, engineers, and homeowners perform NEC-compliant residentia
 2. On a future session, clicks **Load Worksheet** → all fields, loads, and panel circuits restored
 3. User adjusts inputs and recalculates
 
+#### Flow 4: Help / Field Guide
+
+1. From any tab, clicks the **Help** tab
+2. Reviews quick-reference and decision tables answering "what do I actually type into the calculator?" (sq ft definitions, small appliance/laundry circuit counting, HVAC nameplate values, solar/battery treatment, custom load demand factor judgment)
+3. Returns to any tab to continue — Help content does not affect calculation state
+
 ### 8.2 UI/UX Considerations
 
-- Single-page, three-tab layout: **Load Calculator** / **Report** / **Panel Schedule**
+- Single-page, four-tab layout: **Load Calculator** / **Report** / **Panel Schedule** / **Help**
 - Load rows use a consistent grid: Description | VA | Voltage | Qty | Demand Factor | Note | Remove
 - Rows with qty = 0 are visually dimmed and excluded from calculations
 - Demand factor column shows "Auto (NEC)" badge for NEC-table-driven rows; numeric override available
@@ -193,6 +200,7 @@ N/A
 | FR-19 | Should Have | Title Case / Sentence Case auto-formatting on text fields |
 | FR-20 | Should Have | Service size auto-recommendation from calculated amperes |
 | FR-21 | Should Have | Code mismatch warning when user overrides auto-detected state code |
+| FR-22 | Should Have | In-app Help tab with field guide content (sq ft, circuit counting, HVAC nameplate values, solar/battery, custom load demand factor judgment) — reference only, no effect on calculation |
 
 ### 10.2 Non-Functional Requirements
 
@@ -223,6 +231,7 @@ N/A
 | Panel Schedule | As a user, I want to configure breaker types (1P/2P/3P/Tandem) and have adjacent slots lock automatically | FR-12 |
 | Save/Load | As a contractor, I want to save my worksheet including panel schedule (if filled) and reload it for a similar future job | FR-15, FR-16 |
 | Scope | As a user, I want to see a clear disclaimer that this tool is residential-only so I don't misapply it | FR-17 |
+| Help | As a first-time user, I want an in-app reference for terms like "gross sq ft" and "small appliance circuit" so I know what to type without leaving the app | FR-22 |
 
 ---
 

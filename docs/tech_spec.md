@@ -2,7 +2,7 @@
 
 **Status:** Approved  
 **Version:** 1.0  
-**Date:** 2026-06-14  
+**Date:** 2026-06-23  
 **Author:** HM / Claude Code  
 **Reviewers:** —  
 **Related PRD:** [prod_spec.md](prod_spec.md)
@@ -54,7 +54,7 @@ All demand factor formulas, table values, and code edition mappings are in [`nec
 
 ### In Scope
 
-All FR-1 through FR-21 from `prod_spec.md`. Key technical requirements:
+All FR-1 through FR-22 from `prod_spec.md`. Key technical requirements:
 
 - Three calculation methods: Optional (220.82), Standard (220.40+), Measured (220.87)
 - Demand factor tables: NEC 220.53, 220.54, 220.55 (Column C simplified), 220.60
@@ -62,6 +62,7 @@ All FR-1 through FR-21 from `prod_spec.md`. Key technical requirements:
 - Worksheet schema: `nec-load-calc-residential` v1.1 (clean break from prior `eleccalc-residential` v1.0)
 - Save filename default: `{project-slug}-nec-load-calc.json`, user-editable before download
 - Playwright test suite covering all three calc methods and panel slot logic
+- Help tab (FR-22): fourth tab, static HTML reference content hand-converted from `docs/load-calc-field-guide.md`; no JS module, no data model, no worksheet schema impact; excluded from both print modes
 
 ### Out of Scope
 
@@ -70,6 +71,9 @@ Matches PRD §12. Additionally:
 - Migration path from `eleccalc-residential` v1.0 JSON files (clean break)
 - IE11 or legacy browser support
 - Offline font bundling (CDN fonts acceptable)
+- Markdown parsing/rendering at runtime for the Help tab (content is hand-converted to static HTML once; see §4.2)
+- Keeping the Help tab in sync automatically if `docs/load-calc-field-guide.md` changes later (manual re-conversion required)
+- Search/filter within the Help tab; print-help mode; contextual inline help (tooltips) elsewhere in the UI
 
 ### Assumptions
 
@@ -131,7 +135,11 @@ No structural changes to the module pipeline. Output file renamed `nec-load-calc
        ▼
   IO.save() / IO.load()
   [Worksheet JSON]
+
+  [Tab 4 — Help]  (static HTML, no module, no data flow in/out)
 ```
+
+**Tab 4 — Help** is a static content panel only. It is wired into the existing generic tab-switching listener (`.tab-btn` / `.tab-panel`, `nec-load-calc.html` data-tab attribute pattern) with no new JS required beyond adding the button and panel markup. It receives no data from `IR`/`CE`/`IO` and exports nothing to the worksheet schema.
 
 <api_design>
 
@@ -466,6 +474,16 @@ candidates = [100, 125, 150, 200, 225, 320, 400]
 recService = candidates.find(s => s >= totalAmps) ?? 400
 ```
 
+#### Help Tab Print Exclusion
+
+The existing `@media print{ .tab-panel{display:block!important} }` rule (`nec-load-calc.html` ~L165) makes every tab panel visible during print by default; `print-report`/`print-panel` body classes then selectively hide the *other* tabs. `#tab-help` must be added to that exclusion so it never appears in either printed output, regardless of which print mode is active:
+
+```css
+@media print{ #tab-help{display:none!important} }
+```
+
+This single unconditional rule (rather than adding `#tab-help` to both the `print-report` and `print-panel` selector lists) covers both print modes and any future one.
+
 ---
 
 ## 5. Implementation Plan
@@ -497,6 +515,7 @@ recService = candidates.find(s => s >= totalAmps) ?? 400
 | F-21 | Text casing (Title Case / Sentence Case)                      | Existing           | S          | —                    |
 | F-22 | Code mismatch warning banner                                  | Existing           | S          | —                    |
 | F-23 | Playwright test suite                                         | New                | L          | All F-1 through F-18 |
+| F-24 | Help tab: static content + print exclusion                    | New                | S          | —                    |
 
 ### 5.2 Rollout Strategy
 
@@ -579,6 +598,8 @@ Each calculation test provides known inputs and asserts exact output values deri
 | TC-28 | — | Row qty = 0 | Row has .disabled-row class; load excluded from calculation total |
 | TC-29 | — | Code auto-detect: select CA | Code = CA2022; info banner mentions CEC 2022 |
 | TC-30 | — | Code mismatch: select CA then change code to NEC2023 | Mismatch warning banner shown |
+| TC-31 | — | Help tab: click Help tab button | `#tab-help` becomes the active `.tab-panel`; other tab panels lose `.active` |
+| TC-32 | — | Help tab: print exclusion in both print modes | With `body.print-report` or `body.print-panel` set, `#tab-help` has `display:none` in print media |
 
 </test_cases>
 
@@ -599,6 +620,7 @@ All 30+ test cases pass with no failures before the implementation is considered
 | L | M | Print CSS breaks layout on Firefox or Safari (different page-break handling) | Manual print test required; not covered by Playwright |
 | L | M | JSON save/load loses panel data if `panel` key missing | TC-26 verifies full round-trip; import must handle missing `panel` key gracefully |
 | L | L | CDN font unavailable degrades UI appearance | Acceptable per NFR-1; system fonts used as fallback |
+| L | L | Help tab content drifts from `docs/load-calc-field-guide.md` after future edits to the source markdown | Accepted per Out of Scope (§3); no automated sync — content owner re-converts and re-pastes manually when the field guide changes |
 
 ---
 
